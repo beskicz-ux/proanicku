@@ -2442,10 +2442,10 @@ const isMonth = () => PREVIEW || Date.now() >= UNLOCK;
 if (isMonth()) $("lock").classList.add(IS_M2 ? "winter" : "autumn");   /* from 18. 11. the code screen is warm brown and orange */
 
 /* lock screen: no confirm button — a right code opens by itself, a wrong one shakes once it is as long as the longest code.
-   1812 = our page (was 1810 until 18. 12.), 222 (from the letter) = the game */
+   1810 = our page, 222 (from the letter) = the game */
 const MAXLEN = Math.max(4, MONTH.gameCode.length);
 let entered = "";
-const codeFor = c => c === "1812" ? "home" : (c === MONTH.gameCode && isMonth()) ? "game" : null;
+const codeFor = c => c === "1810" ? "home" : (c === MONTH.gameCode && isMonth()) ? "game" : null;
 function drawPin(){
   const p = $("pin");
   while (p.children.length < entered.length){ const d = document.createElement("span"); d.className = "on"; p.appendChild(d); }
