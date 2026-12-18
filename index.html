@@ -2877,8 +2877,9 @@ let save = {};
 if (!PREVIEW){ try{ save = Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")); }catch(e){} }
 if (save.ck && !Array.isArray(save.ck.picked)) delete save.ck;   /* an old test round from before the six cookies */
 const persist = () => { if (!PREVIEW) try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} };
-/* 18. 11. 2026: test rounds wiped once, so the cookies start fresh for her (each phone does this only once) */
-const FRESH = "2026-11-18";
+/* test rounds wiped once, so everything starts fresh for her (each phone does this only once per stamp):
+   18. 11. 2026 for the first month, 18. 12. 2026 for Deal or No Deal and the advent calendar */
+const FRESH = "2026-12-18";
 if (!PREVIEW && save.fresh !== FRESH){ save = { fresh: FRESH }; persist(); }
 const susenek = n => plural(n, ["sušenka", "sušenky", "sušenek"]);
 const keptPrize = () => save.ck && save.ck.kept != null ? MONTH.prizes[save.ck.seq[save.ck.kept]] : null;
