@@ -349,6 +349,11 @@ button{touch-action:manipulation; -webkit-user-select:none; user-select:none; -w
 .actions > [data-next]:not([hidden]){animation:rise .5s cubic-bezier(.2,.7,.2,1) .15s both}
 
 /* ---------- iPhone Safari ---------- */
+/* iOS 26 Safari ignores theme-color and tints its top and bottom bars from fixed elements at the screen edges:
+   two hairline strips carry each scene's edge colour (go() sets --edge-t / --edge-b) */
+.edge-tint{position:fixed; left:0; right:0; height:3px; z-index:60; background:var(--edge-t, #2b0c15)}
+.edge-tint.t{top:0}
+.edge-tint.b{bottom:0; background:var(--edge-b, #2b0c15)}
 html{background:#2b0c15; touch-action:manipulation; overflow-x:clip}
 body{overflow-x:clip}   /* the torn-open wrapping paper and the table decor must never make the page wider than the phone */
 @supports (-webkit-touch-callout:none){ body{background-attachment:scroll} }
@@ -664,7 +669,7 @@ body.tabletop .voucher .stub::before{clip-path:inset(0 0 0 50%)} body.tabletop .
 
 
 /* ===================== 18. 12.: zimní kapitola (html.winter) ===================== */
-html.winter{--wine:#0d1730; --ink:#f3f6ff; --muted:#b3c0dc; --candle:#ffe1a1; --rose:#ff7f8f; --rose-deep:#d9362f}
+html.winter{--edge-t:#121a2d; --edge-b:#2f344c; background-color:#0c1429; --wine:#0d1730; --ink:#f3f6ff; --muted:#b3c0dc; --candle:#ffe1a1; --rose:#ff7f8f; --rose-deep:#d9362f}
 html.winter body:not(.tabletop){background:
   radial-gradient(ellipse 80% 55% at 50% 112%, rgba(255,210,150,.18), transparent 70%),
   radial-gradient(ellipse 60% 40% at 85% -10%, rgba(190,210,255,.14), transparent 70%),
@@ -788,6 +793,7 @@ html.winter .desk.open .note.don{opacity:0; transform:translateY(90px) scale(.8)
 html.winter .desk.noteout .note.don{opacity:1; transform:rotate(-1.5deg); pointer-events:auto}
 .desk .note.don p{font:500 1.55rem/26px var(--pen); color:var(--ink-blue); margin:0}
 .desk .note.don p b{font-weight:700; color:var(--ink-blue)}
+.desk .note.don p.sig{margin-top:6px; text-align:right; font-weight:700}
 .desk .note.don u{text-decoration-thickness:1.5px; text-underline-offset:3px}
 .desk .note.don .dn-ps{font-size:1.3rem; opacity:.8; transform:rotate(-1.5deg); transform-origin:0 50%}
 .note.don .dn-sign{display:block; font:700 1.6rem/1 var(--hand); color:#7a1018}
@@ -1176,6 +1182,7 @@ html.winter .ck-hint{color:#fff}
 </style>
 </head>
 <body>
+<div class="edge-tint t" aria-hidden="true"></div><div class="edge-tint b" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -2289,8 +2296,11 @@ function go(i){
   document.body.classList.toggle("ck-end", s.dataset.s === "m-final");
   /* iPhone Safari paints its top and bottom bars in the page colour: the table's brown, the night sky by the mailbox, wine elsewhere */
   const bar = document.body.classList.contains("tabletop") ? (IS_M2 ? "#173d2c" : "#412a1c") : s.dataset.s === "m-intro" ? (IS_M2 ? "#0a1124" : "#1c0912") : (IS_M2 ? "#0d1730" : "#2b0c15");
-  document.documentElement.style.backgroundColor = bar;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", bar);
+  const edge = !IS_M2 ? [bar, bar] : document.body.classList.contains("tabletop") ? ["#1d392b", "#1a3326"]
+    : s.dataset.s === "m-intro" ? ["#080a1a", "#aab9da"] : ["#0c1429", "#232b40"];   /* green blanket / snowy night by the mailbox / navy */
+  const root = document.documentElement.style;
+  root.backgroundColor = edge[0]; root.setProperty("--edge-t", edge[0]); root.setProperty("--edge-b", edge[1]);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", edge[0]);
   s.classList.remove("enter"); void s.offsetWidth; s.classList.add("enter");
   window.scrollTo(0, 0);
   $("back").hidden = !(cur >= 2 && !s.hasAttribute("data-noback"));
@@ -3685,8 +3695,9 @@ $("pickGame").addEventListener("click", () => { buzz(15); openGame(); });
 if (IS_M2){
   const nt = $("note"); nt.classList.add("don");
   nt.innerHTML = `<p>Psst, Aničko…</p>
-    <p><b>Mr Mafia Man</b> schoval kód od svého kufříku do tvé knížky <u>${MONTH.letter.where || "Wild Dark Shore"}</u>.</p>
+    <p>Kód od svého kufříku jsem si schoval do tvé knížky <u>${MONTH.letter.where || "Wild Dark Shore"}</u>.</p>
     <p>Nikomu ani muk!</p>
+    <p class="sig">Mr Mafia Man</p>
     `;
   document.querySelector(".penv").hidden = true;
   $("dnote").hidden = false; $("case").hidden = false;
