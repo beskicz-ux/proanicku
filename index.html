@@ -351,7 +351,8 @@ button{touch-action:manipulation; -webkit-user-select:none; user-select:none; -w
 /* ---------- iPhone Safari ---------- */
 /* iOS 26 Safari ignores theme-color and tints its top and bottom bars from fixed elements at the screen edges:
    two hairline strips carry each scene's edge colour (go() sets --edge-t / --edge-b) */
-.edge-tint{position:fixed; left:0; right:0; height:3px; z-index:60; background:var(--edge-t, #2b0c15)}
+.edge-tint{position:fixed; left:0; right:0; height:3px; z-index:39;   /* under the full-screen overlays (title card, pop-ups) */
+   background:var(--edge-t, #2b0c15)}
 .edge-tint.t{top:0}
 .edge-tint.b{bottom:0; background:var(--edge-b, #2b0c15)}
 html{background:#2b0c15; touch-action:manipulation; overflow-x:clip}
@@ -2879,7 +2880,7 @@ if (save.ck && !Array.isArray(save.ck.picked)) delete save.ck;   /* an old test 
 const persist = () => { if (!PREVIEW) try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} };
 /* test rounds wiped once, so everything starts fresh for her (each phone does this only once per stamp):
    18. 11. 2026 for the first month, 18. 12. 2026 for Deal or No Deal and the advent calendar */
-const FRESH = "2026-12-18";
+const FRESH = "2026-12-18b";   /* b: wiped again after the last test round */
 if (!PREVIEW && save.fresh !== FRESH){ save = { fresh: FRESH }; persist(); }
 const susenek = n => plural(n, ["sušenka", "sušenky", "sušenek"]);
 const keptPrize = () => save.ck && save.ck.kept != null ? MONTH.prizes[save.ck.seq[save.ck.kept]] : null;
@@ -3086,17 +3087,12 @@ ckGrid.addEventListener("click", e => {
   if (!b || ckBusy) return;
   clearCk(); ckBusy = true; buzz(12);
   b.classList.add("chosen"); ckGrid.classList.add("picking");
-  const n = +b.dataset.i + 1;
-  ckConfirm(`Sušenka číslo ${n}. Konečná odpověď?`, IS_M2 ? "Ano, tenhle!" : "Ano, tahle!", IS_M2 ? "Vyberu jiný" : "Vyberu jinou", () => {
-    ckTimers.push(setTimeout(() => {
-      ckBusy = false; ckPick = n - 1; renderCookies();
-      if (!reduce){ ckStage.classList.add("drop"); ckTimers.push(setTimeout(() => ckStage.classList.remove("drop"), 850)); }
-      ckCookie.focus({preventScroll:true});
-    }, reduce ? 0 : 250));
-  }, () => {
-    b.classList.remove("chosen"); ckGrid.classList.remove("picking"); ckBusy = false;
-    b.focus({preventScroll:true});
-  });
+  const n = +b.dataset.i + 1;   /* picking a cookie needs no confirm: only the Deal does */
+  ckTimers.push(setTimeout(() => {
+    ckBusy = false; ckPick = n - 1; renderCookies();
+    if (!reduce){ ckStage.classList.add("drop"); ckTimers.push(setTimeout(() => ckStage.classList.remove("drop"), 850)); }
+    ckCookie.focus({preventScroll:true});
+  }, reduce ? 0 : 350));
 });
 /* one tap: a knock, then it splits and the slip slides out */
 function crack(){
@@ -3119,13 +3115,10 @@ function crack(){
 }
 ckCookie.addEventListener("click", crack);
 $("ckNext").addEventListener("click", () => {
-  if (ckBusy || !ckOpen()) return;
-  say("Ooo, odvážná. Jestli ho zahodíš, už ti ho nevrátím.");
-  ckConfirm("No deal? Tohle rande zmizí navždy.", "NO DEAL!", "Ještě ne", () => {
-    save.ck.open = false; persist();
-    ckBusy = true; $("ckActions").hidden = true; ckStage.classList.add("toss");
-    ckTimers.push(setTimeout(() => { ckBusy = false; renderCookies(); }, reduce ? 0 : 650));
-  }, () => say(ckLine));
+  if (ckBusy || !ckOpen()) return;   /* No deal goes straight on: only the Deal asks first */
+  save.ck.open = false; persist();
+  ckBusy = true; $("ckActions").hidden = true; ckStage.classList.add("toss");
+  ckTimers.push(setTimeout(() => { ckBusy = false; renderCookies(); }, reduce ? 0 : 650));
 });
 $("ckKeep").addEventListener("click", () => {
   if (ckBusy || !ckOpen()) return;
