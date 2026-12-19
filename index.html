@@ -3191,7 +3191,7 @@ const POSTA = {
   at: "09:00", tz: "+00:00",             // 9:00 na Fuerteventuře
   meet: "2026-12-28T15:00:00+01:00",     // schůzka na nádraží (odpočet po posledním okénku)
   days: [
-    { date:"2026-12-18", opens:"2026-12-18T00:00:00+01:00", kind:"kupon", prize:"1× selfie",
+    { date:"2026-12-18", opens:"2026-12-18T00:00:00+01:00", opened:true, kind:"kupon", prize:"1× selfie",
       text:"Pošli screenshot Markovi. Má 5 minut. Jinak posílá dvě." },
     { date:"2026-12-19", kind:"video", video:"video/2026-12-19.mp4", poster:"video/2026-12-19.jpg",
       text:"Zapni si zvuk a zmáčkni PLAY." },
@@ -3212,7 +3212,8 @@ const POSTA = {
 const PP_OFF = PREVIEW && params.get("cas") ? Date.parse(params.get("cas")) - Date.now() : 0;
 const ppNow = () => Date.now() + PP_OFF;
 const ppOpens = d => Date.parse(d.opens || `${d.date}T${POSTA.at}:00${POSTA.tz}`);
-const ppState = () => { const st = save.posta || (save.posta = { seen:{} }); st.done = st.done || {}; return st; };
+/* opened:true = she already opened it (18. 12.): it stays open without the seal, and a tap shows it again */
+const ppState = () => { const st = save.posta || (save.posta = { seen:{} }); st.done = st.done || {}; POSTA.days.forEach(d => { if (d.opened) st.seen[d.date] = 1; }); return st; };
 const ppCount = () => Math.max(1, POSTA.days.filter(d => ppOpens(d) <= ppNow()).length);   /* how many doors are open */
 const ppDay = d => `${+d.date.slice(8)}. 12.`;
 const ppTime = t => new Date(t).toLocaleTimeString("cs-CZ", { hour:"numeric", minute:"2-digit" });
