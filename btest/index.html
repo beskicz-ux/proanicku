@@ -1204,11 +1204,13 @@ html.winter .ck-hint{color:#fff}
 .vs-card.out{animation:vsFold .28s ease-in both}
 @keyframes vsUnfold{from{opacity:0; transform:scale(.08) rotate(-35deg)}}
 @keyframes vsFold{to{opacity:0; transform:scale(.25) rotate(18deg)}}
-.vs-art{flex:none; height:50%; width:auto; max-width:94%; margin-top:2px}
+.vs-art{flex:none; height:45%; width:auto; max-width:94%; margin-top:2px}
 .vs-txt{flex:1; display:flex; align-items:center; justify-content:center; margin:0; font:600 calc(var(--vs) * .074)/1.08 var(--pen); color:var(--ink-blue); text-align:center; text-wrap:balance}
 .vs-no{position:absolute; top:8px; left:12px; font:700 1.35rem/1 var(--pen); color:#c2405a; transform:rotate(-8deg)}
-.vs-again{flex:none; border:0; background:none; padding:6px 12px; font:600 1.2rem/1 var(--pen); color:#9a5a40; cursor:pointer}
-.vs-again:focus-visible{outline:2px solid #9a5a40; outline-offset:2px}
+.vs-again{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; margin-bottom:8px; padding:0 22px; border:0; border-radius:22px 19px 23px 18px; background:#b8324a; color:#fff8ec; font:700 1.3rem/1 var(--pen); cursor:pointer; position:relative; z-index:1; box-shadow:0 2px 0 #7f1e31, 0 5px 12px rgba(80,30,20,.28); touch-action:manipulation; transition:transform .12s ease-out, box-shadow .12s ease-out}
+.vs-again svg{width:19px; height:19px; flex:none}
+.vs-again:active{transform:translateY(2px) scale(.98); box-shadow:0 0 0 #7f1e31, 0 2px 6px rgba(80,30,20,.28)}
+.vs-again:focus-visible{outline:2px solid #7f1e31; outline-offset:3px}
 .vs-found{display:flex; align-items:center; gap:4px; min-height:1.4rem; font:400 1rem/1 var(--hand); color:var(--muted)}
 .vs-found i{font-style:normal; font-size:1.1rem; line-height:1; color:rgba(255,255,255,.18); transition:color .4s, transform .4s}
 .vs-found i.on{color:var(--c); transform:scale(1.12)}
@@ -3514,7 +3516,7 @@ function vsWire(d){
     say.innerHTML = `Číslo ${n}`;
     await wait(420); if (!alive()) return;
     card.innerHTML = `<b class="vs-no" aria-hidden="true">${n}</b><svg class="vs-art" viewBox="0 0 200 150" aria-hidden="true">${VS_WC}${VS_FLOWERS[n - 1]()}</svg>`
-      + `<p class="vs-txt">${ppEsc((d.vzkazy || [])[n - 1] || "")}</p><button type="button" class="vs-again">zkusit znovu</button>`;
+      + `<p class="vs-txt">${ppEsc((d.vzkazy || [])[n - 1] || "")}</p><button type="button" class="vs-again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.8 3v4.6h-4.6"/></svg>Zkusit znovu</button>`;
     card.style.backgroundImage = `url(${vsGrain()})`;
     card.style.transformOrigin = `${((+ne.getAttribute("x") + 112) / 224 * 100).toFixed(1)}% ${((+ne.getAttribute("y") + 112) / 224 * 100).toFixed(1)}%`;
     card.classList.remove("out"); card.hidden = false; void card.offsetWidth; card.classList.add("in");
