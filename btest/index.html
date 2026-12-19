@@ -1137,41 +1137,44 @@ html.winter .ck-hint{color:#fff}
 .pp-note .mf-body{font-size:1.12rem; line-height:1.45; text-wrap:balance}
 .pp-note .mf-sign{margin-top:16px}
 .pp-note .mf-sign.pen{font:600 1.75rem/1 var(--pen); color:var(--ink-blue)}
-/* 19. 12.: an old camcorder that plays Marek's video */
-.pp-rec{--sw:clamp(150px, calc((100dvh - 330px) * .5625), 200px); position:relative; width:fit-content; margin:0 auto 14px; padding:10px 12px 14px; border-radius:20px 20px 16px 16px;
-  background:linear-gradient(160deg, #4b4e58, #25272e 45%, #17181d); transform:rotate(1.4deg);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 0 rgba(0,0,0,.45), 0 10px 22px rgba(20,10,20,.35)}
-.rec-top{display:flex; align-items:center; gap:10px; margin:0 2px 10px}
-.rec-lens{flex:none; position:relative; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 36% 32%, #9fb0dc 0 7%, #2a3463 20%, #0b0d18 58%, #050507);
-  box-shadow:0 0 0 3px #101114, 0 0 0 5px #5d606b, 0 0 0 6px #1d1e23}
-.rec-lens i{position:absolute; inset:8px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.rec-brand{flex:1; text-align:left; font:italic 800 .8rem/1 var(--body); letter-spacing:.05em; color:#dcdee5}
-.rec-brand b{color:#e6483f}
-.rec-brand small{display:block; margin-top:4px; font:700 .5rem/1 var(--body); font-style:normal; letter-spacing:.2em; color:#8d919c}
-.rec-lamp{flex:none; width:9px; height:9px; border-radius:50%; background:#561c1c; box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
-.pp-rec[data-st="play"] .rec-lamp, .pp-rec[data-st="load"] .rec-lamp{background:#ff3b30; box-shadow:0 0 8px 2px rgba(255,59,48,.7); animation:recBlink 1s steps(1) infinite}
-@keyframes recBlink{50%{opacity:.2}}
-.rec-screen{position:relative; width:var(--sw); aspect-ratio:9/16; border-radius:8px; overflow:hidden; background:#000; cursor:pointer;
-  box-shadow:0 0 0 3px #0b0c10, 0 0 0 5px #3b3e47}
+/* 19. 12.: door 19 is an old video recorder alone, no paper around it: graphite body, a small lens, a speaker slit, rubber keys */
+.pp-sheet.vid .pp-note{width:auto; padding:0; background:none; box-shadow:none; transform:none}
+.pp-sheet.vid .pp-note.in{animation-name:recIn}
+@keyframes recIn{from{opacity:0; transform:translateY(24px) scale(.94)}}
+.pp-sheet.vid .pp-num{position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.pp-sheet.vid #ppHead, .pp-sheet.vid .mf-sign, .pp-sheet.vid .mf-print, .pp-sheet.vid .mf-rose, .pp-sheet.vid .pp-done, .pp-sheet.vid .pp-ok{display:none!important}
+.pp-rec{--sw:clamp(170px, calc((100dvh - 232px) * .5625), 250px); position:relative; width:fit-content; margin:0 auto; padding:14px 12px 16px; border-radius:26px;
+  background:linear-gradient(180deg, #303238 0%, #1e1f24 48%, #16171a 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.5), 0 26px 50px -12px rgba(0,0,0,.75), 0 6px 14px rgba(0,0,0,.4)}
+.rec-top{position:relative; height:12px; margin:0 6px 12px}
+.rec-lens{position:absolute; left:4px; top:0; width:12px; height:12px; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, rgba(150,170,220,.7) 0 8%, rgba(40,50,90,.6) 22%, #07080c 52%); box-shadow:0 0 0 1.5px #0b0b0d, 0 0 0 2.5px rgba(255,255,255,.07)}
+.rec-grill{position:absolute; left:50%; top:4px; width:46px; height:4px; margin-left:-23px; border-radius:3px; background:#0b0c0e; box-shadow:inset 0 1px 1px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06)}
+.rec-lamp{position:absolute; right:4px; top:3px; width:6px; height:6px; border-radius:50%; background:#3a1414; box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.pp-rec[data-st="play"] .rec-lamp, .pp-rec[data-st="load"] .rec-lamp{background:#ff3b30; box-shadow:0 0 6px 1px rgba(255,59,48,.65); animation:recBlink 1.4s steps(1) infinite}
+@keyframes recBlink{50%{opacity:.25}}
+.rec-screen{position:relative; width:var(--sw); aspect-ratio:9/16; border-radius:6px; overflow:hidden; background:#000; cursor:pointer; box-shadow:0 0 0 2px #060607, 0 0 0 3px rgba(255,255,255,.05)}
+.rec-screen::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,0) 38%)}
 .rec-screen video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .rec-blue{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; background:linear-gradient(#1a33c2, #2547df);
-  color:#fff; font:700 1.05rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.08em; text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+  color:#fff; font:700 1rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.08em; text-shadow:2px 2px 0 rgba(0,0,0,.45)}
 .rec-blue b{animation:recBlink 1.2s steps(1) infinite}
-.rec-blue small{font-size:.62rem; letter-spacing:.16em; opacity:.85}
+.rec-blue small{font-size:.6rem; letter-spacing:.14em; opacity:.82}
 .pp-rec:not([data-st="stop"]) .rec-blue{display:none}
 .rec-noise{position:absolute; inset:-20%; opacity:0; pointer-events:none;
   background:repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 1px, rgba(0,0,0,.65) 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 2px, transparent 2px 5px), #222}
 .pp-rec[data-st="load"] .rec-noise{opacity:.92; animation:recNoise .14s steps(3) infinite}
 @keyframes recNoise{33%{transform:translate(-6%,4%)} 66%{transform:translate(5%,-7%)}}
-.rec-scan{position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.13) 2px 3px)}
+.rec-scan{position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.12) 2px 3px)}
 .rec-osd{position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; padding:10px 11px; pointer-events:none;
   font:700 .74rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.06em; color:#fff; text-shadow:1px 1px 0 #000, 0 0 4px rgba(0,0,0,.6)}
-.rec-keys{display:flex; justify-content:center; gap:8px; margin-top:14px}
-.rec-k{width:50px; height:34px; display:grid; place-items:center; padding:0; border:0; border-radius:5px 5px 8px 8px; cursor:pointer; color:#2a2c33;
-  background:linear-gradient(#f2f3f6, #b8bbc4); box-shadow:inset 0 1px 0 #fff, 0 4px 0 #6c707b, 0 6px 7px rgba(0,0,0,.35); transition:transform .08s, box-shadow .08s}
-.rec-k svg{width:18px; height:18px; fill:currentColor}
-.rec-k.play{width:66px; color:#c4271f}
-.rec-k:active{transform:translateY(3px); box-shadow:inset 0 1px 0 #fff, 0 1px 0 #6c707b, 0 2px 3px rgba(0,0,0,.35)}
+.rec-brand{margin:13px 0 0; text-align:center; font:700 .5rem/1 var(--body); letter-spacing:.34em; color:#5e626b; text-shadow:0 1px 0 rgba(255,255,255,.05), 0 -1px 0 rgba(0,0,0,.6)}
+.rec-keys{display:flex; justify-content:center; gap:8px; margin-top:12px}
+.rec-k{width:54px; height:32px; display:grid; place-items:center; padding:0; border:0; border-radius:8px; cursor:pointer; color:#b9bcc4;
+  background:linear-gradient(#393b41, #25262b); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(0,0,0,.4), 0 2px 0 #0b0b0d, 0 4px 8px rgba(0,0,0,.45); transition:transform .08s, box-shadow .08s}
+.rec-k svg{width:15px; height:15px; fill:currentColor}
+.rec-k.play{width:72px; color:#ff5145}
+.rec-k:active{transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 #0b0b0d, 0 1px 3px rgba(0,0,0,.45)}
 .rec-k:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .rec-blue b, .rec-lamp, .rec-noise{animation:none!important} }
 .pp-sub{margin:8px 0 0; max-width:none; font:700 .72rem/1.3 var(--body); letter-spacing:.14em; text-transform:uppercase; color:#7a1018}
@@ -3195,7 +3198,7 @@ const POSTA = {
     { date:"2026-12-18", opens:"2026-12-18T00:00:00+01:00", opened:true, kind:"kupon", prize:"1× selfie",
       text:"Pošli screenshot Markovi. Má 5 minut. Jinak posílá dvě." },
     { date:"2026-12-19", opens:"2026-12-18T00:00:00+01:00", kind:"video", video:"/video/2026-12-19.mp4", poster:"/video/2026-12-19.jpg",
-      text:"Zapni si zvuk a zmáčkni PLAY." },
+      text:"" },
     { date:"2026-12-20", kind:"otazka", text:"Které naše rande bys chtěla zažít úplně znovu?" },
     { date:"2026-12-21", kind:"hlas", hlas:"", text:"Dobré ráno, Aničko. Doufám, že ses vyspala do růžova. Chybíš mi." },
     { date:"2026-12-22", kind:"ukol",   text:"Fotka jako mafiánská šéfová. Sluneční brýle povinné. Pošli Markovi." },
@@ -3241,11 +3244,11 @@ const PP_KEY = {
   full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const ppRecHTML = d => `<div class="pp-rec" id="ppRec" data-st="stop">`
-  + `<div class="rec-top" aria-hidden="true"><span class="rec-lens"><i></i></span><span class="rec-brand">MAFIA<b>CAM</b><small>Hi8 · VIDEO</small></span><span class="rec-lamp"></span></div>`
+  + `<div class="rec-top" aria-hidden="true"><span class="rec-lens"></span><span class="rec-grill"></span><span class="rec-lamp"></span></div>`
   + `<div class="rec-screen"><video id="ppVid" playsinline webkit-playsinline preload="metadata" poster="${ppEsc(d.poster || "")}" src="${ppEsc(d.video)}"></video>`
-  + `<div class="rec-blue" aria-hidden="true"><b>PLAY ▶\uFE0E</b><small>zmáčkni</small></div><div class="rec-noise" aria-hidden="true"></div><div class="rec-scan" aria-hidden="true"></div>`
+  + `<div class="rec-blue" aria-hidden="true"><b>PLAY ▶\uFE0E</b><small>zapni si zvuk</small></div><div class="rec-noise" aria-hidden="true"></div><div class="rec-scan" aria-hidden="true"></div>`
   + `<div class="rec-osd" aria-hidden="true"><span id="recMode">STOP ■</span><span id="recTc">0:00:00</span></div></div>`
-  + `<div class="rec-keys"><button type="button" class="rec-k" data-k="rew" aria-label="Od začátku">${PP_KEY.rew}</button>`
+  + `<div class="rec-brand" aria-hidden="true">VIDEO Hi8</div><div class="rec-keys"><button type="button" class="rec-k" data-k="rew" aria-label="Od začátku">${PP_KEY.rew}</button>`
   + `<button type="button" class="rec-k play" data-k="play" aria-label="Přehrát">${PP_KEY.play}</button>`
   + `<button type="button" class="rec-k" data-k="full" aria-label="Na celou obrazovku">${PP_KEY.full}</button></div></div>`;
 function ppRecWire(){
@@ -3348,7 +3351,7 @@ function openSheet(i){
       + `<div class="pp-cp-stub" aria-hidden="true"><i>♥\uFE0E</i><small>VIP</small></div>`
       + `<i class="pp-cp-h h1" aria-hidden="true">♥\uFE0E</i><i class="pp-cp-h h2" aria-hidden="true">♥\uFE0E</i></div></div>`
       + `<p class="mf-body">${ppEsc(d.text)}</p>`
-    : k === "video" ? ppRecHTML(d) + `<p class="pp-pen">${ppEsc(d.text)}</p>`
+    : k === "video" ? ppRecHTML(d)
     : k === "hlas" ? `<button class="pp-play" type="button" id="ppPlay"><i aria-hidden="true">▶</i><span>Pusť si Marka</span></button>`
     : fromMarek ? `<p class="pp-pen">${ppEsc(d.text)}</p>`
     : `<p class="mf-body">${ppEsc(d.text)}</p>` + (k === "otazka" ? `<p class="pp-sub">Odpověď pošli Markovi</p>` : "");
@@ -3358,6 +3361,7 @@ function openSheet(i){
   const done = !!st.done[d.date];
   $("ppDone").hidden = !task || done;
   const ok = $("ppOk"); ok.hidden = !(task && done); ok.classList.remove("slam");
+  $("ppSheet").classList.toggle("vid", k === "video");   /* the recorder alone, no paper */
   if (k === "video") ppRecWire();
   const sh = $("ppSheet"); sh.classList.remove("out"); sh.hidden = false; sh.scrollTop = 0;
   const e = $("ppNote"); e.classList.remove("in"); void e.offsetWidth; e.classList.add("in");
