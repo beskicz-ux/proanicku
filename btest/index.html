@@ -1250,7 +1250,7 @@ html.winter .ck-hint{color:#fff}
 .geo-open{position:absolute; inset:0; z-index:1; border:0; padding:0; background:transparent; cursor:pointer; touch-action:manipulation}
 .geo-open::after{content:"⤢"; position:absolute; right:6px; top:6px; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(8,10,20,.74); color:#fff; font:700 .95rem/1 var(--body)}
 .geo:not([data-map="mini"]) .geo-open{display:none}
-.geo-mapbar{position:absolute; z-index:1; left:10px; right:10px; top:10px; display:none; align-items:center; justify-content:space-between; gap:8px; pointer-events:none}
+.geo-mapbar{position:absolute; z-index:1; left:10px; right:10px; top:10px; display:none; align-items:center; justify-content:flex-end; gap:8px; pointer-events:none}
 .geo[data-map="open"] .geo-mapbar{display:flex}
 .geo-shut{cursor:pointer; touch-action:manipulation}
 .geo-btn{flex:none; min-height:50px; padding:0 22px; border:0; border-radius:25px 22px 26px 21px; background:#b8324a; color:#fff8ec; font:700 1.4rem/1 var(--pen); cursor:pointer;
@@ -3643,7 +3643,7 @@ function geoHTML(){
   return `<div class="geo" id="geo" data-s="intro" data-map="full"><div class="geo-view" id="geoView"></div>`
     + `<div class="geo-mapbox"><div class="geo-map" id="geoMap"><p class="geo-load">načítám mapu…</p></div>`
     +   `<button type="button" class="geo-open" id="geoOpen" aria-label="Otevřít mapu"></button>`
-    +   `<div class="geo-mapbar"><span class="geo-chip">Ťukni, kde to je</span><button type="button" class="geo-chip geo-shut" id="geoShut">▾ zpět na místo</button></div>`
+    +   `<div class="geo-mapbar"><button type="button" class="geo-chip geo-shut" id="geoShut">▾ zpět na místo</button></div>`
     +   `<button type="button" class="geo-btn geo-guess" id="geoGuess" disabled>Ťukni do mapy</button></div>`
     + `<div class="geo-hud"><button type="button" class="geo-chip geo-x" id="geoX" aria-label="Zpět do kalendáře">✕</button>`
     +   `<span class="geo-chip" id="geoRound"></span><span class="geo-sp"></span><span class="geo-chip" id="geoScore" hidden></span></div></div>`;
@@ -3742,7 +3742,7 @@ function geoWire(d){
   };
   const clear = () => { marks.forEach(m => m.remove()); marks = []; if (mGuess){ mGuess.remove(); mGuess = null; } guess = null; };
   const scene = html => { if (drop){ drop(); drop = null; } view.innerHTML = html || ""; };
-  const pin = cls => L.divIcon({ className:"", html:`<i class="geo-pin ${cls}"></i>`, iconSize:[30, 30], iconAnchor:[4, 30] });
+  const pin = cls => L.divIcon({ className:"", html:`<i class="geo-pin ${cls}"></i>`, iconSize:[30, 30], iconAnchor:[15, 30] });   /* the tip of the pin is on the point */
   const sheet = html => { root.querySelector(".geo-res")?.remove(); root.insertAdjacentHTML("beforeend", `<div class="geo-res">${html}</div>`); return root.querySelector(".geo-res"); };
   const pad = c => ({ paddingTopLeft:[36, 70], paddingBottomRight:[36, (c ? c.offsetHeight : 0) + 28] });
   const fitCZ = c => map && map.fitBounds(GEO_CZ, { ...(root.dataset.map === "mini" ? { padding:[2, 2] } : pad(c)), animate:false });
@@ -3804,7 +3804,7 @@ function geoWire(d){
       L.polyline([guess, p.gps], { color:"#b8324a", weight:3, dashArray:"6 8", opacity:.9 }).addTo(map));
     const c = sheet(`<small>${geoSay(km)}</small><b class="geo-big">0</b><span class="geo-unit">bodů</span><div class="geo-bar"><i></i></div>`
       + `<div class="geo-meta"><span>${km < .2 ? "Přesně tady" : "Vedle o " + geoDist(km)}</span><span>${geoN(got)} / 5 000</span></div>`
-      + `<p class="geo-kde">${ppEsc(p.kde)}</p><p class="geo-line">${ppEsc(p.text)}</p>`
+      + `<p class="geo-kde">${ppEsc(p.kde)}</p>`
       + `<button type="button" class="geo-btn" data-go>${r + 1 < P.length ? "Další místo" : "Výsledky"}</button>`);
     countUp(c.querySelector(".geo-big"), got, c.querySelector(".geo-bar i"), 5000);
     c.querySelector("[data-go]").onclick = () => r + 1 < P.length ? round(r + 1) : final();
