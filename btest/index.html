@@ -3869,10 +3869,9 @@ function geoWire(d){
     P.forEach(p => marks.push(L.marker(p.gps, { icon:pin("here"), keyboard:false }).addTo(map)));
     const c = sheet(`<small>Celkem</small><b class="geo-big">0</b><span class="geo-unit">z ${geoN(max)} bodů</span><div class="geo-bar"><i></i></div>`
       + prize()
-      + `<div class="geo-row"><button type="button" class="geo-btn alt" data-cal>Do kalendáře</button><button type="button" class="geo-btn" data-again>Hrát znovu</button></div>`);
+      + `<div class="geo-row"><button type="button" class="geo-btn alt" data-cal>Do kalendáře</button></div>`);
     countUp(c.querySelector(".geo-big"), t, c.querySelector(".geo-bar i"), max);
     c.querySelector("[data-cal]").onclick = () => $("ppBack").click();
-    c.querySelector("[data-again]").onclick = () => { pts = []; round(0); };
     wirePrize(c);
     setMap("full", () => map.fitBounds(L.latLngBounds(P.map(p => p.gps)), { ...pad(c), maxZoom:12, animate:false }));
     buzz([12, 40, 12, 40, 20]);
