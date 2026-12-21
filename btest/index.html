@@ -1216,48 +1216,74 @@ html.winter .ck-hint{color:#fff}
 .vs-found i.on{color:var(--c); transform:scale(1.12)}
 .vs-found span{margin-left:8px}
 @media (prefers-reduced-motion:reduce){ .vs-card.in, .vs-card.out{animation:none} .vs-say i, .vs-svg{transition:none} }
-/* 21. 12.: door 21 is a GeoGuessr of our places: Street View (or a 360° photo) on top, a map below, tap where it is */
-.pp-sheet.gg{padding:12px 10px 4px; gap:2px; justify-content:flex-start}
-.pp-sheet.gg .pp-note{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:min(440px, 94vw)}
-.pp-sheet.gg .pp-body{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
-.pp-sheet.gg .pp-back{padding:6px 14px}
-.geo{position:relative; display:flex; flex-direction:column; gap:8px; width:100%; flex:1 1 auto; max-height:840px; min-height:380px; margin:0 auto; text-align:left}
-.geo-top{flex:none; display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 4px; color:var(--candle); font:600 1.45rem/1.1 var(--pen)}
-.geo-top b{font:800 .7rem/1 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
-.geo-view, .geo-map{position:relative; border-radius:14px; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.07)}
-.geo-view{flex:1.3 1 0; min-height:150px; background:#0b0f1c}
-.geo-map{flex:1 1 0; min-height:130px; background:#dfe6e9; isolation:isolate}
+/* 21. 12.: door 21 plays like a phone GeoGuessr: the place fills the screen, a small map waits in the corner,
+   tap it to open it, pin, Tipnout; then the map fills the screen with both pins and a result sheet slides up */
+.pp-sheet.gg{padding:0; overflow:hidden}
+.pp-sheet.gg .pp-note{animation:none!important; transform:none!important}
+.pp-sheet.gg .pp-back{position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0 0 0 0)}
+.geo{position:fixed; inset:0; z-index:5; overflow:hidden; background:#05070d; color:#fff; text-align:left; font-family:var(--body); -webkit-tap-highlight-color:transparent}
+.geo-view{position:absolute; inset:0; background:#0b0f1c; overflow:hidden}
 .geo-view::before{content:"načítám…"; position:absolute; inset:0; display:grid; place-items:center; font:600 .85rem/1 var(--body); color:rgba(255,255,255,.4)}
-.geo-view iframe{position:absolute; left:0; top:-76px; width:100%; height:calc(100% + 76px); border:0}   /* the top 76 px hold the place's name: cut off */
-.geo-pano{position:absolute; inset:0; background-repeat:repeat-x; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none}
+.geo-view iframe{position:absolute; left:0; top:-76px; width:calc(100% + 58px); height:calc(100% + 92px); border:0}   /* cut off: the place's name (top), Google's buttons (right), the footer (bottom) */
+.geo-pano{position:absolute; inset:0; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none}
+.geo-pano canvas{display:block; width:100%; height:100%}
+.geo-pano.css{background-repeat:repeat-x}
 .geo-pano.drag{cursor:grabbing}
-.geo-hint{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); padding:7px 13px; border-radius:99px; background:rgba(8,10,20,.62); color:#fff; font:600 .8rem/1 var(--body); pointer-events:none; transition:opacity .5s}
-.geo-credit{position:absolute; right:8px; bottom:6px; font:500 .6rem/1 var(--body); color:rgba(255,255,255,.8); text-shadow:0 1px 2px #000; pointer-events:none}
-.geo-card{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 18px; text-align:center; overflow-y:auto;
-  background:radial-gradient(ellipse at 80% 10%, rgba(120,90,40,.12), transparent 60%), #f4ecd8; color:#2a1d18; box-shadow:inset 0 0 40px rgba(110,70,20,.18)}
-.geo-card.res{background:rgba(244,236,216,.94); animation:geoIn .45s cubic-bezier(.2,.8,.3,1) both}
-@keyframes geoIn{from{opacity:0; transform:scale(.96)}}
-.geo-card small{font:800 .66rem/1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:#8a6a4a}
-.geo-big{font:700 2rem/1.05 var(--pen); color:#b8324a}
-.geo-pts{font:800 .95rem/1 var(--body); color:#2a1d18}
-.geo-kde{margin:6px 0 0; font:700 .95rem/1.2 var(--body); color:#2a1d18}
-.geo-line{margin:0; max-width:30ch; font:600 1.35rem/1.15 var(--pen); color:var(--ink-blue); text-wrap:balance}
-.geo-card p.geo-intro{margin:0; max-width:28ch; font:500 .98rem/1.4 var(--body); color:#4a3a30; text-wrap:balance}
-.geo-list{margin:4px 0 0; padding:0; list-style:none; width:min(100%, 300px); font:600 .85rem/1.5 var(--body); color:#4a3a30}
+.geo-hint{position:absolute; left:50%; top:calc(64px + env(safe-area-inset-top)); transform:translateX(-50%); padding:8px 14px; border-radius:99px; background:rgba(8,10,20,.62); color:#fff; font:600 .8rem/1 var(--body); white-space:nowrap; pointer-events:none; transition:opacity .5s}
+.geo-credit{position:absolute; left:10px; bottom:calc(8px + env(safe-area-inset-bottom)); font:500 .6rem/1 var(--body); color:rgba(255,255,255,.85); text-shadow:0 1px 2px #000; pointer-events:none}
+.geo-hud{position:absolute; z-index:3; top:calc(10px + env(safe-area-inset-top)); left:10px; right:10px; display:flex; align-items:center; gap:8px; pointer-events:none}
+.geo-chip{pointer-events:auto; display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 13px; border:0; border-radius:12px; background:rgba(8,10,20,.74); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:#fff; font:800 .9rem/1 var(--body); box-shadow:0 2px 10px rgba(0,0,0,.3); white-space:nowrap}
+.geo-chip small{font:700 .62rem/1 var(--body); letter-spacing:.12em; color:rgba(255,255,255,.6)}
+.geo-chip[hidden]{display:none}
+.geo-x{width:38px; padding:0; justify-content:center; cursor:pointer; font-size:1.05rem; touch-action:manipulation}
+.geo-sp{flex:1}
+.geo-mapbox{position:absolute; z-index:2; right:12px; bottom:calc(14px + env(safe-area-inset-bottom)); width:142px; height:112px; border-radius:14px; overflow:hidden; background:#dfe6e9;
+  box-shadow:0 0 0 2px rgba(255,255,255,.92), 0 8px 22px rgba(0,0,0,.5);
+  transition:width .32s cubic-bezier(.2,.8,.3,1), height .32s cubic-bezier(.2,.8,.3,1), right .32s cubic-bezier(.2,.8,.3,1), bottom .32s cubic-bezier(.2,.8,.3,1), border-radius .32s, box-shadow .32s}
+.geo[data-map="open"] .geo-mapbox{right:0; bottom:0; width:100%; height:70%; border-radius:20px 20px 0 0; box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.geo[data-map="full"] .geo-mapbox{right:0; bottom:0; width:100%; height:100%; border-radius:0; box-shadow:none}
+.geo-map{position:absolute; inset:0; z-index:0}
+.geo-map .leaflet-container, .geo-map.leaflet-container{font-family:var(--body); background:#dfe6e9}
+.geo-map .leaflet-control-attribution{font-size:9px}
+.geo[data-map="mini"] .leaflet-control-attribution{display:none}
+.geo-open{position:absolute; inset:0; z-index:1; border:0; padding:0; background:transparent; cursor:pointer; touch-action:manipulation}
+.geo-open::after{content:"⤢"; position:absolute; right:6px; top:6px; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(8,10,20,.74); color:#fff; font:700 .95rem/1 var(--body)}
+.geo:not([data-map="mini"]) .geo-open{display:none}
+.geo-mapbar{position:absolute; z-index:1; left:10px; right:10px; top:10px; display:none; align-items:center; justify-content:space-between; gap:8px; pointer-events:none}
+.geo[data-map="open"] .geo-mapbar{display:flex}
+.geo-shut{cursor:pointer; touch-action:manipulation}
+.geo-btn{flex:none; min-height:50px; padding:0 22px; border:0; border-radius:25px 22px 26px 21px; background:#b8324a; color:#fff8ec; font:700 1.4rem/1 var(--pen); cursor:pointer;
+  box-shadow:0 2px 0 #7f1e31, 0 6px 14px rgba(0,0,0,.3); touch-action:manipulation; transition:transform .12s ease-out, box-shadow .12s ease-out, background .2s}
+.geo-btn:active{transform:translateY(2px) scale(.98); box-shadow:0 0 0 #7f1e31, 0 2px 6px rgba(0,0,0,.3)}
+.geo-btn:disabled{background:#3b2f3a; color:rgba(255,248,236,.6); box-shadow:none; cursor:default; transform:none}
+.geo-btn:focus-visible, .geo-chip:focus-visible, .geo-open:focus-visible{outline:2px solid var(--candle); outline-offset:2px}
+.geo-btn.alt{background:#2a1d18; box-shadow:0 2px 0 #120c09, 0 6px 14px rgba(0,0,0,.25)}
+.geo-guess{position:absolute; z-index:1; left:14px; right:14px; bottom:calc(24px + env(safe-area-inset-bottom)); display:none}
+.geo[data-map="open"] .geo-guess{display:block}
+.geo-res{position:absolute; z-index:4; left:0; right:0; bottom:0; max-height:74%; overflow-y:auto; box-sizing:border-box; padding:18px 18px calc(16px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; text-align:center;
+  background:radial-gradient(ellipse at 80% 0%, rgba(120,90,40,.12), transparent 60%), #f4ecd8; color:#2a1d18; box-shadow:0 -10px 30px rgba(0,0,0,.4); animation:geoUp .42s cubic-bezier(.2,.8,.3,1) both}
+@keyframes geoUp{from{transform:translateY(100%)}}
+.geo-res > small{display:block; font:800 .66rem/1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:#8a6a4a}
+.geo-big{display:block; margin-top:6px; font:700 2.3rem/1 var(--pen); color:#b8324a}
+.geo-unit{display:block; margin-top:2px; font:700 .8rem/1 var(--body); color:#6a5040}
+.geo-bar{width:min(100%, 330px); height:10px; margin:12px auto 6px; border-radius:99px; background:rgba(90,60,40,.16); overflow:hidden}
+.geo-bar i{display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg, #e8a92a, #b8324a); transition:width 1s cubic-bezier(.2,.8,.3,1) .15s}
+.geo-meta{display:flex; justify-content:space-between; width:min(100%, 330px); margin:0 auto; font:700 .8rem/1.2 var(--body); color:#6a5040}
+.geo-kde{margin:12px 0 2px; font:800 .95rem/1.2 var(--body); color:#2a1d18}
+.geo-line{margin:0 auto; max-width:30ch; font:600 1.35rem/1.15 var(--pen); color:var(--ink-blue); text-wrap:balance}
+.geo-intro{margin:10px auto 0; max-width:30ch; font:500 .98rem/1.4 var(--body); color:#4a3a30; text-wrap:balance}
+.geo-res .geo-btn{display:block; width:100%; margin-top:14px}
+.geo-row{display:flex; gap:10px; margin-top:14px}
+.geo-row .geo-btn{flex:1; margin:0; padding:0 10px; font-size:1.25rem}
+.geo-list{margin:10px auto 0; padding:0; list-style:none; width:min(100%, 330px); text-align:left; font:600 .85rem/1.55 var(--body); color:#4a3a30}
 .geo-list li{display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed rgba(90,60,40,.25)}
 .geo-list b{color:#b8324a; white-space:nowrap}
-.geo-btn{flex:none; min-height:48px; border:0; border-radius:24px 21px 25px 20px; background:#b8324a; color:#fff8ec; font:700 1.35rem/1 var(--pen); cursor:pointer;
-  box-shadow:0 2px 0 #7f1e31, 0 6px 14px rgba(0,0,0,.35); touch-action:manipulation; transition:transform .12s ease-out, box-shadow .12s ease-out, background .2s}
-.geo-btn:active{transform:translateY(2px) scale(.98); box-shadow:0 0 0 #7f1e31, 0 2px 6px rgba(0,0,0,.3)}
-.geo-btn:disabled{background:#3b2f3a; color:rgba(255,248,236,.55); box-shadow:none; cursor:default; transform:none}
-.geo-btn:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
-.geo-load{position:absolute; inset:0; display:grid; place-items:center; margin:0; font:600 .85rem/1.3 var(--body); color:#6a7a80; text-align:center; padding:12px}
+.geo-load{position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:12px; font:600 .85rem/1.3 var(--body); color:#6a7a80; text-align:center}
 .geo-pin{display:block; width:24px; height:24px; margin:1px 0 0 3px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:#b8324a; border:2.5px solid #fff; box-shadow:0 3px 6px rgba(0,0,0,.4); box-sizing:border-box}
 .geo-pin.here{background:#e8a92a}
 .geo-pin.here::after{content:"♥\FE0E"; position:absolute; inset:0; display:grid; place-items:center; transform:rotate(45deg); color:#fff; font:700 11px/1 var(--body)}
-.geo-map .leaflet-control-attribution{font-size:9px}
-.geo-map .leaflet-container{font-family:var(--body)}
-@media (prefers-reduced-motion:reduce){ .geo-card.res{animation:none} }
+@media (prefers-reduced-motion:reduce){ .geo-res{animation:none} .geo-mapbox, .geo-bar i{transition:none} }
 .pp-sub{margin:8px 0 0; max-width:none; font:700 .72rem/1.3 var(--body); letter-spacing:.14em; text-transform:uppercase; color:#7a1018}
 .pp-pen{margin:0; max-width:none; font:500 1.55rem/1.22 var(--pen); color:var(--ink-blue); text-wrap:balance}
 .pp-play{display:inline-flex; align-items:center; gap:12px; margin:2px auto 0; padding:8px 20px 8px 8px; border:0; border-radius:99px; background:#1b1b1b; color:#f4ecd8;
@@ -3591,10 +3617,12 @@ function vsWire(d){
   draw(); marks(); renderFound(); setStep("barva", "Vyber barvu");
 }
 
-/* 21. 12.: GeoGuessr of our places. A place has either sv (a Google Street View pano, shown in Google's keyless embed)
-   or foto (a 360° photo sphere from Google Maps, dragged by hand here); she taps the map (Leaflet + OpenStreetMap tiles), we score the distance */
+/* 21. 12.: GeoGuessr of our places, played like the phone app. A place has either sv (a Google Street View pano, shown in Google's
+   keyless embed) or foto (a 360° photo sphere from Google Maps, drawn here in WebGL with real perspective; flat fallback without WebGL).
+   The map (Leaflet + OpenStreetMap) is small in the corner; tap it to open it, pin, Tipnout; then it fills the screen with both pins */
 let geoTok = 0, geoLf = null;
 const GEO_CZ = [[48.55, 12.09], [51.06, 18.86]];
+const geoCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const geoLeaflet = () => geoLf || (geoLf = new Promise((res, rej) => {
   if (window.L) return res(window.L);
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
@@ -3612,107 +3640,195 @@ const geoDist = km => km < 1 ? `${Math.max(1, Math.round(km * 1000 / 10) * 10)} 
 const geoSay = km => km < .2 ? "Přesná trefa!" : km < 1 ? "Skoro!" : km < 5 ? "Blízko" : km < 30 ? "Trochu vedle" : "Úplně jinde 😄";
 
 function geoHTML(){
-  return `<div class="geo" id="geo"><div class="geo-top"><span id="geoTitle">Kde to je?</span><b id="geoScore"></b></div>`
-    + `<div class="geo-view" id="geoView"></div>`
-    + `<div class="geo-map" id="geoMap"><p class="geo-load">načítám mapu…</p></div>`
-    + `<button type="button" class="geo-btn" id="geoGo">Hrát</button></div>`;
+  return `<div class="geo" id="geo" data-s="intro" data-map="full"><div class="geo-view" id="geoView"></div>`
+    + `<div class="geo-mapbox"><div class="geo-map" id="geoMap"><p class="geo-load">načítám mapu…</p></div>`
+    +   `<button type="button" class="geo-open" id="geoOpen" aria-label="Otevřít mapu"></button>`
+    +   `<div class="geo-mapbar"><span class="geo-chip">Ťukni, kde to je</span><button type="button" class="geo-chip geo-shut" id="geoShut">▾ zpět na místo</button></div>`
+    +   `<button type="button" class="geo-btn geo-guess" id="geoGuess" disabled>Ťukni do mapy</button></div>`
+    + `<div class="geo-hud"><button type="button" class="geo-chip geo-x" id="geoX" aria-label="Zpět do kalendáře">✕</button>`
+    +   `<span class="geo-chip" id="geoRound"></span><span class="geo-sp"></span><span class="geo-chip" id="geoScore" hidden></span></div></div>`;
 }
-/* a 360° equirectangular photo, dragged sideways (it wraps) and a little up and down */
-function geoPano(el, p, alive){
-  el.innerHTML = `<div class="geo-pano" style="background-image:url('${p.foto}')"></div>`
-    + `<span class="geo-hint">↔ potáhni a rozhlédni se</span><span class="geo-credit">Foto: ${ppEsc(p.autor || "")} · Google Maps</span>`;
-  const pano = el.firstChild, hint = el.querySelector(".geo-hint");
-  let W = 0, H = 0, fx = p.x || .5, fy = 0, drag = null;
-  const put = () => {
-    const cw = el.clientWidth, ch = el.clientHeight; H = ch * 2.2; W = H * 2;
-    const room = Math.min((H - ch) / 2, ch * .45); fy = Math.max(-room, Math.min(room, fy));
-    pano.style.backgroundSize = `${W}px ${H}px`;
-    pano.style.backgroundPosition = `${(cw / 2 - fx * W).toFixed(1)}px ${((ch - H) / 2 + fy).toFixed(1)}px`;
+/* a 360° equirectangular photo: drag to look around, pinch (or the wheel) to zoom. Returns a function that frees the WebGL context */
+function geoSphere(el, p, alive){
+  el.innerHTML = `<div class="geo-pano"></div><span class="geo-hint">↔ potáhni a rozhlédni se</span><span class="geo-credit">Foto: ${ppEsc(p.autor || "")} · Google Maps</span>`;
+  const box = el.firstChild, hint = el.querySelector(".geo-hint"), live = () => alive() && box.isConnected;
+  const x0 = p.x ?? .5, ptr = new Map();
+  let yaw = (x0 - .5) * 2 * Math.PI, pitch = 0, f = el.clientHeight > el.clientWidth ? 1 : .72, fx = x0, fy = 0;
+  let gl = null, U = null, raf = 0, flat = false, pinch = null;
+  const flatH = () => Math.max(el.clientHeight * 1.3, el.clientWidth * 2.4);
+  const draw = () => {
+    raf = 0; if (!live()) return;
+    const w = el.clientWidth, h = el.clientHeight;
+    if (flat){
+      const H = flatH(), W = H * 2, room = (H - h) / 2 * .9; fy = Math.max(-room, Math.min(room, fy));
+      box.style.backgroundSize = `${W}px ${H}px`;
+      box.style.backgroundPosition = `${(w / 2 - fx * W).toFixed(1)}px ${((h - H) / 2 + fy).toFixed(1)}px`; return;
+    }
+    if (!gl) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), cv = gl.canvas, W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+    gl.viewport(0, 0, W, H); gl.uniform2f(U.res, W, H); gl.uniform1f(U.yaw, yaw); gl.uniform1f(U.pitch, pitch); gl.uniform1f(U.f, f);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  put();
-  pano.addEventListener("pointerdown", e => { drag = { x:e.clientX, y:e.clientY, fx, fy }; pano.setPointerCapture(e.pointerId); pano.classList.add("drag"); hint.style.opacity = 0; });
-  pano.addEventListener("pointermove", e => { if (!drag) return; fx = drag.fx - (e.clientX - drag.x) / W; fx -= Math.floor(fx); fy = drag.fy + (e.clientY - drag.y); put(); });
-  const up = () => { drag = null; pano.classList.remove("drag"); };
-  pano.addEventListener("pointerup", up); pano.addEventListener("pointercancel", up);
-  if (window.ResizeObserver){ const ro = new ResizeObserver(() => alive() ? put() : ro.disconnect()); ro.observe(el); }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  const toFlat = () => { flat = true; gl = null; box.textContent = ""; box.classList.add("css"); box.style.backgroundImage = `url('${p.foto}')`; ask(); };
+  const setup = im => {
+    const cv = document.createElement("canvas"), g = cv.getContext("webgl", { antialias:false, depth:false, stencil:false });
+    if (!g || g.getParameter(g.MAX_TEXTURE_SIZE) < Math.max(im.naturalWidth, im.naturalHeight)) return false;
+    const sh = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); return g.getShaderParameter(o, g.COMPILE_STATUS) ? o : null; };
+    const vs = sh(g.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }");
+    const fs = sh(g.FRAGMENT_SHADER, `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D t; uniform vec2 res; uniform float yaw; uniform float pitch; uniform float f;
+void main(){
+  vec2 q = (gl_FragCoord.xy / res) * 2. - 1.; q.x *= res.x / res.y;
+  vec3 d = normalize(vec3(q * f, 1.));
+  float c = cos(pitch), s = sin(pitch); d = vec3(d.x, d.y * c + d.z * s, d.z * c - d.y * s);
+  c = cos(yaw); s = sin(yaw); d = vec3(d.x * c + d.z * s, d.y, d.z * c - d.x * s);
+  gl_FragColor = texture2D(t, vec2(atan(d.x, d.z) / 6.2831853 + .5, .5 - asin(clamp(d.y, -1., 1.)) / 3.1415927));
+}`);
+    if (!vs || !fs) return false;
+    const pr = g.createProgram(); g.attachShader(pr, vs); g.attachShader(pr, fs); g.linkProgram(pr);
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) return false;
+    g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+    const a = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
+    g.bindTexture(g.TEXTURE_2D, g.createTexture());
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+    try { g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im); } catch (e){ return false; }   /* a photo without CORS throws here */
+    U = { res:g.getUniformLocation(pr, "res"), yaw:g.getUniformLocation(pr, "yaw"), pitch:g.getUniformLocation(pr, "pitch"), f:g.getUniformLocation(pr, "f") };
+    gl = g; box.append(cv); return true;
+  };
+  const zoom = k => { f = Math.max(.3, Math.min(1.5, k)); ask(); };
+  box.addEventListener("pointerdown", e => {
+    try { box.setPointerCapture(e.pointerId); } catch (_){}
+    ptr.set(e.pointerId, [e.clientX, e.clientY]); box.classList.add("drag"); hint.style.opacity = 0;
+    if (ptr.size === 2){ const [A, B] = [...ptr.values()]; pinch = { d:Math.hypot(A[0] - B[0], A[1] - B[1]) || 1, f }; }
+  });
+  box.addEventListener("pointermove", e => {
+    const o = ptr.get(e.pointerId); if (!o) return;
+    const dx = e.clientX - o[0], dy = e.clientY - o[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch){ if (!flat){ const [A, B] = [...ptr.values()]; zoom(pinch.f * pinch.d / Math.max(1, Math.hypot(A[0] - B[0], A[1] - B[1]))); } return; }
+    if (flat){ fx -= dx / (flatH() * 2); fx -= Math.floor(fx); fy += dy; }
+    else { const k = 2 * f / (el.clientHeight || 1); yaw -= dx * k; pitch = Math.max(-1.45, Math.min(1.45, pitch + dy * k)); }
+    ask();
+  });
+  const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) box.classList.remove("drag"); };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("wheel", e => { if (flat) return; e.preventDefault(); zoom(f * Math.exp(e.deltaY * .0015)); }, { passive:false });
+  const im = new Image(); im.crossOrigin = "anonymous";
+  im.onload = () => { if (live() && !setup(im)) toFlat(); ask(); };
+  im.onerror = () => { if (live()) toFlat(); };
+  im.src = p.foto;
+  if (window.ResizeObserver){ const ro = new ResizeObserver(() => live() ? ask() : ro.disconnect()); ro.observe(el); }
+  return () => { if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext(); gl = null; };
 }
 function geoWire(d){
-  const tok = ++geoTok, P = d.mista || [], root = $("geo"), view = $("geoView"), mapEl = $("geoMap"), btn = $("geoGo"), title = $("geoTitle"), score = $("geoScore");
+  const tok = ++geoTok, P = d.mista || [], root = $("geo"), view = $("geoView"), mapEl = $("geoMap"), go = $("geoGuess"), rnd = $("geoRound"), score = $("geoScore");
   const alive = () => tok === geoTok && root.isConnected;
   const st = ppState(); st.geo = st.geo || {};
-  let L = null, map = null, guess = null, mGuess = null, marks = [], r = -1, pts = [], state = "intro";
-  P.forEach(p => { if (p.foto){ const im = new Image(); im.src = p.foto; } });   /* the photo spheres are big: start loading them now */
+  let L = null, map = null, guess = null, mGuess = null, marks = [], r = -1, pts = [], sizeT = 0, drop = null;
+  P.forEach(p => { if (p.foto){ const im = new Image(); im.crossOrigin = "anonymous"; im.src = p.foto; } });   /* the photo spheres are big: start loading them now */
   const total = () => pts.reduce((a, b) => a + b, 0);
-  const setScore = () => { score.textContent = pts.length ? `${geoN(total())} bodů` : st.geo.best ? `rekord ${geoN(st.geo.best)}` : ""; };
+  const hud = () => {
+    rnd.innerHTML = r < 0 ? "<small>NAŠE MÍSTA</small>" : `<small>MÍSTO</small> ${r + 1}/${P.length}`;
+    const best = r < 0 && st.geo.best;
+    score.hidden = r < 0 && !best;
+    score.innerHTML = best ? `<small>REKORD</small> ${geoN(st.geo.best)}` : `<small>BODY</small> ${geoN(total())}`;
+  };
   const clear = () => { marks.forEach(m => m.remove()); marks = []; if (mGuess){ mGuess.remove(); mGuess = null; } guess = null; };
+  const scene = html => { if (drop){ drop(); drop = null; } view.innerHTML = html || ""; };
   const pin = cls => L.divIcon({ className:"", html:`<i class="geo-pin ${cls}"></i>`, iconSize:[30, 30], iconAnchor:[4, 30] });
-  const card = (html, cls = "") => { view.querySelector(".geo-card")?.remove(); view.insertAdjacentHTML("beforeend", `<div class="geo-card ${cls}">${html}</div>`); };
-  const setBtn = (t, on = true) => { btn.textContent = t; btn.disabled = !on; };
-  const fitCZ = () => map && map.fitBounds(GEO_CZ, { padding:[6, 6] });
-
+  const sheet = html => { root.querySelector(".geo-res")?.remove(); root.insertAdjacentHTML("beforeend", `<div class="geo-res">${html}</div>`); return root.querySelector(".geo-res"); };
+  const pad = c => ({ paddingTopLeft:[36, 70], paddingBottomRight:[36, (c ? c.offsetHeight : 0) + 28] });
+  const fitCZ = c => map && map.fitBounds(GEO_CZ, { ...(root.dataset.map === "mini" ? { padding:[2, 2] } : pad(c)), animate:false });
+  /* the map box animates its size (.32 s). Leaflet is told every time its box changes size (so a tap always lands where she
+     tapped), and the view is fitted only once the box has stopped changing size */
+  const box = mapEl.parentNode;
+  let after = null;
+  const settle = () => { clearTimeout(sizeT); if (!after) return; const fn = after; after = null; if (alive() && map){ map.invalidateSize({ pan:false }); fn(); } };
+  const soon = ms => { clearTimeout(sizeT); sizeT = setTimeout(settle, ms); };
+  if (window.ResizeObserver){ const ro = new ResizeObserver(() => { if (!alive()) return ro.disconnect(); if (!map) return; map.invalidateSize({ pan:false }); if (after) soon(220); }); ro.observe(mapEl); }
+  box.addEventListener("transitionend", e => { if (e.target === box && (e.propertyName === "height" || e.propertyName === "width") && after) soon(60); });
+  const setMap = (m, then) => { const same = root.dataset.map === m; root.dataset.map = m; after = then || (() => {}); soon(same || geoCalm() ? 30 : 900); };
+  const countUp = (el, to, bar, of) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = `${(to / of * 100).toFixed(1)}%`; }));
+    if (geoCalm()){ el.textContent = geoN(to); return; }
+    const t0 = performance.now(), step = t => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; el.textContent = geoN(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
   const mapReady = () => map ? Promise.resolve() : geoLeaflet().then(lf => {
     if (!alive()) return;
     L = lf; mapEl.innerHTML = "";
-    map = L.map(mapEl, { zoomControl:false, attributionControl:true, worldCopyJump:false, minZoom:5, maxZoom:18 });
+    map = L.map(mapEl, { zoomControl:false, attributionControl:true, minZoom:4, maxZoom:18, zoomSnap:.5 });
     map.attributionControl.setPrefix(false);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       { maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-    fitCZ(); setTimeout(() => alive() && map.invalidateSize(), 350);
+    fitCZ(root.querySelector(".geo-res"));
     map.on("click", e => {
-      if (state !== "guess") return;
+      if (root.dataset.s !== "guess" || root.dataset.map !== "open") return;
       guess = [e.latlng.lat, e.latlng.lng];
       if (mGuess) mGuess.setLatLng(e.latlng); else mGuess = L.marker(e.latlng, { icon:pin("you"), keyboard:false }).addTo(map);
-      setBtn("Tipnout"); buzz(8);
+      go.disabled = false; go.textContent = "Tipnout"; buzz(8);
     });
   });
+
   const intro = () => {
-    state = "intro"; title.textContent = "Kde to je?"; setScore();
-    view.innerHTML = "";
-    card(`<small>Mafiánský GeoGuessr</small><b class="geo-big">Naše místa</b>`
-      + `<p class="geo-intro">5 míst, kde jsme spolu byli. Rozhlédni se, ťukni do mapy, kde to je, a tipni si.</p>`);
-    setBtn("Hrát");
+    r = -1; pts = []; root.dataset.s = "intro"; clear(); scene(); hud();
+    const c = sheet(`<small>Naše místa</small><b class="geo-big">Kde to je?</b>`
+      + `<p class="geo-intro">5 míst, kde jsme spolu byli. Rozhlédni se, pak otevři mapu vpravo dole, ťukni, kde to je, a tipni si.</p>`
+      + `<button type="button" class="geo-btn" data-go>Hrát</button>`);
+    const b = c.querySelector("[data-go]");
+    b.onclick = () => {
+      b.disabled = true; b.textContent = "načítám mapu…";
+      mapReady().then(() => alive() && round(0)).catch(() => { if (alive()){ b.disabled = false; b.textContent = "Zkusit znovu";
+        mapEl.innerHTML = `<p class="geo-load">Mapa se nenačetla. Zkontroluj internet a zkus to znovu.</p>`; } });
+    };
+    setMap("full", () => fitCZ(c));
   };
   const round = i => {
-    r = i; state = "guess"; clear(); const p = P[i];
-    title.textContent = `Místo ${i + 1} z ${P.length}`; setScore();
-    view.innerHTML = "";
-    if (p.foto) geoPano(view, p, alive);
-    else view.innerHTML = `<iframe title="Street View" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!4v1766275200000!6m8!1m7!1s${p.sv}!2m2!1d${p.cam[0]}!2d${p.cam[1]}!3f${p.h || 0}!4f0!5f0.78"></iframe>`;
-    fitCZ(); setBtn("Přibliž mapu a ťukni, kde to je", false);
+    r = i; root.dataset.s = "guess"; clear(); root.querySelector(".geo-res")?.remove(); hud();
+    const p = P[i];
+    if (p.foto){ scene(); drop = geoSphere(view, p, alive); }
+    else scene(`<iframe title="Street View" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!4v1766275200000!6m8!1m7!1s${p.sv}!2m2!1d${p.cam[0]}!2d${p.cam[1]}!3f${p.h || 0}!4f0!5f0.78"></iframe>`);
+    go.disabled = true; go.textContent = "Ťukni do mapy, kde to je";
+    setMap("mini", () => fitCZ());
   };
   const reveal = () => {
-    const p = P[r], km = geoKm(guess, p.gps), got = geoPts(km); pts.push(got); state = "reveal"; setScore();
-    const here = L.marker(p.gps, { icon:pin("here"), keyboard:false }).addTo(map);
-    const line = L.polyline([guess, p.gps], { color:"#b8324a", weight:3, dashArray:"6 8", opacity:.9 }).addTo(map);
-    marks.push(here, line);
-    map.fitBounds(L.latLngBounds([guess, p.gps]).pad(.4), { maxZoom:16, animate:!reduce });
-    card(`<small>${geoSay(km)}</small><b class="geo-big">${km < .2 ? "Trefa!" : "Vedle o " + geoDist(km)}</b>`
-      + `<span class="geo-pts">+ ${geoN(got)} bodů</span><p class="geo-kde">${ppEsc(p.kde)}</p><p class="geo-line">${ppEsc(p.text)}</p>`, "res");
+    const p = P[r], km = geoKm(guess, p.gps), got = geoPts(km); pts.push(got); root.dataset.s = "reveal"; hud();
+    marks.push(L.marker(p.gps, { icon:pin("here"), keyboard:false }).addTo(map),
+      L.polyline([guess, p.gps], { color:"#b8324a", weight:3, dashArray:"6 8", opacity:.9 }).addTo(map));
+    const c = sheet(`<small>${geoSay(km)}</small><b class="geo-big">0</b><span class="geo-unit">bodů</span><div class="geo-bar"><i></i></div>`
+      + `<div class="geo-meta"><span>${km < .2 ? "Přesně tady" : "Vedle o " + geoDist(km)}</span><span>${geoN(got)} / 5 000</span></div>`
+      + `<p class="geo-kde">${ppEsc(p.kde)}</p><p class="geo-line">${ppEsc(p.text)}</p>`
+      + `<button type="button" class="geo-btn" data-go>${r + 1 < P.length ? "Další místo" : "Výsledky"}</button>`);
+    countUp(c.querySelector(".geo-big"), got, c.querySelector(".geo-bar i"), 5000);
+    c.querySelector("[data-go]").onclick = () => r + 1 < P.length ? round(r + 1) : final();
+    setMap("full", () => map.fitBounds(L.latLngBounds([guess, p.gps]), { ...pad(c), maxZoom:16, animate:false }));
     buzz(km < 1 ? [12, 40, 12] : 14);
-    setBtn(r + 1 < P.length ? "Další místo" : "Výsledky");
   };
   const final = () => {
-    state = "final"; clear(); const t = total(), max = P.length * 5000;
-    st.geo.best = Math.max(st.geo.best || 0, t); st.geo.last = t; persist();
-    title.textContent = "Výsledek"; setScore();
+    root.dataset.s = "final"; clear(); scene(); const t = total(), max = P.length * 5000;
+    st.geo.best = Math.max(st.geo.best || 0, t); st.geo.last = t; persist(); r = P.length - 1; hud();
     P.forEach(p => marks.push(L.marker(p.gps, { icon:pin("here"), keyboard:false }).addTo(map)));
-    map.fitBounds(L.latLngBounds(P.map(p => p.gps)).pad(.15), { animate:!reduce });
     const rank = t >= max * .88 ? "Mafiánská navigace. Najdeš mě všude." : t >= max * .6 ? "Pamatuješ si to líp než já." : t >= max * .32 ? "Dobrý! Pár míst ti uteklo." : "Nevadí. Hlavně že jsi tam byla se mnou.";
-    view.innerHTML = "";
-    card(`<small>Celkem</small><b class="geo-big">${geoN(t)} / ${geoN(max)}</b><p class="geo-line">${rank}</p>`
-      + `<ol class="geo-list">${P.map((p, i) => `<li><span>${ppEsc(p.kde)}</span><b>${geoN(pts[i] || 0)}</b></li>`).join("")}</ol>`);
-    buzz([12, 40, 12, 40, 20]); setBtn("Hrát znovu");
+    const c = sheet(`<small>Celkem</small><b class="geo-big">0</b><span class="geo-unit">z ${geoN(max)} bodů</span><div class="geo-bar"><i></i></div>`
+      + `<p class="geo-line">${rank}</p><ol class="geo-list">${P.map((p, i) => `<li><span>${ppEsc(p.kde)}</span><b>${geoN(pts[i] || 0)}</b></li>`).join("")}</ol>`
+      + `<div class="geo-row"><button type="button" class="geo-btn alt" data-cal>Do kalendáře</button><button type="button" class="geo-btn" data-again>Hrát znovu</button></div>`);
+    countUp(c.querySelector(".geo-big"), t, c.querySelector(".geo-bar i"), max);
+    c.querySelector("[data-cal]").onclick = () => $("ppBack").click();
+    c.querySelector("[data-again]").onclick = () => { pts = []; round(0); };
+    setMap("full", () => map.fitBounds(L.latLngBounds(P.map(p => p.gps)), { ...pad(c), maxZoom:12, animate:false }));
+    buzz([12, 40, 12, 40, 20]);
   };
-  btn.addEventListener("click", () => {
-    if (btn.disabled) return;
-    if (state === "intro" || state === "final"){
-      setBtn("načítám mapu…", false);
-      mapReady().then(() => { if (alive()){ pts = []; round(0); } })
-        .catch(() => { if (alive()){ setBtn("Zkusit znovu"); mapEl.innerHTML = `<p class="geo-load">Mapa se nenačetla. Zkontroluj internet a zkus to znovu.</p>`; } });
-    }
-    else if (state === "guess" && guess) reveal();
-    else if (state === "reveal") r + 1 < P.length ? round(r + 1) : final();
-  });
+  $("geoOpen").onclick = () => { setMap("open", () => { if (!guess) fitCZ(); }); buzz(6); };
+  $("geoShut").onclick = () => setMap("mini", () => guess ? map.setView(guess, Math.min(map.getZoom(), 9)) : fitCZ());
+  $("geoX").onclick = () => $("ppBack").click();
+  go.onclick = () => { if (!go.disabled && root.dataset.s === "guess" && guess) reveal(); };
   intro();
   mapReady().catch(() => {});   /* load the map while she reads the intro */
 }
