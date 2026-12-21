@@ -3828,6 +3828,7 @@ function geoWire(d){
   };
   /* every 5 000 points of her best game = 1 photo of Marek, at a time she picks; she sends him the score and the times */
   const PHOTO = 5000;
+  const GEO_DB = "https://mlgedjxcoqaccbzxtmsu.supabase.co", GEO_KEY = "sb_publishable_U1OfGCnogCusRBjEtQckGA_RPYUnRwo";
   const photos = () => Math.min(P.length, Math.floor((st.geo.best || 0) / PHOTO));
   const fotek = n => n === 1 ? "fotku" : n < 5 ? "fotky" : "fotek";
   const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
@@ -3846,15 +3847,25 @@ function geoWire(d){
     const check = () => {
       st.geo.times = ins.map(x => x.value); persist();
       ins.forEach(x => { const em = x.parentNode.querySelector("em"); x.parentNode.classList.toggle("set", !!x.value); em.textContent = x.value ? when(x.value).replace(" v ", "\n") : "kdy?"; });
-      send.hidden = !ins.every(x => x.value);
+      send.hidden = !ins.every(x => x.value); send.disabled = false; send.textContent = "Poslat Markovi"; out.hidden = true;
     };
     ins.forEach(x => { x.oninput = check; x.onchange = check; x.onclick = () => { try { x.showPicker && x.showPicker(); } catch (_){} }; });
     check();
+    /* the times go straight to Marek's database (Supabase "Channel HQ", table anicka_fotky, write-only function);
+       if that fails she can still share them as a message */
     send.onclick = async () => {
+      const show = t => { out.textContent = t; out.hidden = false; };
+      const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || "") + (/\/btest\b/.test(location.pathname) ? " · TEST" : "");
+      buzz(10); send.disabled = true; send.textContent = "Posílám…";
+      try {
+        const r = await fetch(GEO_DB + "/rest/v1/rpc/anicka_fotky_send", { method:"POST", headers:{ apikey:GEO_KEY, "Content-Type":"application/json" },
+          body: JSON.stringify({ p_body: st.geo.best || 0, p_kdy: ins.map(x => new Date(x.value).toISOString()), p_zona: zone }) });
+        if (!r.ok) throw new Error(r.status);
+        send.textContent = "Posláno ✓"; st.geo.sent = Date.now(); persist(); show("Marek to má. Teď čekej. 😏"); buzz([10, 40, 18]);
+        return;
+      } catch (_){ send.disabled = false; send.textContent = "Poslat Markovi"; }
       const text = `Okénko 21: mám ${geoN(st.geo.best || 0)} bodů, takže ${n} ${fotek(n)} od tebe 📸\nChci je (můj čas):\n`
         + ins.map((x, i) => `${i + 1}. ${when(x.value)}`).join("\n");
-      const show = t => { out.textContent = t; out.hidden = false; };
-      buzz(10);
       if (navigator.share){
         try { await navigator.share({ text }); show("Posláno. Teď čekej. 😏"); return; }
         catch (e){ if (e && e.name === "AbortError") return; }
