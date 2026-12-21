@@ -1264,7 +1264,7 @@ html.winter .ck-hint{color:#fff}
 .geo-res{position:absolute; z-index:4; left:0; right:0; bottom:0; max-height:74%; overflow-y:auto; box-sizing:border-box; padding:18px 18px calc(16px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; text-align:center;
   background:radial-gradient(ellipse at 80% 0%, rgba(120,90,40,.12), transparent 60%), #f4ecd8; color:#2a1d18; box-shadow:0 -10px 30px rgba(0,0,0,.4); animation:geoUp .42s cubic-bezier(.2,.8,.3,1) both}
 @keyframes geoUp{from{transform:translateY(100%)}}
-.geo-res > small, .geo-prize small{display:block; font:800 .66rem/1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:#8a6a4a}
+.geo-res > small{display:block; font:800 .66rem/1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:#8a6a4a}
 .geo-big{display:block; margin-top:6px; font:700 2.3rem/1 var(--pen); color:#b8324a}
 .geo-unit{display:block; margin-top:2px; font:700 .8rem/1 var(--body); color:#6a5040}
 .geo-bar{width:min(100%, 330px); height:10px; margin:12px auto 6px; border-radius:99px; background:rgba(90,60,40,.16); overflow:hidden}
@@ -1285,17 +1285,12 @@ html.winter .ck-hint{color:#fff}
 .geo-pin.here::after{content:"♥\FE0E"; position:absolute; inset:0; display:grid; place-items:center; transform:rotate(45deg); color:#fff; font:700 11px/1 var(--body)}
 /* the prize: every 5 000 points of her best game = 1 photo of Marek, at a time she picks */
 .geo[data-s="final"] .geo-res{max-height:88%}
-.geo-prize{margin:12px auto 0; width:min(100%, 330px); box-sizing:border-box; padding:12px 12px 14px; border:1.5px dashed rgba(184,50,74,.45); border-radius:16px; background:rgba(255,255,255,.4)}
-.geo-prize small{display:block}
-.geo-cams{margin:6px 0 2px; font-size:1.55rem; letter-spacing:6px}
-.geo-cams i{font-style:normal; opacity:.2; filter:grayscale(1)}
-.geo-cams i.on{opacity:1; filter:none}
-.geo-won{margin:4px 0 0; font:700 1.05rem/1.35 var(--body); color:#2a1d18}
+.geo-prize{margin:14px auto 0; width:min(100%, 330px)}
+.geo-won{margin:0; font:700 1.08rem/1.35 var(--body); color:#2a1d18}
 .geo-won b{color:#b8324a}
-.geo-prize .geo-intro{margin-top:4px; font-size:.88rem}
+.geo-rule{margin:3px 0 0; font:600 .78rem/1.3 var(--body); color:#8a6a4a}
 .geo-times{display:grid; gap:7px; margin-top:10px}
-.geo-times label{display:flex; align-items:center; justify-content:space-between; gap:10px; font:700 .85rem/1 var(--body); color:#4a3a30; text-align:left}
-.geo-times input{flex:1; min-width:0; max-width:210px; box-sizing:border-box; padding:8px 10px; border:1px solid rgba(90,60,40,.35); border-radius:10px; background:#fffaf0; color:#2a1d18; font:600 16px/1.2 var(--body)}
+.geo-times input{display:block; width:100%; box-sizing:border-box; min-height:44px; padding:8px 12px; border:1px solid rgba(90,60,40,.3); border-radius:12px; background:#fffaf0; color:#2a1d18; font:600 16px/1.2 var(--body); text-align:center}
 .geo-prize .geo-btn{margin-top:12px}
 .geo-sent{margin:8px 0 0; font:600 .85rem/1.4 var(--body); color:#4a3a30; white-space:pre-line}
 @media (prefers-reduced-motion:reduce){ .geo-res{animation:none} .geo-mapbox, .geo-bar i{transition:none} }
@@ -3833,14 +3828,10 @@ function geoWire(d){
   const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
   const prize = () => {
     const n = photos(), best = st.geo.best || 0, times = st.geo.times || [];
-    const cams = P.map((_, i) => `<i${i < n ? ' class="on"' : ""}>📸</i>`).join("");
-    const more = n < P.length ? `Další fotka za ${geoN(PHOTO - best % PHOTO)} bodů. Klidně hraj znovu.` : "Víc fotek už vyhrát nejde. 😏";
-    if (!n) return `<div class="geo-prize"><small>Výhra</small><p class="geo-cams" aria-hidden="true">${cams}</p>`
-      + `<p class="geo-won">Každých 5 000 bodů = 1 moje fotka.</p><p class="geo-intro">Na první ti chybí ${geoN(PHOTO - best)} bodů. Zkus to znovu.</p></div>`;
-    return `<div class="geo-prize"><small>Výhra</small><p class="geo-cams" aria-hidden="true">${cams}</p>`
-      + `<p class="geo-won">Vyhrála jsi <b>${n} ${fotek(n)}</b> ode mě.</p>`
-      + `<p class="geo-intro">${(st.geo.last || 0) < best ? `Počítá se tvůj rekord ${geoN(best)} bodů. ` : ""}Každých 5 000 bodů = 1 fotka, kdykoliv si řekneš. ${more}</p>`
-      + `<div class="geo-times">${Array.from({ length:n }, (_, i) => `<label>${i + 1}. fotka<input type="datetime-local" data-t="${i}" min="${localNow()}" value="${ppEsc(times[i] || "")}"></label>`).join("")}</div>`
+    const rule = ((st.geo.last || 0) < best ? `Podle rekordu ${geoN(best)} · ` : "") + "5 000 bodů = 1 fotka";
+    if (!n) return `<div class="geo-prize"><p class="geo-won">Na fotku ode mě chybí ${geoN(PHOTO - best)} bodů</p><p class="geo-rule">${rule}</p></div>`;
+    return `<div class="geo-prize"><p class="geo-won">Vyhrála jsi <b>${n} ${fotek(n)}</b> ode mě 📸</p><p class="geo-rule">${rule} · vyber, kdy je chceš</p>`
+      + `<div class="geo-times">${Array.from({ length:n }, (_, i) => `<input type="datetime-local" data-t="${i}" aria-label="${i + 1}. fotka" min="${localNow()}" value="${ppEsc(times[i] || "")}">`).join("")}</div>`
       + `<button type="button" class="geo-btn" data-send disabled>Vyber čas u každé fotky</button><p class="geo-sent" hidden></p></div>`;
   };
   const wirePrize = c => {
@@ -3871,9 +3862,8 @@ function geoWire(d){
     root.dataset.s = "final"; clear(); scene(); const t = total(), max = P.length * 5000;
     st.geo.best = Math.max(st.geo.best || 0, t); st.geo.last = t; persist(); r = P.length - 1; hud();
     P.forEach(p => marks.push(L.marker(p.gps, { icon:pin("here"), keyboard:false }).addTo(map)));
-    const rank = t >= max * .88 ? "Mafiánská navigace. Najdeš mě všude." : t >= max * .6 ? "Pamatuješ si to líp než já." : t >= max * .32 ? "Dobrý! Pár míst ti uteklo." : "Nevadí. Hlavně že jsi tam byla se mnou.";
     const c = sheet(`<small>Celkem</small><b class="geo-big">0</b><span class="geo-unit">z ${geoN(max)} bodů</span><div class="geo-bar"><i></i></div>`
-      + `<p class="geo-line">${rank}</p>${prize()}<ol class="geo-list">${P.map((p, i) => `<li><span>${ppEsc(p.kde)}</span><b>${geoN(pts[i] || 0)}</b></li>`).join("")}</ol>`
+      + prize()
       + `<div class="geo-row"><button type="button" class="geo-btn alt" data-cal>Do kalendáře</button><button type="button" class="geo-btn" data-again>Hrát znovu</button></div>`);
     countUp(c.querySelector(".geo-big"), t, c.querySelector(".geo-bar i"), max);
     c.querySelector("[data-cal]").onclick = () => $("ppBack").click();
