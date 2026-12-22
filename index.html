@@ -1142,6 +1142,58 @@ html.winter .ck-hint{color:#fff}
 @keyframes recIn{from{opacity:0; transform:translateY(24px) scale(.94)}}
 .pp-sheet.vid .pp-num, .pp-sheet.vest .pp-num{position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .pp-sheet.vest #ppHead, .pp-sheet.vest .mf-sign, .pp-sheet.vest .mf-print, .pp-sheet.vest .mf-rose, .pp-sheet.vest .pp-done, .pp-sheet.vest .pp-ok, .pp-sheet.vid #ppHead, .pp-sheet.vid .mf-sign, .pp-sheet.vid .mf-print, .pp-sheet.vid .mf-rose, .pp-sheet.vid .pp-done, .pp-sheet.vid .pp-ok{display:none!important}
+/* the old silver cassette recorder; 1em = 1/35 of its width. The tape lies under it until she puts it in */
+.tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.tp-dev{position:relative; transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.tp.in .tp-dev{transform:translateY(8em)}
+.tp-strap{position:absolute; left:-.6em; top:-3.6em; width:15em; height:9em; overflow:visible}
+.tp-body{position:relative; padding:1.3em 1.3em 1.5em; border-radius:1.3em 1.3em 1em 1em;
+  background:linear-gradient(180deg, rgba(255,255,255,.55), transparent 3%, transparent 94%, rgba(0,0,0,.3)), repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(0,0,0,.03) 1px 2px, transparent 2px 4px), linear-gradient(135deg, #c9cbcb, #a4a7a8 45%, #8b8e90);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 .9em 0 -.1em #1b1c1e, 0 1.2em 0 -.1em #77797a, 0 3.4em 4em rgba(0,0,0,.6)}
+.tp-top{display:grid; grid-template-columns:10.6em 1fr; gap:1.2em}
+.tp-left{display:flex; flex-direction:column; gap:1em}
+.tp-grill{flex:1; border-radius:.5em; background:radial-gradient(circle, #17181a .17em, rgba(255,255,255,.12) .2em, transparent .26em) 0 0/.76em .76em}
+.tp-vu{position:relative; height:3.3em; overflow:hidden; border-radius:.35em; background:linear-gradient(180deg, #f6ecc9, #dcc98f); box-shadow:inset 0 .1em .5em rgba(0,0,0,.55), 0 0 0 .22em #26282a}
+.tp-vu::before{content:""; position:absolute; left:12%; right:12%; top:.7em; height:.3em; background:linear-gradient(90deg, #3a352a 68%, #c22a32 68%)}
+.tp-vu i{position:absolute; left:50%; bottom:-1.2em; width:.14em; height:4em; background:#26221c; transform-origin:50% 100%; transform:rotate(-44deg); transition:transform .25s}
+.tp[data-st="play"] .tp-vu i{animation:tpVu 1.7s ease-in-out infinite}
+@keyframes tpVu{0%,100%{transform:rotate(-22deg)} 18%{transform:rotate(9deg)} 32%{transform:rotate(-12deg)} 51%{transform:rotate(20deg)} 68%{transform:rotate(-4deg)} 84%{transform:rotate(13deg)}}
+.tp-row{display:flex; align-items:center; justify-content:space-between}
+.tp-count{display:flex; gap:.1em; padding:.2em; border-radius:.3em; background:#141516; box-shadow:inset 0 .1em .3em #000, 0 1px 0 rgba(255,255,255,.4)}
+.tp-count i{width:1.35em; padding:.3em 0; background:linear-gradient(180deg, #0d0d0e, #3a3b3d 50%, #0d0d0e); color:#f1efe8; font:normal 700 1em/1 var(--body); font-variant-numeric:tabular-nums; text-align:center}
+.tp-lamp{width:.95em; height:.95em; margin-right:.4em; border-radius:50%; background:#5a1a1a; box-shadow:inset 0 .1em .2em rgba(0,0,0,.6), 0 0 0 .18em #55585a}
+.tp[data-st="play"] .tp-lamp{background:#ff3b30; box-shadow:0 0 .9em .2em rgba(255,59,48,.65), 0 0 0 .18em #55585a}
+.tp-bay{position:relative; z-index:3; height:13.7em; border-radius:.6em; background:radial-gradient(circle at 31% 52%, #55585a .75em, #0c0c0d .8em 1.1em, transparent 1.15em), radial-gradient(circle at 69% 52%, #55585a .75em, #0c0c0d .8em 1.1em, transparent 1.15em), linear-gradient(180deg, #0b0b0c, #232425);
+  box-shadow:inset 0 .3em 1em #000, 0 0 0 .2em #333638, 0 1px 0 .2em rgba(255,255,255,.35); perspective:260em}
+.tp-tape{position:absolute; z-index:3; left:.75em; top:.85em; width:19.1em; height:12.03em; padding:0; border:0; background:none; cursor:grab; touch-action:none; -webkit-tap-highlight-color:transparent; font-size:1em;
+  transform:translate(calc(-5.4em + var(--dx, 0px)), calc(27.6em + var(--dy, 0px))) rotate(-6deg); transition:transform .55s cubic-bezier(.3,.85,.3,1); filter:drop-shadow(0 .8em .9em rgba(0,0,0,.6))}
+.tp-tape svg{display:block; width:100%; height:100%; overflow:visible}
+.tp-tape.drag{transition:none; cursor:grabbing}
+.tp.in .tp-tape{z-index:1; transform:none; filter:none; cursor:default; pointer-events:none}
+.tp:not(.in) .tp-tape:not(.drag) svg{animation:tpNudge 2.4s ease-in-out .8s infinite}
+@keyframes tpNudge{0%,60%,100%{transform:none} 72%{transform:translateY(-.9em) rotate(1.5deg)} 84%{transform:translateY(.1em)}}
+.tp-tape.no svg{animation:tpNo .4s ease-in-out!important}
+@keyframes tpNo{25%{transform:translateX(-.8em)} 75%{transform:translateX(.8em)}}
+.tp-lid{position:absolute; z-index:2; inset:-.15em; border-radius:.6em; pointer-events:none; transform-origin:50% 0; transform:rotateX(76deg); transition:transform .38s cubic-bezier(.5,0,.8,.5);
+  background:linear-gradient(115deg, transparent 24%, rgba(255,255,255,.2) 25% 37%, transparent 38% 43%, rgba(255,255,255,.1) 44% 48%, transparent 49%), rgba(30,32,34,.1); box-shadow:inset 0 0 0 .32em #b4b7b8, inset 0 1.5em 0 #a3a6a7, inset 0 1.6em 0 #55585a, inset 0 -.7em 0 #b4b7b8}
+.tp.shut .tp-lid{transform:none}
+.tp-pen{font:700 17px var(--pen); fill:#22357f}
+.tp-hub{animation:tpTurn 2.6s linear infinite paused}
+.tp[data-st="play"] .tp-hub{animation-play-state:running}
+.tp[data-st="rew"] .tp-hub{animation:tpTurn .35s linear infinite reverse}
+@keyframes tpTurn{to{transform:rotate(-360deg)}}
+.tp-keys{position:relative; display:grid; grid-template-columns:1fr 1.35fr 1fr 1fr; gap:.3em; margin-top:1.4em; padding:.5em .5em .9em; border-radius:.6em; background:#0e0f10; box-shadow:inset 0 .3em .8em #000, 0 1px 0 rgba(255,255,255,.35)}
+.tp-k{display:grid; place-items:center; height:5.7em; padding:0; border:0; border-radius:.3em .3em .55em .55em; color:#e9e7e1; font-size:1em; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg, #7d8183, #595d60 12%, #44474a 68%, #2c2e30); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 .5em 0 #1b1c1e; transition:transform .09s ease-out, box-shadow .09s ease-out}
+.tp-k svg{width:2.4em; height:2.4em; fill:currentColor}
+.tp-k.play{color:#fff; background:linear-gradient(180deg, #e2685f, #bf3a37 12%, #a62c2e 68%, #6d1b20); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 .5em 0 #3d0f13}
+.tp-k:active, .tp[data-st="play"] .tp-k.play, .tp[data-st="rew"] .tp-k[data-k="rew"]{transform:translateY(.4em); box-shadow:inset 0 .2em .5em rgba(0,0,0,.5), 0 .1em 0 #111}
+.tp-k:focus-visible, .tp-tape:focus-visible{outline:2px solid var(--candle); outline-offset:2px}
+.tp.shut:not(.used) .tp-k.play svg{animation:tpHint 1.4s ease-in-out infinite}
+@keyframes tpHint{50%{transform:scale(1.28)}}
+.tp-say{position:absolute; left:0; right:0; bottom:.5em; margin:0; max-width:none; text-align:center; font:500 22px/1 var(--pen); color:#f4ecd8; transition:opacity .25s}
+.tp.in .tp-say{opacity:0}
+@media (prefers-reduced-motion:reduce){ .tp-hub, .tp-k svg, .tp-tape svg, .tp-vu i{animation:none!important} .tp-tape, .tp-lid, .tp-dev{transition:none} }
 .pp-rec{--sw:clamp(170px, calc((100dvh - 232px) * .5625), 250px); position:relative; width:fit-content; margin:0 auto; padding:14px 12px 16px; border-radius:26px;
   background:linear-gradient(180deg, #303238 0%, #1e1f24 48%, #16171a 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.5), 0 26px 50px -12px rgba(0,0,0,.75), 0 6px 14px rgba(0,0,0,.4)}
@@ -1300,11 +1352,6 @@ html.winter .ck-hint{color:#fff}
 @media (prefers-reduced-motion:reduce){ .geo-res{animation:none} .geo-mapbox, .geo-bar i{transition:none} }
 .pp-sub{margin:8px 0 0; max-width:none; font:700 .72rem/1.3 var(--body); letter-spacing:.14em; text-transform:uppercase; color:#7a1018}
 .pp-pen{margin:0; max-width:none; font:500 1.55rem/1.22 var(--pen); color:var(--ink-blue); text-wrap:balance}
-.pp-play{display:inline-flex; align-items:center; gap:12px; margin:2px auto 0; padding:8px 20px 8px 8px; border:0; border-radius:99px; background:#1b1b1b; color:#f4ecd8;
-  font:700 1rem/1 var(--body); cursor:pointer; box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
-.pp-play i{display:grid; place-items:center; width:44px; height:44px; border-radius:50%; font-style:normal; font-size:1rem; color:#ffe1e1;
-  background:radial-gradient(circle at 35% 30%,#c8323c,#6e0d16 72%); box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
-.pp-play.on i{animation:ppBeat 1s ease-in-out infinite}
 @keyframes ppBeat{50%{transform:scale(1.1)}}
 .pp-done{margin-top:16px; padding:13px 22px; border:0; border-radius:99px; background:#1b1b1b; color:#f4ecd8; font:800 .88rem/1 var(--body); letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
   box-shadow:0 6px 14px -6px rgba(0,0,0,.6); transition:transform .15s ease}
@@ -1313,7 +1360,7 @@ html.winter .ck-hint{color:#fff}
   font:900 1.15rem/1 var(--body); letter-spacing:.16em; transform:rotate(-12deg); mix-blend-mode:multiply; pointer-events:none}
 .pp-ok.slam{animation:ppSlam .45s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes ppSlam{from{opacity:0; transform:rotate(-24deg) scale(2.8)}}
-.pp-play:focus-visible,.pp-done:focus-visible,.pp-back:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
+.pp-done:focus-visible,.pp-back:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
 
 /* the cute selfie coupon: pink ticket, scalloped edges, a camera in a fedora */
 .pp-coupon{margin:2px 0 14px; filter:drop-shadow(0 5px 7px rgba(122,16,24,.28)); transform:rotate(1.5deg)}
@@ -3346,7 +3393,7 @@ const POSTA = {
         { kde:"Tachov", text:"Tohle je můj dům. 29. 12. tady budeš ty.",
           gps:[49.7913022, 12.6231617], sv:"2Wg5Uaqt1FFtbMgCprsMRA", cam:[49.7913022, 12.6231617], h:237 }
       ] },
-    { date:"2026-12-22", kind:"ukol",   text:"Fotka jako mafiánská šéfová. Sluneční brýle povinné. Pošli Markovi." },
+    { date:"2026-12-22", kind:"hlas", hlas:"hlas/2026-12-22.m4a", text:"" },
     { date:"2026-12-23", kind:"vzkaz",  text:"Kupón: film podle tebe, bez remcání. I kdyby to byla romantická komedie." },
     { date:"2026-12-24", kind:"hlas", hlas:"", text:"Veselé Vánoce, Aničko. Letos poprvé na někoho tolik myslím. Užij si to s rodinou." },
     { date:"2026-12-25", kind:"ukol",   text:"Vyzpovídej mamku a taťku: jak vypadalo jejich první rande? Hlášení 28. 12." },
@@ -3423,6 +3470,105 @@ function ppRecWire(){
       else if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
       else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
     }
+  });
+}
+
+/* a voice message on an old cassette recorder: the tape lies under it, she drags (or taps) it in, the lid shuts, then PLAY.
+   The reels turn and the tape winds over, STOP keeps the place, ⏏ gives the tape back, the end of the tape rewinds by itself */
+const TP_HUB = `<circle r="12.5" fill="#e8713c" stroke="#a8431c" stroke-width="1"/><circle r="7.6" fill="#120e0b"/>`
+  + [0, 60, 120, 180, 240, 300].map(a => `<rect x="-1.2" y="-8.4" width="2.4" height="4" rx=".7" fill="#e8713c" transform="rotate(${a})"/>`).join("");
+const tpHTML = d => `<div class="tp" id="tp" data-st="stop"><div class="tp-dev">`
+  + `<svg class="tp-strap" viewBox="0 0 150 90" aria-hidden="true"><path d="M10 74 C-6 34 18 10 62 8 C92 6 112 16 98 27 C82 38 40 26 26 62" fill="none" stroke="#0e0f10" stroke-width="7.5" stroke-linecap="round"/><path d="M9 66 C-3 34 20 12 62 10 C88 8 104 16 96 24" fill="none" stroke="#4b4e51" stroke-width="1.6" stroke-linecap="round"/></svg>`
+  + `<div class="tp-body"><div class="tp-top"><div class="tp-left" aria-hidden="true"><div class="tp-grill"></div><div class="tp-vu"><i></i></div>`
+  + `<div class="tp-row"><span class="tp-count" id="tpCount"><i>0</i><i>0</i><i>0</i></span><span class="tp-lamp"></span></div></div>`
+  + `<div class="tp-bay" id="tpBay"><button type="button" class="tp-tape" id="tpTape" aria-label="Kazeta Pro Aničku, vložit do přehrávače"><svg viewBox="0 0 200 126" aria-hidden="true"><defs><linearGradient id="tpAmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b25a"/><stop offset=".5" stop-color="#d98a2f"/><stop offset="1" stop-color="#b9651c"/></linearGradient></defs>`
+  + `<rect x="1" y="1" width="198" height="124" rx="8" fill="url(#tpAmb)" stroke="#7d420f" stroke-width="1.6"/><rect x="7" y="7" width="186" height="112" rx="5" fill="none" stroke="#ffdf9e" stroke-opacity=".5"/>`
+  + `<circle id="tpL" cx="62" cy="68" r="34" fill="#4a2a18"/><circle id="tpR" cx="138" cy="68" r="13" fill="#4a2a18"/><circle cx="62" cy="68" r="24" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>`
+  + `<g transform="translate(62 68)"><g class="tp-hub">${TP_HUB}</g></g><g transform="translate(138 68)"><g class="tp-hub">${TP_HUB}</g></g>`
+  + `<rect x="14" y="11" width="172" height="24" rx="3" fill="#f6eed9"/><rect x="14" y="31" width="172" height="4" fill="#c23b32"/><text x="22" y="27" class="tp-pen">Pro Aničku</text><text x="178" y="27" class="tp-pen" text-anchor="end">${ppDay(d)}</text>`
+  + `<path d="M42 125 L49 105 H151 L158 125" fill="#a8581a" fill-opacity=".55" stroke="#7d420f" stroke-width="1.2"/>`
+  + [[64, 115, 3.4], [136, 115, 3.4], [88, 117, 3], [112, 117, 3], [11, 12, 2], [189, 12, 2], [11, 114, 2], [189, 114, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a2010"/>`).join("")
+  + `<path d="M20 118 L78 8 H104 L46 118Z" fill="#fff" opacity=".13"/></svg></button><span class="tp-lid" aria-hidden="true"></span></div></div>`
+  + `<div class="tp-keys"><button type="button" class="tp-k" data-k="rew" aria-label="Přetočit na začátek">${PP_KEY.rew}</button>`
+  + `<button type="button" class="tp-k play" data-k="play" aria-label="Přehrát">${PP_KEY.play}</button>`
+  + `<button type="button" class="tp-k" data-k="stop" aria-label="Zastavit"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>`
+  + `<button type="button" class="tp-k" data-k="eject" aria-label="Vyndat kazetu"><svg viewBox="0 0 24 24"><path d="M12 5l8 9H4zM4 16.5h16v3H4z"/></svg></button></div></div></div>`
+  + `<p class="tp-say">vlož kazetu</p></div>`;
+function tpWire(d){
+  const tp = $("tp"), tape = $("tpTape"), bay = $("tpBay"), a = ppAudio = new Audio(d.hlas), digits = [...$("tpCount").children];
+  a.preload = "auto";
+  let tm = 0, drag = null, moved = false;
+  const alive = () => ppAudio === a && tp.isConnected;
+  const set = st => { tp.dataset.st = st; };
+  const wound = f => Math.sqrt(169 + Math.max(0, Math.min(1, f)) * 987);   /* the radius of the wound tape: 13 empty, 34 full */
+  const show = t => {
+    const f = a.duration ? t / a.duration : 0;
+    $("tpL").setAttribute("r", wound(1 - f).toFixed(1)); $("tpR").setAttribute("r", wound(f).toFixed(1));
+    [...String(Math.floor(t)).padStart(3, "0")].forEach((c, i) => { digits[i].textContent = c; });
+  };
+  const insert = () => {
+    if (tp.classList.contains("in")) return;
+    tape.classList.remove("drag"); tape.style.removeProperty("--dx"); tape.style.removeProperty("--dy");
+    tp.classList.add("in"); tape.tabIndex = -1; buzz(15);
+    clearTimeout(tm); tm = setTimeout(() => { tp.classList.add("shut"); buzz([10, 60, 25]); }, reduce ? 0 : 560);
+  };
+  const eject = () => {
+    if (!tp.classList.contains("in")) return;
+    set("stop"); a.pause(); clearTimeout(tm); tp.classList.remove("shut");
+    tm = setTimeout(() => { tp.classList.remove("in"); tape.tabIndex = 0; }, reduce ? 0 : 320);
+  };
+  const play = () => { if (!alive()) return; tp.classList.add("used"); set("play"); a.play().catch(() => { if (alive() && tp.dataset.st === "play") set("stop"); }); };
+  const rewind = again => {
+    const from = a.currentTime, t0 = performance.now(), ms = reduce || from < .3 ? 0 : 350 + Math.min(650, from * 20);
+    set("rew"); a.pause();
+    const step = now => {
+      if (!alive() || tp.dataset.st !== "rew") return;
+      const k = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1; show(from * (1 - k));
+      if (k < 1) return requestAnimationFrame(step);
+      a.currentTime = 0; if (again) play(); else set("stop");
+    };
+    requestAnimationFrame(step);
+  };
+  a.addEventListener("timeupdate", () => { if (alive() && tp.dataset.st === "play") show(a.currentTime); });
+  a.addEventListener("pause", () => { if (alive() && !a.ended && tp.dataset.st === "play") set("stop"); });   /* a phone call and the like */
+  a.addEventListener("ended", () => { if (alive()) rewind(false); });
+  /* the tape in her fingers: let go over the recorder and it drops in, anywhere else it slides back; a tap puts it in too */
+  tape.addEventListener("pointerdown", e => {
+    if (tp.classList.contains("in")) return;
+    drag = { x:e.clientX, y:e.clientY }; moved = false;
+    try { tape.setPointerCapture(e.pointerId); } catch(_){}
+  });
+  tape.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 7) return;
+    moved = true; tape.classList.add("drag");
+    tape.style.setProperty("--dx", dx + "px"); tape.style.setProperty("--dy", dy + "px");
+  });
+  const drop = ok => {
+    if (!drag) return;
+    drag = null; if (!moved) return;
+    const t = tape.getBoundingClientRect(), b = bay.getBoundingClientRect();
+    if (ok && t.top < b.bottom + t.height * .35) return insert();
+    tape.classList.remove("drag"); tape.style.removeProperty("--dx"); tape.style.removeProperty("--dy");
+  };
+  tape.addEventListener("pointerup", () => drop(true));
+  tape.addEventListener("pointercancel", () => drop(false));
+  tape.addEventListener("click", e => { e.stopPropagation(); if (moved){ moved = false; return; } insert(); });
+  tp.addEventListener("click", e => {
+    const k = e.target.closest(".tp-k"), on = tp.dataset.st === "play", inside = tp.classList.contains("shut");
+    const what = k ? k.dataset.k : e.target.closest(".tp-bay") ? (on ? "stop" : "play") : "";
+    if (!what) return;
+    buzz(12);
+    if (!inside){                                        /* no tape in it yet: the tape shakes; a tap on the empty bay puts it in */
+      if (!k) return insert();
+      if (!tp.classList.contains("in")){ tape.classList.remove("no"); void tape.offsetWidth; tape.classList.add("no"); setTimeout(() => tape.classList.remove("no"), 420); }
+      return;
+    }
+    if (what === "eject") return eject();
+    if (what === "rew") return rewind(on);
+    if (what === "play"){ if (tp.dataset.st === "rew") a.currentTime = 0; if (!on) play(); return; }
+    set("stop"); a.pause(); show(a.currentTime);
   });
 }
 
@@ -3967,7 +4113,7 @@ function openSheet(i){
     : k === "video" ? ppRecHTML(d)
     : k === "vestirna" ? vsHTML(d)
     : k === "geo" ? geoHTML(d)
-    : k === "hlas" ? `<button class="pp-play" type="button" id="ppPlay"><i aria-hidden="true">▶</i><span>Pusť si Marka</span></button>`
+    : k === "hlas" ? tpHTML(d)
     : fromMarek ? `<p class="pp-pen">${ppEsc(d.text)}</p>`
     : `<p class="mf-body">${ppEsc(d.text)}</p>` + (k === "otazka" ? `<p class="pp-sub">Odpověď pošli Markovi</p>` : "");
   const sign = $("ppSign");
@@ -3976,8 +4122,9 @@ function openSheet(i){
   const done = !!st.done[d.date];
   $("ppDone").hidden = !task || done;
   const ok = $("ppOk"); ok.hidden = !(task && done); ok.classList.remove("slam");
-  $("ppSheet").classList.toggle("vid", k === "video");   /* the recorder alone, no paper */
+  $("ppSheet").classList.toggle("vid", k === "video" || k === "hlas");   /* the recorder or the tape player alone, no paper */
   if (k === "video") ppRecWire();
+  if (k === "hlas") tpWire(d);
   $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo");   /* the fortune teller alone too */
   if (k === "vestirna") vsWire(d);
   $("ppSheet").classList.toggle("gg", k === "geo");   /* the GeoGuessr: no paper, full height */
@@ -3999,8 +4146,6 @@ function ppStopVoice(){
   vsTok++; geoTok++;   /* stops the fortune teller mid-move and the GeoGuessr */
   if (ppAudio){ ppAudio.pause(); ppAudio = null; }
   const pv = $("ppVid"); if (pv) pv.pause();
-  const b = $("ppPlay");
-  if (b){ b.classList.remove("on"); b.querySelector("i").textContent = "▶"; }
 }
 
 $("ppCal").addEventListener("click", e => {
@@ -4029,16 +4174,6 @@ $("ppDone").addEventListener("click", () => {
   const door = $("ppCal").querySelector(`[data-i="${ppAt}"]`); if (door) door.classList.add("done");
   buzz([30, 30, 60]);
 });
-$("ppBody").addEventListener("click", e => {
-  const b = e.target.closest("#ppPlay");
-  if (!b) return;
-  if (ppAudio){ ppStopVoice(); return; }
-  ppAudio = new Audio(POSTA.days[ppAt].hlas);
-  ppAudio.addEventListener("ended", ppStopVoice);
-  ppAudio.play().catch(ppStopVoice);
-  b.classList.add("on"); b.querySelector("i").textContent = "❚❚";
-});
-
 /* ---------- oh, I almost forgot: the handwritten letter ---------- */
 /* she pulls the letter out, the spider from her plant drops in and runs off with it */
 const SPIDER = `<svg viewBox="0 0 100 92" aria-hidden="true">${SPIDER_ART}</svg>`;
