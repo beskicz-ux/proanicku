@@ -3594,7 +3594,7 @@ function kpWire(d){
   };
   const camOff = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; v.srcObject = null; };
   const dropUrl = () => { if (url) URL.revokeObjectURL(url); url = ""; };
-  const home = () => { camOff(); dropUrl(); blob = null; v.removeAttribute("src"); ui("open", "Marek už natočil, jak bude vypadat náš rok.<br>Je to uvnitř. Teď ty, na stejné tři otázky.", [["cam", "Natočit video", "main"]]); };
+  const home = () => { camOff(); dropUrl(); blob = null; v.removeAttribute("src"); ui("open", "Tři otázky o vašem příštím roce.<br>Marek už odpověděl, jeho video je uvnitř. Teď ty.", [["cam", "Natočit video", "main"]]); };
   const left = () => {
     const ms = Math.max(0, Date.parse(d.otevrit) - ppNow()), dn = Math.floor(ms / 864e5), h = new Date(ms % 864e5).toISOString().slice(11, 19);
     return ms ? `<b class="kp-days">${dn} ${dn === 1 ? "den" : dn > 1 && dn < 5 ? "dny" : "dní"}</b><span class="kp-hms">${h}</span>` : `<b class="kp-days">Je čas ji otevřít</b>`;
