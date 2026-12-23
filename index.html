@@ -1142,6 +1142,73 @@ html.winter .ck-hint{color:#fff}
 @keyframes recIn{from{opacity:0; transform:translateY(24px) scale(.94)}}
 .pp-sheet.vid .pp-num, .pp-sheet.vest .pp-num{position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .pp-sheet.vest #ppHead, .pp-sheet.vest .mf-sign, .pp-sheet.vest .mf-print, .pp-sheet.vest .mf-rose, .pp-sheet.vest .pp-done, .pp-sheet.vest .pp-ok, .pp-sheet.vid #ppHead, .pp-sheet.vid .mf-sign, .pp-sheet.vid .mf-print, .pp-sheet.vid .mf-rose, .pp-sheet.vid .pp-done, .pp-sheet.vid .pp-ok{display:none!important}
+/* the time capsule */
+.kp{width:min(340px, 90vw); margin:0 auto; text-align:center; user-select:none; -webkit-user-select:none}
+/* fixed space for the picture and for the words under it, so nothing moves when the words change */
+.kp-stage{--h:min(380px, 47svh); height:var(--h); display:grid; place-items:center}
+.kp-foot{min-height:178px}
+.kp-art svg{display:block; height:var(--h); width:auto; max-width:100%; margin:0 auto; overflow:visible}
+.kp-pen{font:700 17px var(--pen); fill:#22357f}
+.kp-eng{fill:#4a320c; font-family:var(--body); font-weight:800}
+.kp-eng.s{font-size:9.5px; letter-spacing:.12em}
+.kp-eng.b{font:400 17px Display, Georgia, serif}
+.kp-lid{transform:translate(46px, -56px) rotate(24deg); transform-origin:150px 100px; transform-box:view-box; transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.kp-tape{transition:transform .8s cubic-bezier(.5,0,.4,1), opacity .2s}
+.kp-tape.a{transform:translateY(-190px); opacity:0}
+.kp-wax{transform:scale(0); transform-origin:150px 154px; transform-box:view-box; transition:transform .35s cubic-bezier(.2,1.5,.4,1) .55s}
+.kp[data-st="drop"] .kp-tape.a, .kp[data-st="fail"] .kp-tape.a{transform:none; opacity:1}
+.kp[data-st="shut"] .kp-tape, .kp[data-st="launch"] .kp-tape{transform:translateY(80px); opacity:0; transition-duration:.35s, .35s}
+.kp[data-st="shut"] .kp-lid, .kp[data-st="launch"] .kp-lid{transform:none}
+.kp[data-st="shut"] .kp-wax, .kp[data-st="launch"] .kp-wax{transform:none}
+.kp:is([data-st="cam"], [data-st="rec"], [data-st="view"], [data-st="space"], [data-st="sealed"]) .kp-art{display:none}
+.kp-fire, .kp-smoke{opacity:0}
+.kp-fire{transform-origin:150px 314px; transform-box:view-box}
+.kp-smoke circle{transform-box:fill-box; transform-origin:50% 50%}
+.kp[data-st="launch"] .kp-ship{animation:kpFly 2.9s linear forwards}
+.kp[data-st="launch"] .kp-fire{opacity:1; animation:kpFire .13s ease-in-out infinite alternate}
+.kp[data-st="launch"] .kp-smoke{opacity:.75; transition:opacity .3s}
+.kp[data-st="launch"] .kp-smoke circle{animation:kpSmoke 2.7s ease-out forwards}
+.kp[data-st="launch"] .kp-shade{opacity:0; transition:opacity 1.2s 1s}
+@keyframes kpFly{0%{transform:none; animation-timing-function:linear} 5%{transform:translate(-2px,0)} 10%{transform:translate(2px,-1px)} 15%{transform:translate(-2px,0)} 20%{transform:translate(2px,-2px)} 25%{transform:translate(-2px,-1px)} 30%{transform:translate(1px,-3px); animation-timing-function:cubic-bezier(.55,0,.9,.5)} 100%{transform:translate(0,-900px)}}
+@keyframes kpFire{from{transform:scale(1,.82)} to{transform:scale(1.06,1.12)}}
+@keyframes kpSmoke{0%{transform:scale(.3); opacity:0} 20%{opacity:1} 100%{transform:scale(3.4) translateY(-4px); opacity:0}}
+.kp-n{animation:kpN .7s ease-out}
+@keyframes kpN{from{transform:scale(1.7); opacity:0} 35%{transform:none; opacity:1}}
+.kp-space{display:none; width:min(380px, 96vw); margin:0 calc((min(340px, 90vw) - min(380px, 96vw)) / 2)}
+.kp-space svg{display:block; width:100%; height:auto; overflow:visible}
+.kp:is([data-st="space"], [data-st="sealed"]) .kp-space{display:block; animation:kpIn .8s ease-out}
+@keyframes kpIn{from{opacity:0}}
+.kp-mini{animation:kpBob 4.5s ease-in-out infinite}
+@keyframes kpBob{50%{transform:rotate(7deg)}}
+.kp-note{display:block; margin-bottom:10px}
+.kp-q{display:inline-block; margin:0; padding-left:1.3em; text-align:left; font-size:1.22rem; line-height:1.3}
+.kp-q li::marker{color:var(--candle)}
+.kp-say{min-height:2.5em; max-width:none; margin:14px 0 0; color:#f4ecd8; font:500 1.32rem/1.25 var(--pen); text-wrap:balance}
+.kp-say:empty{min-height:0}
+.kp-days{display:block; font:400 2.3rem/1.1 Display, Georgia, serif; color:var(--candle)}
+.kp-hms{font:700 1rem/1.4 var(--body); font-variant-numeric:tabular-nums; letter-spacing:.12em; opacity:.8}
+.kp-btns{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px}
+.kp-btns:empty{display:none}
+.kp-b{min-height:48px; padding:0 18px; border:1px solid rgba(244,236,216,.35); border-radius:99px; background:none; color:#f4ecd8; font:700 1rem/1 var(--body); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.kp-b.main{border-color:transparent; background:linear-gradient(180deg, #cf4a56, #a81d28); color:#fff; box-shadow:0 8px 20px -8px rgba(200,40,50,.8)}
+.kp-b.dot{width:72px; height:72px; padding:0; border:4px solid #f4ecd8; display:grid; place-items:center}
+.kp-b.dot i{width:54px; height:54px; border-radius:50%; background:#e5383b; transition:transform .15s}
+.kp[data-st="rec"] .kp-b.dot i{width:28px; height:28px; border-radius:6px}
+.kp-b:active{transform:scale(.97)}
+.kp-b:focus-visible, .kp-flip:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
+.kp-cam{position:relative; height:var(--h); aspect-ratio:3/4; margin:0 auto; overflow:hidden; border-radius:14px; background:#000; box-shadow:0 0 0 7px #1c1e20, 0 0 0 8px #4b4f53, 0 24px 50px rgba(0,0,0,.6)}
+.kp-cam[hidden]{display:none}
+.kp-cam video{display:block; width:100%; height:100%; object-fit:cover}
+.kp-cam.mir video{transform:scaleX(-1)}
+.kp[data-st="view"] .kp-cam video{object-fit:contain}
+.kp-rec{position:absolute; left:20px; top:18px; display:flex; align-items:center; gap:7px; color:#fff; font:700 .85rem/1 var(--body); font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #000}
+.kp-rec i{width:10px; height:10px; border-radius:50%; background:#8a8f93}
+.kp[data-st="rec"] .kp-rec i{background:#ff3b30; animation:recBlink 1.2s steps(1) infinite}
+.kp-c{position:absolute; width:20px; height:20px; border:2px solid rgba(255,255,255,.75); pointer-events:none}
+.c1{left:10px; top:10px; border-right:0; border-bottom:0} .c2{right:10px; top:10px; border-left:0; border-bottom:0} .c3{left:10px; bottom:10px; border-right:0; border-top:0} .c4{right:10px; bottom:10px; border-left:0; border-top:0}
+.kp-flip{position:absolute; right:16px; top:16px; width:44px; height:44px; padding:10px; border:0; border-radius:50%; background:rgba(0,0,0,.45); color:#fff; cursor:pointer}
+.kp[data-st="view"] :is(.kp-c, .kp-rec, .kp-flip), .kp[data-st="rec"] .kp-flip{display:none}
+@media (prefers-reduced-motion:reduce){ .kp-lid, .kp-tape, .kp-wax{transition:none} .kp-ship, .kp-fire, .kp-mini, .kp-space, .kp-n{animation:none!important} }
 /* the old silver cassette recorder; 1em = 1/35 of its width. The tape lies under it until she puts it in */
 .tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
 .tp-dev{position:relative; transition:transform .7s cubic-bezier(.3,.8,.3,1)}
@@ -3358,7 +3425,8 @@ $("toPosta").addEventListener("click", () => go(idx("m-posta")));
    kind: "otazka" (otázka pro ni), "ukol" (zábavný úkol), "vzkaz" (vzkaz od tebe), "hlas" (tvoje hlasovka), "kupon" (kupón), "info",
          "video" (stará kamera s tvým videem: video = soubor, poster = obrázek),
          "vestirna" (papírová věštírna: barva, číslo, číslo a pod chlopní vzkaz s malovanou květinou; vzkazy = 8 vět),
-         "geo" (GeoGuessr našich míst: rozhlédne se, ťukne do mapy, kde to je; mista = seznam míst)
+         "geo" (GeoGuessr našich míst: rozhlédne se, ťukne do mapy, kde to je; mista = seznam míst),
+         "kapsle" (časová kapsle: natočí video s odpověďmi na otazky, kapsle odletí do vesmíru a video se pošle Markovi; otevrit = kdy se otevře)
    text = jedna, dvě věty · head = vlastní nadpis z vystřižených písmen (jinak podle druhu)
    hlas = soubor s nahrávkou, např. "hlas/2026-12-21.m4a" (pošli ho Claudovi). Dokud tam není, ukáže se text jako vzkaz. */
 const POSTA = {
@@ -3394,7 +3462,8 @@ const POSTA = {
           gps:[49.7913022, 12.6231617], sv:"2Wg5Uaqt1FFtbMgCprsMRA", cam:[49.7913022, 12.6231617], h:237 }
       ] },
     { date:"2026-12-22", kind:"hlas", hlas:"hlas/2026-12-22.m4a", text:"" },
-    { date:"2026-12-23", kind:"vzkaz",  text:"Kupón: film podle tebe, bez remcání. I kdyby to byla romantická komedie." },
+    { date:"2026-12-23", kind:"kapsle", otevrit:"2027-12-23T10:00:00+01:00", text:"",
+      otazky:["Kde bude naše první dovolená?", "Co bude náš největší úspěch?", "Kolik dní se za tenhle rok uvidíme?"] },
     { date:"2026-12-24", kind:"hlas", hlas:"", text:"Veselé Vánoce, Aničko. Letos poprvé na někoho tolik myslím. Užij si to s rodinou." },
     { date:"2026-12-25", kind:"ukol",   text:"Vyzpovídej mamku a taťku: jak vypadalo jejich první rande? Hlášení 28. 12." },
     { date:"2026-12-26", kind:"otazka", text:"Jedna věc, kterou spolu musíme zažít v roce 2027. Jaká?" },
@@ -3415,8 +3484,8 @@ const ppDay = d => `${+d.date.slice(8)}. 12.`;
 const ppTime = t => new Date(t).toLocaleTimeString("cs-CZ", { hour:"numeric", minute:"2-digit" });
 const ppKind = d => d.kind === "hlas" && !d.hlas ? "vzkaz" : d.kind;   /* a voice day without its recording yet reads as a note */
 const PP_CAM = '<svg viewBox="0 0 64 60"><rect x="8" y="21" width="48" height="33" rx="9" fill="#ff8fa6" stroke="#5a1420" stroke-width="2.2"/><circle cx="49" cy="28" r="2.6" fill="#fff"/><circle cx="32" cy="38" r="11.5" fill="#fff" stroke="#5a1420" stroke-width="2.2"/><circle cx="32" cy="38" r="7.5" fill="#ffe3e9"/><path d="M32 43 C26 39 26.5 34 29.3 34 C30.8 34 32 35.5 32 35.5 C32 35.5 33.2 34 34.7 34 C37.5 34 38 39 32 43Z" fill="#e2354d"/><path d="M50 40 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fff"/><ellipse cx="32" cy="20" rx="19" ry="3.6" fill="#1b1b1b"/><path d="M21 20 C21 10 25 6 32 6 C39 6 43 10 43 20Z" fill="#1b1b1b"/><rect x="21.4" y="15" width="21.2" height="3.4" fill="#c22a32"/><path d="M28 8 Q32 10.5 36 8" fill="none" stroke="#3a3a3a" stroke-width="1.4"/></svg>';
-const PP_HEAD = { geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
-const PP_ICON = { geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
+const PP_HEAD = { kapsle:"KAPSLE", geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
+const PP_ICON = { kapsle:"◷\uFE0E", geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
 const ppEsc = t => t.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 let ppAt = -1, ppKnown = 0, ppTimer = 0, ppAudio = null, ppMsgT = 0;
 /* the cut-out newspaper letters, same as Mr Mafia Man's letter */
@@ -3471,6 +3540,168 @@ function ppRecWire(){
       else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
     }
   });
+}
+
+/* 23. 12.: the time capsule. Marek's tape is already in it; she records hers here, drops it in, the lid shuts while the video
+   uploads to a private store (nobody can read it from the page), and it stays sealed for a year */
+let kpOff = null;
+const KP_DB = "https://mlgedjxcoqaccbzxtmsu.supabase.co", KP_KEY = "sb_publishable_U1OfGCnogCusRBjEtQckGA_RPYUnRwo";
+const KP_MAX = 90, KP_MB = 50;
+const kpTape = (who, ink) => `<rect x=".5" y=".5" width="58" height="84" rx="4" fill="#25282b" stroke="#0c0d0e"/><rect x="5" y="6" width="49" height="30" rx="2" fill="#f3e9d2"/><rect x="5" y="31" width="49" height="5" fill="${ink}"/><text x="29.5" y="24" text-anchor="middle" class="kp-pen">${who}</text>`
+  + `<rect x="9" y="43" width="41" height="22" rx="4" fill="#0d0e0f"/><circle cx="19" cy="54" r="6" fill="#e9e4d8"/><circle cx="40" cy="54" r="6" fill="#e9e4d8"/><circle cx="19" cy="54" r="2.4" fill="#0d0e0f"/><circle cx="40" cy="54" r="2.4" fill="#0d0e0f"/>`;
+/* the solar system from above and a little aside: the capsule stays where she let it go, the Earth goes round and is back in a year */
+const KP_ORB = { v:[78, 37], e:[118, 56], m:[156, 74] };
+const kpSpace = () => { let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  return `<div class="kp-space"><svg viewBox="0 0 340 236" aria-hidden="true"><defs><radialGradient id="kpSun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f08a1d"/></radialGradient><radialGradient id="kpGlow"><stop offset="0" stop-color="#ffb938" stop-opacity=".6"/><stop offset=".4" stop-color="#ff9a2e" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>`
+  + `<radialGradient id="kpEa" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".5" stop-color="#2f7fd1"/><stop offset="1" stop-color="#0b2a5c"/></radialGradient><clipPath id="kpEc"><circle r="12"/></clipPath><linearGradient id="kpSm"><stop offset="0" stop-color="#6d747a"/><stop offset=".3" stop-color="#f2f5f6"/><stop offset=".6" stop-color="#a9b0b5"/><stop offset="1" stop-color="#5b6166"/></linearGradient></defs>`
+  + Array.from({ length:70 }, () => `<circle cx="${(rnd() * 340).toFixed(1)}" cy="${(rnd() * 236).toFixed(1)}" r="${(.4 + rnd() * .9).toFixed(2)}" fill="#fff" opacity="${(.25 + rnd() * .6).toFixed(2)}"/>`).join("")
+  + Object.values(KP_ORB).map(([a, b], i) => `<ellipse cx="170" cy="112" rx="${a}" ry="${b}" fill="none" stroke="#f4ecd8" stroke-opacity="${i === 1 ? .5 : .16}" stroke-width="${i === 1 ? 1.4 : 1}"${i === 1 ? ' stroke-dasharray="3 5"' : ""}/>`).join("")
+  + `<circle cx="170" cy="112" r="74" fill="url(#kpGlow)"/><circle cx="170" cy="112" r="21" fill="url(#kpSun)"/>`
+  + `<g id="kpV"><circle r="5.500" fill="#e2b878"/><circle cx="1.500" cy="1.500" r="5" fill="#8a5a2a" opacity=".35"/></g><g id="kpM"><circle r="6" fill="#d0603a"/><circle cx="1.500" cy="1.500" r="5.500" fill="#5e1f10" opacity=".35"/></g>`
+  + `<g id="kpE"><circle r="15" fill="#6db8ff" opacity=".16"/><circle r="12" fill="url(#kpEa)"/><g clip-path="url(#kpEc)" fill="#4f9a58"><path d="M-9 -8 C-4 -12 1 -9 0 -5 C-1 -2 -5 -3 -5 1 C-5 5 -9 4 -11 0Z"/><path d="M3 -2 C7 -4 11 -1 10 4 C9 9 5 11 3 7 C2 4 0 1 3 -2Z"/><path d="M-6 6 C-3 5 -1 8 -3 11 H-7Z"/></g><circle cx="-4" cy="-4" r="7" fill="#fff" opacity=".12"/></g>`
+  + `<g transform="translate(170 168)"><g class="kp-mini"><path d="M-8 -5 C-8 -15 8 -15 8 -5Z" fill="url(#kpSm)"/><path d="M-10 -6 H10 V-2.500 H-10Z" fill="#dfe4e6"/><path d="M-8 -2.500 H8 V8 C8 14 -8 14 -8 8Z" fill="url(#kpSm)"/><rect x="-5" y="2.500" width="10" height="5" rx="1" fill="#d6ab50"/><circle cy="-2" r="3" fill="#c22a36"/></g></g></svg></div>`; };
+const kpHTML = d => `<div class="kp" id="kp" data-st="open"><div class="kp-stage">`
+  + `<div class="kp-art"><svg viewBox="0 -44 300 384" aria-hidden="true"><defs>`
+  + `<linearGradient id="kpSt" x1="0" x2="1"><stop offset="0" stop-color="#3b4045"/><stop offset=".1" stop-color="#8f979d"/><stop offset=".24" stop-color="#eef1f2"/><stop offset=".36" stop-color="#b4bbc0"/><stop offset=".62" stop-color="#7c848a"/><stop offset=".84" stop-color="#a9b1b6"/><stop offset="1" stop-color="#2f3438"/></linearGradient>`
+  + `<linearGradient id="kpBr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98c"/><stop offset=".5" stop-color="#c79a3f"/><stop offset="1" stop-color="#8f6722"/></linearGradient>`
+  + `<radialGradient id="kpWx" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e0484f"/><stop offset=".6" stop-color="#a81d28"/><stop offset="1" stop-color="#6b0e16"/></radialGradient></defs>`
+  + `<ellipse cx="150" cy="327" rx="104" ry="11" fill="#000" opacity=".55" class="kp-shade"/><g class="kp-smoke" fill="#cfd3d8"><circle cx="112" cy="326" r="20"/><circle cx="150" cy="332" r="26"/><circle cx="190" cy="326" r="21"/><circle cx="84" cy="332" r="14"/><circle cx="218" cy="332" r="15"/></g><g class="kp-ship"><g class="kp-fire"><path d="M112 314 C108 356 132 392 150 432 C168 392 192 356 188 314Z" fill="#ff7a1a"/><path d="M124 314 C122 346 138 372 150 400 C162 372 178 346 176 314Z" fill="#ffc53d"/><path d="M136 314 C135 334 144 352 150 368 C156 352 165 334 164 314Z" fill="#fffbe6"/></g><path d="M92 300 L74 328 H92 L112 306Z M208 300 L226 328 H208 L188 306Z" fill="#2a2e32" stroke="#0f1113"/>`
+  + `<ellipse cx="150" cy="128" rx="92" ry="23" fill="url(#kpSt)"/><ellipse cx="150" cy="128" rx="80" ry="17.5" fill="#0b0d0f"/>`
+  + `<g class="kp-in"><g transform="translate(88 72) rotate(-5)"><g class="kp-tape m">${kpTape("Marek", "#2f5f9e")}</g></g><g transform="translate(153 70) rotate(5)"><g class="kp-tape a">${kpTape("Anička", "#c23b52")}</g></g></g>`
+  + `<path d="M58 128 A92 23 0 0 0 242 128 V256 C242 304 200 322 150 322 C100 322 58 304 58 256Z" fill="url(#kpSt)"/><path d="M58 256 C58 304 100 322 150 322 C200 322 242 304 242 256 C236 288 196 304 150 304 C104 304 64 288 58 256Z" fill="#15181a" opacity=".35"/><path d="M58 128 A92 23 0 0 0 242 128 V139 A92 23 0 0 1 58 139Z" fill="#fff" opacity=".22"/>`
+  + `<path d="M58 164 A92 23 0 0 0 242 164 M58 252 A92 22 0 0 0 242 252" fill="none" stroke="#2b2f33" stroke-opacity=".55" stroke-width="2.5"/>`
+  + `<g class="kp-plate" transform="translate(0 -12)"><rect x="86" y="196" width="128" height="68" rx="5" fill="url(#kpBr)" stroke="#6f4f18"/><g fill="#5b3f12"><circle cx="92.500" cy="202.500" r="2"/><circle cx="207.500" cy="202.500" r="2"/><circle cx="92.500" cy="257.500" r="2"/><circle cx="207.500" cy="257.500" r="2"/></g>`
+  + `<text x="150" y="215" text-anchor="middle" class="kp-eng s">ČASOVÁ KAPSLE</text><text x="150" y="235" text-anchor="middle" class="kp-eng b">Anička &amp; Marek</text><text x="150" y="252" text-anchor="middle" class="kp-eng s">${kpDate(d)}</text></g>`
+  + `<g class="kp-lid"><path d="M62 104 C62 44 108 22 150 22 C192 22 238 44 238 104 A88 22 0 0 1 62 104Z" fill="url(#kpSt)"/><path d="M86 88 C88 54 112 36 132 32 C112 48 102 66 102 94Z" fill="#fff" opacity=".45"/><path d="M62 96 A88 22 0 0 0 238 96 V106 A88 22 0 0 1 62 106Z" fill="#1b1f22" opacity=".4"/>`
+  + `<path d="M48 104 A102 26 0 0 0 252 104 V122 A102 26 0 0 1 48 122Z" fill="url(#kpSt)"/><path d="M48 104 A102 26 0 0 0 252 104 A102 26 0 0 0 238 94.500 V100 A88 22 0 0 1 62 100 V94.500 A102 26 0 0 0 48 104Z" fill="#dfe4e6"/><path d="M48 119 A102 26 0 0 0 252 119 V123 A102 26 0 0 1 48 123Z" fill="#1b1f22" opacity=".6"/>`
+  + [[58, 113], [84, 122], [116, 128], [184, 128], [216, 122], [242, 113]].map(([x, y]) => `<g transform="translate(${x} ${y})"><ellipse cy="-1" rx="6.500" ry="4" fill="#4b5156"/><path d="M-5 -3 L-2.500 -6 H2.500 L5 -3 L2.500 0 H-2.500Z" fill="#cfd5d8" stroke="#33383c" stroke-width=".8"/></g>`).join("")
+  + `</g>`
+  + `<g class="kp-wax"><path d="M150 131 C163 128 176 137 176 150 C180 162 170 174 158 176 C146 181 131 176 126 165 C119 153 126 139 137 134 C141 131 146 130 150 131Z" fill="url(#kpWx)"/><circle cx="150" cy="154" r="17" fill="none" stroke="#6b0e16" stroke-width="2" opacity=".7"/><path d="M150 164 C140 157 139 147 145.500 146 C148.500 145.700 150 149 150 149 C150 149 151.500 145.700 154.500 146 C161 147 160 157 150 164Z" fill="#7d121b"/></g></g></svg></div>` + kpSpace()
+  + `<div class="kp-cam" id="kpCam" hidden><video id="kpVid" playsinline webkit-playsinline muted></video><span class="kp-rec" aria-hidden="true"><i></i><b id="kpTc">0:00</b></span><i class="kp-c c1"></i><i class="kp-c c2"></i><i class="kp-c c3"></i><i class="kp-c c4"></i>`
+  + `<button type="button" class="kp-flip" id="kpFlip" aria-label="Otočit kameru"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3M20 15a8 8 0 0 1-14 3M18 2v4h-4M6 22v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`
+  + `</div><div class="kp-foot"><div class="kp-say" id="kpSay"></div><div class="kp-btns" id="kpBtns"></div></div><input type="file" id="kpFile" accept="video/*" hidden></div>`;
+const kpDate = d => { const t = new Date(d.otevrit); return `${t.getDate()}. ${t.getMonth() + 1}. ${t.getFullYear()}`; };
+function kpWire(d){
+  const kp = $("kp"), cam = $("kpCam"), v = $("kpVid"), say = $("kpSay"), btns = $("kpBtns"), st = ppState();
+  let stream = null, rec = null, chunks = [], blob = null, url = "", face = "user", t0 = 0, tick = 0, xhr = null, busy = false, over = false;
+  const ask = `<ol class="kp-q">${(d.otazky || []).map(q => `<li>${ppEsc(q)}</li>`).join("")}</ol>`;
+  const mmss = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
+  const alive = () => !over && kp.isConnected;
+  const ui = (state, text, list) => {
+    kp.dataset.st = state; say.innerHTML = text; cam.hidden = !/^(cam|rec|view)$/.test(state);
+    btns.innerHTML = list.map(([id, label, cls]) => `<button type="button" class="kp-b ${cls || ""}" data-a="${id}"${cls === "dot" ? ` aria-label="${label}"` : ""}>${cls === "dot" ? "<i></i>" : label}</button>`).join("");
+  };
+  const camOff = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; v.srcObject = null; };
+  const dropUrl = () => { if (url) URL.revokeObjectURL(url); url = ""; };
+  const home = () => { camOff(); dropUrl(); blob = null; v.removeAttribute("src"); ui("open", "Tři otázky o vašem příštím roce.<br>Marek už odpověděl, jeho video je uvnitř. Teď ty.", [["cam", "Natočit video", "main"]]); };
+  const left = () => {
+    const ms = Math.max(0, Date.parse(d.otevrit) - ppNow()), dn = Math.floor(ms / 864e5), h = new Date(ms % 864e5).toISOString().slice(11, 19);
+    return ms ? `<b class="kp-days">${dn} ${dn === 1 ? "den" : dn > 1 && dn < 5 ? "dny" : "dní"}</b><span class="kp-hms">${h}</span>` : `<b class="kp-days">Je čas ji otevřít</b>`;
+  };
+  /* where everything is: 0 = the Earth is at the capsule, 360 = it is back after a year */
+  const place = deg => [["kpE", KP_ORB.e, 90 - deg, 1], ["kpV", KP_ORB.v, 200 - deg * 1.63, 1], ["kpM", KP_ORB.m, 330 - deg * .53, 1]].forEach(([id, [a, b], g]) => {
+    const t = g * Math.PI / 180; $(id).setAttribute("transform", `translate(${(170 + a * Math.cos(t)).toFixed(1)} ${(112 + b * Math.sin(t)).toFixed(1)}) scale(${(.86 + .14 * Math.sin(t)).toFixed(3)})`); });
+  const today = () => {
+    const from = Date.parse(d.date + "T10:00:00+01:00"), p = Math.max(0, Math.min(1, (ppNow() - from) / (Date.parse(d.otevrit) - from)));
+    return p >= 1 ? 360 : 24 + p * 336;                  /* a little ahead from the start, so the two don't cover each other */
+  };
+  const NOTE = '<span class="kp-note">Kapsle počká přesně tady.<br>Až se sem Země vrátí, otevřete ji spolu.</span>';
+  const sealed = fresh => {
+    const settle = () => {
+      ui("sealed", NOTE + `<span id="kpLeft">${left()}</span>`, []); place(today());
+      clearInterval(tick); tick = setInterval(() => { if (!alive()) return clearInterval(tick); $("kpLeft").innerHTML = left(); }, 1000);
+    };
+    if (!fresh || reduce) return settle();
+    /* the year in a few seconds: one lap, the date runs along, the ring lights up when the Earth is back */
+    const end = 360 + today(), from = ppNow(), year = Date.parse(d.otevrit) - from, ms = 6200; let t1 = 0, back = false;
+    ui("space", '<span class="kp-note">Za rok se sem Země vrátí.</span><b class="kp-days" id="kpDay"></b>', []); place(0);
+    const step = now => {
+      if (!alive()) return;
+      t1 = t1 || now; const k = Math.min(1, Math.max(0, (now - t1 - 900) / ms)), deg = end * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+      place(deg); $("kpDay").textContent = new Date(from + year * Math.min(1, deg / 360)).toLocaleDateString("cs-CZ", { day:"numeric", month:"numeric", year:"numeric", timeZone:"Europe/Prague" });
+      if (!back && deg >= 352){ back = true; buzz([20, 40, 20]); }
+      if (k < 1) requestAnimationFrame(step); else setTimeout(() => { if (alive()) settle(); }, 1300);
+    };
+    requestAnimationFrame(step);
+  };
+  const launch = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    ui("shut", "", []); buzz([30, 40, 90]); await wait(1300);
+    for (const n of [3, 2, 1]){ if (!alive()) return; say.innerHTML = `<b class="kp-days kp-n">${n}</b>`; buzz(20); await wait(700); }
+    if (!alive()) return;
+    ui("launch", '<b class="kp-days">Start!</b>', []); buzz([60, 30, 60, 30, 200]); await wait(2900);
+    if (alive()) sealed(true);
+  };
+  const noCam = () => { camOff(); ui("open", "Kamera se tady nechce zapnout.<br>Natoč video v mobilu a vyber ho.", [["file", "Vybrat video", "main"], ["cam", "Zkusit znovu"]]); };
+  const camera = async () => {
+    if (busy) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) return noCam();
+    busy = true; camOff(); dropUrl(); blob = null; v.removeAttribute("src");
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }, video:{ facingMode:face, width:{ ideal:1280 }, height:{ ideal:720 }, frameRate:{ ideal:30, max:30 } } });
+      if (!alive()){ s.getTracks().forEach(t => t.stop()); return; }
+      stream = s; v.controls = false; v.muted = true; v.loop = false; v.srcObject = s; cam.classList.toggle("mir", face === "user"); await v.play().catch(() => {});
+      $("kpTc").textContent = "0:00";
+      ui("cam", ask, [["file", "Z mobilu"], ["rec", "Nahrávat", "dot"], ["home", "Zpět"]]);
+    } catch(_){ if (alive()) noCam(); } finally { busy = false; }
+  };
+  const record = () => {
+    if (!stream) return;
+    const type = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    chunks = [];
+    try { rec = new MediaRecorder(stream, { ...(type ? { mimeType:type } : {}), videoBitsPerSecond:2500000, audioBitsPerSecond:128000 }); } catch(_){ return noCam(); }
+    const r = rec;
+    r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    r.onstop = () => { clearInterval(tick); const b = new Blob(chunks, { type:(r.mimeType || type || "video/mp4").split(";")[0] }); camOff(); if (alive()){ if (b.size) review(b); else noCam(); } };
+    r.start(1000); t0 = performance.now(); buzz(20);
+    ui("rec", ask, [["stop", "Zastavit", "dot"]]);
+    clearInterval(tick); tick = setInterval(() => { const n = (performance.now() - t0) / 1000; $("kpTc").textContent = mmss(Math.min(n, KP_MAX)); if (n >= KP_MAX && r.state === "recording") r.stop(); }, 200);
+  };
+  const review = b => {
+    if (b.size > KP_MB * 1048576){ ui("open", `Tohle video je moc velké (${Math.round(b.size / 1048576)} MB).<br>Vyber kratší, nebo ho natoč tady.`, [["cam", "Natočit tady", "main"], ["file", "Vybrat jiné"]]); return; }
+    blob = b; dropUrl(); url = URL.createObjectURL(b); cam.classList.remove("mir");
+    v.srcObject = null; v.src = url; v.muted = false; v.loop = false; v.controls = true;
+    ui("view", "Pošle se Markovi na jeho Disk. Otevřete ho spolu za rok.", [["again", "Znovu"], ["seal", "Vložit do kapsle", "main"]]);
+  };
+  const type = b => /quicktime/.test(b.type) ? ["mov", "video/quicktime"] : /webm/.test(b.type) ? ["webm", "video/webm"] : ["mp4", "video/mp4"];
+  const send = () => new Promise((ok, no) => {
+    const [ext, mime] = type(blob), test = PREVIEW || /\/btest\b/.test(location.pathname) || /^localhost$/.test(location.hostname);
+    const id = [...crypto.getRandomValues(new Uint8Array(6))].map(n => "abcdefghijklmnopqrstuvwxyz0123456789"[n % 36]).join("");
+    xhr = new XMLHttpRequest(); xhr.open("POST", `${KP_DB}/storage/v1/object/anicka-kapsle/${test ? "test" : "anicka"}/${Date.now()}-${id}.${ext}`);
+    xhr.setRequestHeader("apikey", KP_KEY); xhr.setRequestHeader("Content-Type", mime);
+    xhr.upload.onprogress = e => { const p = $("kpPct"); if (p && e.lengthComputable) p.textContent = `${Math.min(99, Math.round(e.loaded / e.total * 100))} %`; };
+    xhr.onload = () => xhr.status < 300 ? ok() : no(new Error(xhr.status + " " + xhr.responseText)); xhr.onerror = () => no(new Error("network"));
+    xhr.send(blob);
+  });
+  const seal = async () => {
+    if (!blob || busy) return;
+    busy = true; v.pause();
+    ui("drop", 'Neopouštěj stránku. Zavírám… <b id="kpPct">0 %</b>', []); void kp.offsetWidth;
+    try {
+      await Promise.all([send(), new Promise(r => setTimeout(r, reduce ? 0 : 1500))]);
+      st.kapsle = { at:new Date().toISOString() }; persist();
+      if (!alive()) return;
+      launch();
+      dropUrl(); blob = null; v.removeAttribute("src");
+    } catch(err){
+      console.error("kapsle", err);
+      if (alive()) ui("fail", "Nepovedlo se to odeslat. Video tu pořád je.", [["save", "Uložit do mobilu"], ["seal", "Zkusit znovu", "main"]]);
+    } finally { busy = false; }
+  };
+  const keep = async () => {
+    const f = new File([blob], `kapsle-anicka.${type(blob)[0]}`, { type:type(blob)[1] });
+    if (navigator.canShare && navigator.canShare({ files:[f] })) return navigator.share({ files:[f] }).catch(() => {});
+    const a = document.createElement("a"); a.href = url; a.download = f.name; a.click();
+  };
+  btns.addEventListener("click", e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    buzz(12);
+    ({ cam:camera, again:camera, home, rec:record, stop:() => { if (rec && rec.state === "recording") rec.stop(); }, file:() => $("kpFile").click(), seal, save:keep })[b.dataset.a]();
+  });
+  $("kpFlip").addEventListener("click", () => { if (kp.dataset.st !== "cam") return; face = face === "user" ? "environment" : "user"; camera(); });
+  $("kpFile").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f){ camOff(); review(f); } });
+  kpOff = () => { kpOff = null; over = true; clearInterval(tick); if (rec && rec.state === "recording") rec.stop(); camOff(); v.pause(); if (!xhr || xhr.readyState === 4) dropUrl(); };
+  if (st.kapsle) sealed(false); else home();
 }
 
 /* a voice message on an old cassette recorder: the tape lies under it, she drags (or taps) it in, the lid shuts, then PLAY.
@@ -4101,7 +4332,7 @@ function ppMsg(t){
 function openSheet(i){
   ppAt = i;
   const st = ppState(), d = POSTA.days[i], k = ppKind(d);
-  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo", task = k === "ukol" || k === "otazka";
+  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo" || k === "kapsle", task = k === "ukol" || k === "otazka";
   $("ppNum").textContent = `Okénko ${+d.date.slice(8)}`;
   $("ppHead").innerHTML = ppRansom(d.head || PP_HEAD[k]);
   $("ppBody").innerHTML = k === "kupon" ? `<div class="pp-coupon"><div class="pp-cp">`
@@ -4113,6 +4344,7 @@ function openSheet(i){
     : k === "video" ? ppRecHTML(d)
     : k === "vestirna" ? vsHTML(d)
     : k === "geo" ? geoHTML(d)
+    : k === "kapsle" ? kpHTML(d)
     : k === "hlas" ? tpHTML(d)
     : fromMarek ? `<p class="pp-pen">${ppEsc(d.text)}</p>`
     : `<p class="mf-body">${ppEsc(d.text)}</p>` + (k === "otazka" ? `<p class="pp-sub">Odpověď pošli Markovi</p>` : "");
@@ -4125,10 +4357,11 @@ function openSheet(i){
   $("ppSheet").classList.toggle("vid", k === "video" || k === "hlas");   /* the recorder or the tape player alone, no paper */
   if (k === "video") ppRecWire();
   if (k === "hlas") tpWire(d);
-  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo");   /* the fortune teller alone too */
+  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo" || k === "kapsle");   /* the fortune teller alone too */
   if (k === "vestirna") vsWire(d);
   $("ppSheet").classList.toggle("gg", k === "geo");   /* the GeoGuessr: no paper, full height */
   if (k === "geo") geoWire(d);
+  if (k === "kapsle") kpWire(d);
   const sh = $("ppSheet"); sh.classList.remove("out"); sh.hidden = false; sh.scrollTop = 0;
   const e = $("ppNote"); e.classList.remove("in"); void e.offsetWidth; e.classList.add("in");
   e.focus({ preventScroll:true });
@@ -4143,6 +4376,7 @@ function closeSheet(){
   ppAt = -1;
 }
 function ppStopVoice(){
+  if (kpOff) kpOff();                                    /* the capsule's camera */
   vsTok++; geoTok++;   /* stops the fortune teller mid-move and the GeoGuessr */
   if (ppAudio){ ppAudio.pause(); ppAudio = null; }
   const pv = $("ppVid"); if (pv) pv.pause();
