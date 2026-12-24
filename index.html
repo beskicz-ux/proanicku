@@ -1209,6 +1209,54 @@ html.winter .ck-hint{color:#fff}
 .kp-flip{position:absolute; right:16px; top:16px; width:44px; height:44px; padding:10px; border:0; border-radius:50%; background:rgba(0,0,0,.45); color:#fff; cursor:pointer}
 .kp[data-st="view"] :is(.kp-c, .kp-rec, .kp-flip), .kp[data-st="rec"] .kp-flip{display:none}
 @media (prefers-reduced-motion:reduce){ .kp-lid, .kp-tape, .kp-wax{transition:none} .kp-ship, .kp-fire, .kp-mini, .kp-space, .kp-n{animation:none!important} }
+/*olovo-css*/
+/* 24. 12.: pouring lead. The picture and the words under it have a fixed place, so nothing moves */
+.ol{--h:min(380px, 50svh); width:min(calc(var(--h) * 1.12), 96vw); margin:0 auto; text-align:center; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.ol-stage{position:relative; width:100%; aspect-ratio:400/357; touch-action:none; cursor:grab; outline:none; -webkit-tap-highlight-color:transparent}
+.ol-stage:active{cursor:grabbing}
+.ol-stage:focus-visible{outline:2px solid var(--candle); outline-offset:-2px; border-radius:14px}
+.ol-gl, .ol-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.ol-svg{overflow:visible; -webkit-mask:linear-gradient(90deg, transparent 0, #000 14%, #000 92%, transparent); mask:linear-gradient(90deg, transparent 0, #000 14%, #000 92%, transparent)}
+.ol-flame{transform-box:view-box; transform-origin:92px 285px; animation:olFl 1.7s ease-in-out infinite}
+@keyframes olFl{0%,100%{transform:none} 22%{transform:scale(.95,1.05) skewX(1.4deg)} 41%{transform:scale(1.03,.95) skewX(-1.6deg)} 63%{transform:scale(.97,1.07)} 82%{transform:scale(1.02,.98) skewX(1deg)}}
+.ol-spoon{transition:opacity .45s}
+.ol-bowl{transition:transform .9s cubic-bezier(.5,0,.3,1), opacity .7s}
+.ol:is([data-st="cast"], [data-st="turn"], [data-st="won"], [data-st="end"]) .ol-spoon{opacity:0}
+.ol:is([data-st="turn"], [data-st="won"], [data-st="end"]) .ol-bowl{transform:translateY(80px); opacity:0}
+.ol-stream{opacity:0; stroke-dasharray:90; stroke-dashoffset:90}
+.ol[data-st="pour"] .ol-stream{animation:olStr 1.15s .2s linear both}
+@keyframes olStr{0%{opacity:1; stroke-dashoffset:90} 22%{opacity:1; stroke-dashoffset:0} 78%{opacity:1; stroke-dashoffset:0} 100%{opacity:1; stroke-dashoffset:-90}}
+.ol-steam ellipse{opacity:0; transform-box:fill-box; transform-origin:50% 100%}
+.ol:is([data-st="pour"], [data-st="cast"]) .ol-steam ellipse{animation:olSt 2.1s calc(.45s + var(--d)) ease-out both}
+.ol[data-st="cast"] .ol-steam ellipse{animation-delay:calc(-.95s + var(--d))}
+@keyframes olSt{0%{opacity:0; transform:scale(.4)} 25%{opacity:.5} 100%{opacity:0; transform:translate(var(--x), -120px) scale(2.1)}}
+.ol-ring{opacity:0; transform-box:fill-box; transform-origin:50% 50%}
+.ol[data-st="pour"] .ol-ring{animation:olRi .7s .4s ease-out 2}
+@keyframes olRi{0%{opacity:.8; transform:scale(.15)} 100%{opacity:0; transform:scale(1)}}
+.ol-tip{opacity:0; pointer-events:none}
+.ol-tip.fire{animation:olTf 2.6s 1.2s ease-in-out infinite}
+.ol-tip.pour{animation:olTp 2.4s .9s ease-in-out infinite}
+@keyframes olTf{0%{opacity:0; transform:translate(226px,166px)} 18%{opacity:1; transform:translate(226px,166px)} 66%{opacity:1; transform:translate(96px,226px)} 88%{opacity:1; transform:translate(96px,226px)} 100%{opacity:0; transform:translate(96px,226px)}}
+@keyframes olTp{0%{opacity:0; transform:translate(120px,192px)} 18%{opacity:1; transform:translate(120px,192px)} 70%{opacity:1; transform:translate(248px,214px)} 88%{opacity:1; transform:translate(248px,214px)} 100%{opacity:0; transform:translate(248px,214px)}}
+.pp-sheet.olv{background:#070b18}
+.ol-foot{height:182px; display:flex; flex-direction:column; align-items:center}
+.ol-row{display:flex; justify-content:center; gap:2px; height:40px; margin:2px 0 0}
+.ol-i{width:40px; height:40px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:default; -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.ol-i::before{content:""; width:5px; height:5px; border-radius:50%; background:rgba(244,236,216,.28)}
+.ol-i.on{cursor:pointer}
+.ol-i.on::before{width:26px; height:26px; border-radius:0; background:var(--candle); opacity:.62; -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; transition:opacity .3s}
+.ol-i.on.now::before{opacity:1}
+.ol-i:focus-visible{outline:2px solid var(--candle); border-radius:8px}
+.ol-say{flex:1; display:flex; flex-direction:column; justify-content:center; margin:0; color:#f4ecd8; font:500 1.42rem/1.18 var(--pen); text-wrap:balance; max-width:330px}
+.ol-say b{display:block; color:var(--candle); font:400 1.9rem/1.15 Display, Georgia, serif}
+.ol-say.in{animation:olIn .6s ease-out}
+@keyframes olIn{from{opacity:0}}
+.ol-go{min-height:46px; min-width:130px; margin-top:6px; padding:0 22px; border:0; border-radius:99px; background:linear-gradient(180deg, #cf4a56, #a81d28); color:#fff; font:700 1rem/1 var(--body); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.ol-go.off{visibility:hidden}
+.ol-go:active{transform:scale(.97)}
+.ol-go:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
+@media (prefers-reduced-motion:reduce){ .ol-flame, .ol-say.in, .ol-tip{animation:none!important} .ol-spoon, .ol-bowl{transition-duration:.01s} }
+/*/olovo-css*/
 /* the old silver cassette recorder; 1em = 1/35 of its width. The tape lies under it until she puts it in */
 .tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
 .tp-dev{position:relative; transition:transform .7s cubic-bezier(.3,.8,.3,1)}
@@ -3426,7 +3474,8 @@ $("toPosta").addEventListener("click", () => go(idx("m-posta")));
          "video" (stará kamera s tvým videem: video = soubor, poster = obrázek),
          "vestirna" (papírová věštírna: barva, číslo, číslo a pod chlopní vzkaz s malovanou květinou; vzkazy = 8 vět),
          "geo" (GeoGuessr našich míst: rozhlédne se, ťukne do mapy, kde to je; mista = seznam míst),
-         "kapsle" (časová kapsle: natočí video s odpověďmi na otazky, kapsle odletí do vesmíru a video se pošle Markovi; otevrit = kdy se otevře)
+         "kapsle" (časová kapsle: natočí video s odpověďmi na otazky, kapsle odletí do vesmíru a video se pošle Markovi; otevrit = kdy se otevře),
+         "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar a nadpis, text = závěr)
    text = jedna, dvě věty · head = vlastní nadpis z vystřižených písmen (jinak podle druhu)
    hlas = soubor s nahrávkou, např. "hlas/2026-12-21.m4a" (pošli ho Claudovi). Dokud tam není, ukáže se text jako vzkaz. */
 const POSTA = {
@@ -3464,7 +3513,17 @@ const POSTA = {
     { date:"2026-12-22", kind:"hlas", hlas:"hlas/2026-12-22.m4a", text:"" },
     { date:"2026-12-23", kind:"kapsle", otevrit:"2027-12-23T10:00:00+01:00", text:"",
       otazky:["Kde bude naše první dovolená?", "Co bude náš největší úspěch?", "Kolik dní se za tenhle rok uvidíme?"] },
-    { date:"2026-12-24", kind:"hlas", hlas:"", text:"Veselé Vánoce, Aničko. Letos poprvé na někoho tolik myslím. Užij si to s rodinou." },
+    { date:"2026-12-24", kind:"olovo",
+      vize:[   /* tvar: vlak, snehulak, letadlo, stan, zmrzlina, slon, srdce */
+        { tvar:"vlak",     co:"Tvůj příjezd" },
+        { tvar:"snehulak", co:"První sněhulák" },
+        { tvar:"letadlo",  co:"První výlet" },
+        { tvar:"stan",     co:"První stanování" },
+        { tvar:"zmrzlina", co:"První léto spolu" },
+        { tvar:"slon",     co:"Safari" },
+        { tvar:"srdce",    co:"První výročí" }
+      ],
+      text:"Veselé Vánoce lásko, už se na tebe moooc těším <3" },
     { date:"2026-12-25", kind:"ukol",   text:"Vyzpovídej mamku a taťku: jak vypadalo jejich první rande? Hlášení 28. 12." },
     { date:"2026-12-26", kind:"otazka", text:"Jedna věc, kterou spolu musíme zažít v roce 2027. Jaká?" },
     { date:"2026-12-27", kind:"hlas", hlas:"", text:"Šťastný let! Zítra tě konečně obejmu. A po příletu tě čeká snídaně, vařím já." },
@@ -3484,8 +3543,8 @@ const ppDay = d => `${+d.date.slice(8)}. 12.`;
 const ppTime = t => new Date(t).toLocaleTimeString("cs-CZ", { hour:"numeric", minute:"2-digit" });
 const ppKind = d => d.kind === "hlas" && !d.hlas ? "vzkaz" : d.kind;   /* a voice day without its recording yet reads as a note */
 const PP_CAM = '<svg viewBox="0 0 64 60"><rect x="8" y="21" width="48" height="33" rx="9" fill="#ff8fa6" stroke="#5a1420" stroke-width="2.2"/><circle cx="49" cy="28" r="2.6" fill="#fff"/><circle cx="32" cy="38" r="11.5" fill="#fff" stroke="#5a1420" stroke-width="2.2"/><circle cx="32" cy="38" r="7.5" fill="#ffe3e9"/><path d="M32 43 C26 39 26.5 34 29.3 34 C30.8 34 32 35.5 32 35.5 C32 35.5 33.2 34 34.7 34 C37.5 34 38 39 32 43Z" fill="#e2354d"/><path d="M50 40 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fff"/><ellipse cx="32" cy="20" rx="19" ry="3.6" fill="#1b1b1b"/><path d="M21 20 C21 10 25 6 32 6 C39 6 43 10 43 20Z" fill="#1b1b1b"/><rect x="21.4" y="15" width="21.2" height="3.4" fill="#c22a32"/><path d="M28 8 Q32 10.5 36 8" fill="none" stroke="#3a3a3a" stroke-width="1.4"/></svg>';
-const PP_HEAD = { kapsle:"KAPSLE", geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
-const PP_ICON = { kapsle:"◷\uFE0E", geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
+const PP_HEAD = { olovo:"LITÍ OLOVA", kapsle:"KAPSLE", geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
+const PP_ICON = { olovo:"☾\uFE0E", kapsle:"◷\uFE0E", geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
 const ppEsc = t => t.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 let ppAt = -1, ppKnown = 0, ppTimer = 0, ppAudio = null, ppMsgT = 0;
 /* the cut-out newspaper letters, same as Mr Mafia Man's letter */
@@ -3704,6 +3763,255 @@ function kpWire(d){
   if (st.kapsle) sealed(false); else home();
 }
 
+/*olovo-js*/
+/* 24. 12.: pouring lead (lití olova). She melts it over the candle, pours it into the water and turns the lump
+   until its shadow on the wall becomes a picture: seven things waiting for them in the next 365 days.
+   Each lump is the picture itself, bent in depth: only from one side does its shadow come together */
+let olOff = null;
+/* the pictures in a 200 × 200 box: f fill, s stroke, c cut out, k cut a line */
+const OL_C = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const OL_E = (x, y, a, b) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0Z`;
+const OL_T = {
+  vlak: [["f", "M74 88H156C174 88 174 134 156 134H74Z"], ["f", "M22 58H82V140H22Z"], ["f", "M12 48H92V61H12Z"], ["f", "M128 92L123 62H117V50H157V62H151L146 92Z"], ["f", "M90 92C90 68 114 68 114 92Z"],
+    ["f", "M16 130H170L192 162H164L150 150H16Z"], ["f", OL_C(44, 160, 21) + OL_C(92, 160, 21) + OL_C(134, 166, 15)], ["f", OL_C(134, 42, 12) + OL_C(116, 28, 15) + OL_C(92, 20, 13) + OL_C(70, 14, 9)],
+    ["c", "M36 72H67V102H36Z"], ["c", OL_C(44, 160, 6) + OL_C(92, 160, 6) + OL_C(134, 166, 4.5)]],
+  snehulak: [["f", OL_C(100, 150, 42)], ["f", OL_C(100, 92, 31)], ["f", OL_C(100, 50, 23)], ["f", "M66 29H134V38H66Z"], ["f", "M80 4H120V34H80Z"],
+    ["s", "M78 88L34 60M46 68L30 72M44 66L42 48", 6.5], ["s", "M122 88L168 58M154 67L172 72M156 66L156 47", 6.5], ["c", OL_C(92, 47, 3.4) + OL_C(108, 47, 3.4) + OL_C(100, 82, 3.6) + OL_C(100, 98, 3.6) + OL_C(100, 134, 4)], ["k", "M91 58Q100 65 109 58", 3]],
+  letadlo: [["f", "M100 2C109 2 113 22 113 44V72L194 122V142L113 118V158L138 180V194L100 184L62 194V180L87 158V118L6 142V122L87 72V44C87 22 91 2 100 2Z"], ["rot", 45, .92]],
+  stan: [["f", "M82 56L160 170H4Z"], ["s", "M82 60L70 38M82 60L94 38", 7], ["c", "M82 92L108 170H56Z"], ["f", "M158 12L182 60H172L192 104H176L198 150H118L140 104H124L144 60H134Z"], ["f", "M151 146H166V172H151Z"], ["s", "M6 171H194", 8]],
+  zmrzlina: [["f", "M56 98H144L100 198Z"], ["f", OL_C(76, 78, 29) + OL_C(124, 78, 29) + OL_C(100, 46, 30)], ["f", "M48 90H152V104H48Z"], ["s", "M66 100V116M126 100V112", 11], ["s", "M116 32L146 6", 12], ["k", "M74 124L106 182M96 116L118 154M126 124L94 182M104 116L82 154", 3.6]],
+  slon: [["f", OL_E(88, 86, 62, 44)], ["f", OL_C(146, 72, 31)], ["s", "M166 82C184 98 180 128 172 146C168 158 178 166 188 158", 17], ["f", "M34 92H64V178H38Z"], ["f", "M66 110H88L86 172H68Z"], ["f", "M96 110H118L116 172H98Z"], ["f", "M118 96H146L142 178H116Z"],
+    ["s", "M30 74C18 88 20 108 14 124", 6], ["s", "M158 98C164 112 174 114 184 108", 6.5], ["k", "M130 48C108 44 104 84 122 102C134 106 142 94 140 82", 4.5], ["c", OL_C(155, 64, 3.6)]],
+  srdce: [["f", "M100 182C34 130 16 96 22 68C32 34 78 30 100 66C122 30 168 34 178 68C184 96 166 130 100 182Z"], ["s", "M14 160L50 132", 7], ["s", "M150 62L186 30", 7], ["f", "M196 18L190 50L166 24Z"], ["s", "M8 146L24 152M22 172L22 154M18 138L34 144M32 164L32 146", 6]]
+};
+function olMask(key, n){
+  const c = document.createElement("canvas"); c.width = c.height = n;
+  const g = c.getContext("2d"), ops = OL_T[key], rot = ops.find(o => o[0] === "rot");
+  g.scale(n / 200, n / 200); g.fillStyle = g.strokeStyle = "#fff"; g.lineCap = g.lineJoin = "round";
+  if (rot){ g.translate(100, 100); g.rotate(rot[1] * Math.PI / 180); g.scale(rot[2], rot[2]); g.translate(-100, -100); }
+  ops.forEach(([k, p, w]) => { if (k === "rot") return;
+    g.globalCompositeOperation = k === "c" || k === "k" ? "destination-out" : "source-over"; g.lineWidth = w || 1;
+    if (k === "f" || k === "c") g.fill(new Path2D(p)); else g.stroke(new Path2D(p)); });
+  return c;
+}
+/* where each lump starts (degrees away from the right side) and how it is bent; later ones are harder */
+const OL_L = [
+  { y:-57, p:0, a:.62, f:[2.1, 1.3, .4, 1.9] }, { y:-64, p:12, a:.5, f:[1.7, 2.3, 1.1, .3] }, { y:-58, p:-30, a:.6, f:[2.4, 1.5, 2.2, .8] }, { y:-70, p:32, a:.55, f:[1.9, 2.0, .2, 2.6] },
+  { y:-82, p:-30, a:.58, f:[1.6, 2.6, 1.7, 1.2] }, { y:80, p:38, a:.58, f:[2.5, 1.9, 2.9, .1] }, { y:-86, p:-40, a:.6, f:[2.2, 2.3, .9, 2.1] }
+];
+function olMesh(key, L){
+  const N = 100, W = N + 1, m = olMask(key, W).getContext("2d").getImageData(0, 0, W, W).data, on = new Uint8Array(W * W), R = 9;
+  for (let i = 0; i < W * W; i++) on[i] = m[i * 4 + 3] > 110 ? 1 : 0;
+  let t = new Float32Array(W * W);
+  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++){                       /* how far from the edge = how thick */
+    if (!on[y * W + x]) continue; let b = R * R;
+    for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++){ const q = i * i + j * j; if (q < b){ const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= W || Y >= W || !on[Y * W + X]) b = q; } }
+    const k = 1 - Math.sqrt(b) / R; t[y * W + x] = .15 * Math.sqrt(1 - k * k);
+  }
+  for (let n = 0; n < 2; n++){ const s = t.slice(); for (let y = 1; y < N; y++) for (let x = 1; x < N; x++){ const i = y * W + x; t[i] = (s[i] * 2 + s[i - 1] + s[i + 1] + s[i - W] + s[i + W]) / 6; } }
+  const c = new Float32Array(W * W), [fx, fy, a, b] = L.f; let sum = 0, cnt = 0;
+  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++){
+    const u = x / N * 2 - 1, v = 1 - y / N * 2, i = y * W + x;
+    c[i] = L.a * (.72 * Math.sin(fx * u + a) + .6 * Math.sin(fy * v + b) + .42 * Math.sin(2.4 * u + 2.9 * v + a + b)) + .035 * Math.sin(9 * u + 5 * v) * Math.sin(8 * v - 3 * u);
+    if (on[i]){ sum += c[i]; cnt++; }
+  }
+  const mid = sum / cnt, P = new Float32Array(W * W * 2 * 6), I = [];
+  for (let s = 0; s < 2; s++){
+    const dir = s ? -1 : 1, z = (x, y) => { x = Math.max(0, Math.min(N, x)); y = Math.max(0, Math.min(N, y)); return c[y * W + x] - mid + dir * t[y * W + x]; };
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++){
+      const o = (s * W * W + y * W + x) * 6, dx = (z(x + 1, y) - z(x - 1, y)) * N / 4, dy = (z(x, y - 1) - z(x, y + 1)) * N / 4, l = Math.hypot(dx, dy, 1);
+      P.set([x / N * 2 - 1, 1 - y / N * 2, z(x, y), -dx / l * dir, -dy / l * dir, dir / l], o);
+      if (x < N && y < N){ const i = s * W * W + y * W + x; let any = 0; for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) any |= on[(y + j) * W + x + k]; if (any) I.push(i, i + 1, i + W, i + 1, i + W + 1, i + W); }
+    }
+  }
+  return { P, I:new Uint16Array(I) };
+}
+const OL_NOISE = `float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.5+n(p*2.1+3.7)*.27+n(p*4.3+9.1)*.15+n(p*9.1+1.3)*.08;}`;
+const OL_VS = `attribute vec3 p;attribute vec3 q;uniform mat3 M;uniform vec4 B;uniform float persp;varying vec3 vn;varying vec3 vp;
+void main(){vec3 v=M*p;vn=M*q;vp=p;float k=1./(1.-v.z*persp);gl_Position=vec4(B.xy+v.xy*B.zw*k,-v.z*.4,1.);}`;
+const OL_FM = `precision highp float;varying vec3 vp;uniform sampler2D T;void main(){if(texture2D(T,vp.xy*.5+.5).a<.5)discard;gl_FragColor=vec4(1.);}`;
+/* cast metal: soft grey, a warm shine from the candle on the left, a cool one from the dark room */
+const OL_FL = `precision highp float;varying vec3 vn;varying vec3 vp;uniform sampler2D T;uniform float F,A,G;${OL_NOISE}
+void main(){float m=texture2D(T,vp.xy*.5+.5).a;if(m<.5)discard;
+vec2 w=vp.xy*7.+vp.z*5.;float e=.09;vec3 N=normalize(vn);N=normalize(N+.34*vec3(fb(w+vec2(e,0))-fb(w-vec2(e,0)),fb(w+vec2(0,e))-fb(w-vec2(0,e)),0.)/e*.42);
+vec3 r=reflect(vec3(0,0,-1),N);vec3 L=normalize(vec3(-.82,.12,.55));
+float s=max(dot(r,L),0.),d=max(dot(N,L),0.);
+vec3 c=vec3(.052,.056,.066);
+c+=vec3(.30,.235,.185)*d*F;
+c+=vec3(1.,.68,.38)*(pow(s,3.)*.42+pow(s,16.)*1.15+pow(s,90.)*1.6)*F;
+c+=vec3(.30,.36,.48)*smoothstep(.25,.95,r.y)*.42;
+c+=vec3(.36,.40,.50)*pow(max(dot(r,normalize(vec3(.8,.35,.4))),0.),7.)*.5;
+c*=.78+.34*fb(w*1.7+4.);c+=vec3(1.,.6,.25)*G*.16;
+c=c/(1.+c*.32);gl_FragColor=vec4(c,1.)*A;}`;
+const OL_VW = `attribute vec2 p;varying vec2 s;void main(){s=vec2(p.x*.5+.5,.5-p.y*.5)*vec2(400.,357.);gl_Position=vec4(p,0.,1.);}`;
+/* the wall: old plaster in candlelight and the shadow on it */
+const OL_FW = `precision highp float;varying vec2 s;uniform sampler2D T;uniform float F,S,K,G;uniform vec4 B;uniform vec2 J;${OL_NOISE}
+float sh(vec2 q){vec2 u=(q-B.xy)/B.zw;if(abs(u.x)>1.||abs(u.y)>1.)return 0.;return texture2D(T,vec2(u.x,-u.y)*.5+.5).a;}
+void main(){vec2 C=vec2(92.,258.);float d=length(s-C);
+float l=1.5/(1.+pow(d/112.,2.))+.62*exp(-dot(s-vec2(215.,125.),s-vec2(215.,125.))/26000.)*(1.+G*.45);
+float a=fb(s*.021),b=fb(s*.021+vec2(.05,-.035)),f=fb(s*.16),g=fb(s*.16+vec2(.12,-.09));
+float t=.84+.30*a+(a-b)*1.5+(f-g)*.42;
+float m=0.,w=0.;float an=h(s)*6.283;for(int i=0;i<18;i++){float k=float(i)+.5;float R=sqrt(k/18.)*K;float A=k*2.39996+an*.25;m+=sh(s+J+vec2(cos(A),sin(A))*R);w+=1.;}m=m/w*S;
+vec3 c=vec3(.80,.50,.27)*l*t*F;c=mix(c,c*vec3(.13,.10,.12),m);c=c/(1.+c*.38);
+float T=smoothstep(317.,319.,s.y);if(T>0.){float z=(s.y-300.)*.02;float wd=fb(vec2((s.x-200.)/(6.+z*34.)+9.,z*.7));float gl=1.25/(1.+pow(length((s-vec2(92.,334.))*vec2(1.,2.6))/74.,2.))+.12;
+vec3 k=vec3(.42,.215,.105)*(.45+.95*wd)*gl*F;c=mix(c,k,T);c*=1.-.45*(1.-smoothstep(0.,7.,abs(s.y-318.)));}
+vec2 o=(s-vec2(200.,192.))/vec2(204.,196.);float e=1.-smoothstep(.55,1.04,length(o*vec2(1.,.97))*.94+.06*max(abs(o.x),abs(o.y)));e*=smoothstep(0.,34.,s.x)*smoothstep(0.,34.,400.-s.x)*smoothstep(0.,30.,s.y)*smoothstep(0.,16.,357.-s.y);
+gl_FragColor=vec4(c*e,e);}`;
+const olHTML = d => `<div class="ol" id="ol" data-st="melt"><div class="ol-stage" id="olStage" tabindex="0" role="application" aria-label="Lití olova. Podrž lžíci nad svíčkou, dokud se cín neroztaví, pak ho vylij do vody a otáčej jím.">`
+  + `<canvas class="ol-gl" id="olGl"></canvas><svg class="ol-svg" viewBox="0 0 400 357" aria-hidden="true"><defs>`
+  + `<radialGradient id="olGlow"><stop offset="0" stop-color="#ffc86e" stop-opacity=".75"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".22"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>`
+  + `<linearGradient id="olFla" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f66d8" stop-opacity=".55"/><stop offset=".16" stop-color="#ff9b34" stop-opacity=".85"/><stop offset=".45" stop-color="#ffd36a"/><stop offset=".78" stop-color="#fff0b8"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".5"/></linearGradient>`
+  + `<linearGradient id="olWax" x1="0" x2="1"><stop offset="0" stop-color="#8d6a48"/><stop offset=".22" stop-color="#e9d3ac"/><stop offset=".5" stop-color="#f7e7c6"/><stop offset=".8" stop-color="#c6a37a"/><stop offset="1" stop-color="#6b4c33"/></linearGradient>`
+  + `<linearGradient id="olWaxL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb65a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a3c" stop-opacity=".12"/><stop offset="1" stop-color="#1a0d08" stop-opacity=".6"/></linearGradient>`
+  + `<linearGradient id="olIr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a4643"/><stop offset=".55" stop-color="#1d1b1b"/><stop offset="1" stop-color="#b8702c"/></linearGradient>`
+  + `<radialGradient id="olRed" cx=".5" cy="1" r=".85"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#f0591e"/><stop offset=".75" stop-color="#8e1d0c" stop-opacity=".7"/><stop offset="1" stop-color="#5a0f08" stop-opacity="0"/></radialGradient><linearGradient id="olHa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a635d"/><stop offset=".4" stop-color="#2b2827"/><stop offset="1" stop-color="#100e0e"/></linearGradient>`
+  + `<linearGradient id="olMe" x1="0" x2="1"><stop offset="0" stop-color="#6e7278"/><stop offset=".3" stop-color="#f4f1ea"/><stop offset=".5" stop-color="#a7abb1"/><stop offset=".72" stop-color="#e6d3b4"/><stop offset="1" stop-color="#5a5d63"/></linearGradient>`
+  + `<linearGradient id="olBo" x1="0" x2="1"><stop offset="0" stop-color="#e9c79a"/><stop offset=".18" stop-color="#d9bc98"/><stop offset=".55" stop-color="#85746a"/><stop offset="1" stop-color="#2a2426"/></linearGradient>`
+  + `<radialGradient id="olWa" cx=".28" cy=".35" r=".9"><stop offset="0" stop-color="#7a5a3a"/><stop offset=".3" stop-color="#2e2a30"/><stop offset="1" stop-color="#0b0d13"/></radialGradient>`
+  + `<filter id="olB1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="olB8" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter></defs>`
+  + `<g class="ol-bowl"><ellipse cx="282" cy="345" rx="92" ry="9" fill="#000" opacity=".5" filter="url(#olB8)"/><path d="M186 276C190 326 222 346 282 346C342 346 374 326 378 276Z" fill="url(#olBo)"/><ellipse cx="282" cy="276" rx="97" ry="21" fill="#26406e"/><ellipse cx="282" cy="275" rx="93" ry="18.500" fill="#cdb79c"/><ellipse cx="282" cy="279" rx="87" ry="15" fill="url(#olWa)"/>`
+  + `<path d="M205 279C214 272 232 268 250 267" stroke="#ffcf8a" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".7" filter="url(#olB1)"/><path d="M196 292C202 318 220 332 246 338" stroke="#fff1d6" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35" filter="url(#olB1)"/>`
+  + `<g id="olS1"><ellipse class="ol-ring" cx="262" cy="280" rx="54" ry="9" fill="none" stroke="#f3dcb6" stroke-width="1.600"/></g></g>`
+  + `<g id="olS2"><path class="ol-stream" d="M254 226C260 236 262 254 262 281" fill="none" stroke="url(#olMe)" stroke-width="4.500" stroke-linecap="round"/>`
+  + `<g class="ol-steam" fill="#d9d2c8" filter="url(#olB8)">${[[250, 268, 16, 0, -14], [270, 266, 20, .16, 12], [262, 262, 24, .34, -4], [284, 268, 16, .5, 22], [244, 266, 18, .66, -22]].map(([x, y, r, t, dx]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .8}" style="--d:${t}s;--x:${dx}px"/>`).join("")}</g></g>`
+  + `<g><ellipse cx="96" cy="342" rx="32" ry="6" fill="#000" opacity=".55" filter="url(#olB1)"/><path d="M70 302C70 296 114 296 114 302V340C114 347 70 347 70 340Z" fill="url(#olWax)"/><path d="M70 302C70 296 114 296 114 302V340C114 347 70 347 70 340Z" fill="url(#olWaxL)"/><path d="M106 303C106 318 107 330 110 332C113 330 114 318 114 303Z" fill="#f4dfb6" opacity=".7"/><ellipse cx="92" cy="301" rx="22" ry="5" fill="#ffdf9f"/><ellipse cx="92" cy="301.500" rx="15" ry="3" fill="#ffc163"/><path d="M92 302C91 297 93 293 92 288" stroke="#2a1710" stroke-width="2.200" stroke-linecap="round" fill="none"/>`
+  + `<circle cx="92" cy="268" r="74" fill="url(#olGlow)"/><g class="ol-flame"><path d="M92 236C97 252 104 264 103 277C102 288 97 294 92 294C87 294 82 288 81 277C80 264 87 252 92 236Z" fill="url(#olFla)" filter="url(#olB1)"/><path d="M92 258C95 267 98 273 97 280C96 286 94 289 92 289C90 289 88 286 87 280C86 273 89 267 92 258Z" fill="#fffbe6" opacity=".9" filter="url(#olB1)"/></g></g>`
+  + `<g class="ol-spoon" id="olSpoon"><path d="M62 214C30 206 -10 196 -66 181C-74 179 -76 189 -68 191C-12 206 28 217 60 223Z" fill="url(#olHa)"/><path d="M54 216C56 240 74 247 92 247C110 247 128 240 130 216Z" fill="url(#olIr)"/><path id="olHot" d="M54 216C56 240 74 247 92 247C110 247 128 240 130 216Z" fill="url(#olRed)" opacity="0"/><ellipse cx="92" cy="216" rx="38" ry="8.500" fill="#57504b"/><ellipse cx="92" cy="216.500" rx="34.500" ry="6.800" fill="#141213"/>`
+  + `<ellipse id="olPool" cx="92" cy="218" rx="30" ry="5" fill="url(#olMe)" opacity="0"/><g id="olIng"><path d="M72 217L77 203L104 200L113 214L108 219Z" fill="#8b9097"/><path d="M77 203L104 200L113 214L88 216Z" fill="#c2c4c6"/><path d="M72 217L77 203L88 216L86 220Z" fill="#dcc39c"/><path d="M82 206L100 204" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/></g></g><g class="ol-tip" id="olTip"><circle r="13" fill="#fff" opacity=".22"/><circle r="8" fill="#fff" opacity=".75"/></g>`
+  + `</svg></div><div class="ol-foot"><div class="ol-row" id="olRow">${d.vize.map((v, i) => `<button type="button" class="ol-i" data-i="${i}" disabled aria-label="${i + 1}. stín"></button>`).join("")}</div><p class="ol-say" id="olSay" aria-live="polite"></p><button type="button" class="ol-go off" id="olGo"></button></div></div>`;
+function olWire(d){
+  const ol = $("ol"), stage = $("olStage"), cv = $("olGl"), say = $("olSay"), go = $("olGo"), row = $("olRow"), pool = $("olPool"), ing = $("olIng"), V = d.vize, rad = Math.PI / 180;
+  const st = ppState(); let over = false, tok = 0, raf = 0, cur = 0, melt = 0, hold = false, ready = false, drag = null, last = 0, side = 0;
+  const REST = [226, 150], FIRE = [92, 214], POUR = [218, 202], sp = { x:REST[0], y:REST[1], r:0, tx:REST[0], ty:REST[1] }, spoon = $("olSpoon"), hot = $("olHot"), tip = $("olTip");
+  let yaw = 0, pit = 0, vy = 0, vp = 0, lock = null, turnT = 0, S = 0, A = 0, G = 0, rise = 0, blur = 3, ac = null;
+  const alive = () => !over && ol.isConnected, wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
+  const text = h => { say.innerHTML = h; say.classList.remove("in"); void say.offsetWidth; say.classList.add("in"); };
+  const btn = (t, f) => { go.textContent = t || " "; go.classList.toggle("off", !t); go.onclick = f || null; };
+  const got = () => Math.min(V.length, st.olovo || 0);
+  const icons = now => [...row.children].forEach((b, i) => {
+    const on = i < got(); if (on && !b.style.getPropertyValue("--m")) b.style.setProperty("--m", `url(${olMask(V[i].tvar, 96).toDataURL()})`);
+    b.classList.toggle("on", on); b.classList.toggle("now", on && i === now); b.disabled = !on; if (on) b.setAttribute("aria-label", V[i].co);
+  });
+  /* sounds: the hiss in the water, a soft bell when the shadow comes together */
+  const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch(_){} };
+  const hiss = () => { if (!ac) return; const n = ac.sampleRate * 1.7, b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (Math.random() < .02 ? 1.6 : .6) * Math.min(1, i / 900) * Math.pow(1 - i / n, 2.2);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = 4200; f.Q.value = .5; g.gain.value = .22; s.connect(f).connect(g).connect(ac.destination); s.start(); };
+  const bell = () => { if (!ac) return; [[659.3, 0], [987.8, .11], [1318.5, .22]].forEach(([q, t]) => { const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + t; o.frequency.value = q; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(.07, a + .012); g.gain.exponentialRampToValueAtTime(.0004, a + 1.7); o.connect(g).connect(ac.destination); o.start(a); o.stop(a + 1.8); }); };
+
+  /* ---- drawing ---- */
+  let gl = null, P = {}, buf = {}, tex = null, fbo = null, ftex = null, wtex = null, count = 0, loaded = "", wall = false;
+  const FS = 512;
+  const mk = (vs, fs) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
+    gl.bindAttribLocation(p, 0, "p"); gl.bindAttribLocation(p, 1, "q"); gl.linkProgram(p); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++){ const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+  const image = (t, c) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); };
+  const newTex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return t; };
+  const init = () => {
+    gl = cv.getContext("webgl", { alpha:true, antialias:true, premultipliedAlpha:true, depth:true });
+    if (!gl) return;
+    P = { mask:mk(OL_VS, OL_FM), lump:mk(OL_VS, OL_FL), wall:mk(OL_VW, OL_FW) };
+    buf = { q:gl.createBuffer(), v:gl.createBuffer(), i:gl.createBuffer() };
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    tex = newTex(); wtex = newTex(); ftex = newTex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FS, FS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ftex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    loaded = ""; collage();
+  };
+  /* the last wall: all seven shadows together */
+  const SPOT = [[100, 98, 68], [160, 56, 58], [228, 54, 68], [298, 98, 70], [172, 142, 70], [284, 172, 80], [200, 250, 92]];
+  const collage = () => { const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d"), k = 1024 / 400; V.forEach((v, i) => { const [x, y, s] = SPOT[i]; g.drawImage(olMask(v.tvar, 512), (x - s / 2) * k, (y + 21 - s / 2) * k, s * k, s * k); }); image(wtex, c); };
+  const load = i => { cur = i; if (!gl || loaded === V[i].tvar) return; const m = olMesh(V[i].tvar, OL_L[i % OL_L.length]); loaded = V[i].tvar; count = m.I.length; image(tex, olMask(V[i].tvar, 512));
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.v); gl.bufferData(gl.ARRAY_BUFFER, m.P, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.I, gl.STATIC_DRAW); };
+  const mul = (a, b) => { const o = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o.push(a[r * 3] * b[c] + a[r * 3 + 1] * b[c + 3] + a[r * 3 + 2] * b[c + 6]); return o; };
+  const rx = a => [1, 0, 0, 0, Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a)], ry = a => [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)];
+  const col = m => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]], VIEW = mul(rx(16 * rad), ry(-50 * rad));   /* the light comes from the side, so the lump itself gives nothing away */
+  const mesh = (p, M, B, persp) => { gl.useProgram(p.p); gl.bindBuffer(gl.ARRAY_BUFFER, buf.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    if (p === P.lump){ gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); } else gl.disableVertexAttribArray(1);
+    gl.uniformMatrix3fv(p.u.M, false, col(M)); gl.uniform4f(p.u.B, ...B); gl.uniform1f(p.u.persp, persp); gl.bindTexture(gl.TEXTURE_2D, tex); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); };
+  const draw = t => {
+    if (!gl || gl.isContextLost()) return;
+    const dpr = Math.min(2.5, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (!w) return;
+    if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+    const F = reduce ? 1 : 1 + .035 * Math.sin(t * 7.3) + .03 * Math.sin(t * 11.9 + 1) + .02 * Math.sin(t * 23.1), Q = mul(rx(pit * rad), ry(yaw * rad));
+    gl.disable(gl.BLEND);
+    if (count && S > .01 && !wall){ gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, FS, FS); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); mesh(P.mask, Q, [0, 0, 1 / 1.45, 1 / 1.45], 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
+    const u = P.wall.u; gl.useProgram(P.wall.p); gl.disableVertexAttribArray(1); gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, wall ? wtex : ftex); gl.uniform1f(u.F, F); gl.uniform1f(u.S, S); gl.uniform1f(u.G, G); gl.uniform1f(u.K, blur);
+    gl.uniform4f(u.B, ...(wall ? [200, 179, 200, 200] : [214, 124, 145, 145])); gl.uniform2f(u.J, reduce ? 0 : .7 * Math.sin(t * 5.1), reduce ? 0 : .6 * Math.sin(t * 6.7 + 2)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (count && A > .01 && !wall){
+      gl.enable(gl.DEPTH_TEST); if (A < 1){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+      const k = 1 - Math.pow(1 - rise, 3), x = 262 + side + (236 - 262 - side) * k, y = 280 + (287 - 280) * k - 34 * Math.sin(Math.PI * k) + (reduce ? 0 : 1.6 * Math.sin(t * 1.3) * k), z = 14 + 38 * k;
+      gl.useProgram(P.lump.p); gl.uniform1f(P.lump.u.F, F); gl.uniform1f(P.lump.u.A, A); gl.uniform1f(P.lump.u.G, G);
+      mesh(P.lump, mul(VIEW, Q), [x / 200 - 1, 1 - y / 178.5, z / 200, z / 178.5], .1);
+    }
+  };
+
+  /* ---- the game ---- */
+  const off = () => { let y = ((yaw % 180) + 270) % 180 - 90; return { y, e:Math.hypot(y * Math.cos(pit * rad), pit) }; };   /* from behind it is the same picture, mirrored */
+  const pose = k => { melt = k; ing.setAttribute("transform", `translate(${92 * k * .5} ${218 * k * .82}) scale(${1 - k * .5} ${1 - k * .82})`); ing.style.opacity = k > .86 ? (1 - k) / .14 : 1; pool.setAttribute("opacity", Math.min(1, k * 1.6)); pool.setAttribute("rx", 10 + 21 * k); pool.setAttribute("ry", 1.5 + 4 * k); };
+  const hint = s => { tip.setAttribute("class", "ol-tip" + (s ? " " + s : "")); };      /* a fingertip shows the way until she moves the spoon herself */
+  const state = s => { ol.dataset.st = s; };
+  const start = i => { tok++; wall = false; lock = null; drag = null; hold = false; ready = false; load(i); S = A = G = rise = 0; vy = vp = side = 0; sp.x = sp.tx = REST[0]; sp.y = sp.ty = REST[1]; sp.r = 0; hot.setAttribute("opacity", 0); hint("fire"); yaw = OL_L[i % OL_L.length].y; pit = OL_L[i % OL_L.length].p; pose(0); state("melt"); icons(-1); btn("");
+    text(i ? "Podrž lžíci nad svíčkou." : "Sedm věcí, které nás čekají<br>v příštích 365 dnech.<br>Podrž lžíci nad svíčkou."); };
+  const pour = async () => { const me = ++tok; ready = false; hold = false; drag = null; hint(""); side = Math.max(0, Math.min(62, sp.x - POUR[0])); sp.tx = POUR[0] + side; sp.ty = POUR[1]; ["olS1", "olS2"].forEach(k => $(k).setAttribute("transform", `translate(${side} 0)`)); state("pour"); text(""); setTimeout(() => { if (alive() && me === tok) { hiss(); buzz([20, 30, 60]); } }, reduce ? 0 : 420);
+    await wait(560); if (me !== tok || !alive()) return; pool.setAttribute("opacity", ".25"); await wait(800); if (me !== tok || !alive()) return;
+    state("cast"); sp.tx = -110; sp.ty = 150; await wait(700); if (me !== tok || !alive()) return; state("turn"); turnT = 0; text(cur ? "Otáčej jím, dokud nepoznáš stín." : "Otáčej olovem prstem,<br>dokud nepoznáš stín."); };
+  const show = (i, fresh) => { icons(i); state("won"); text(`<b>${ppEsc(V[i].co)}</b>`); const n = got();
+    btn(n >= V.length ? (i === V.length - 1 ? "Dál" : "Všechny") : "Odlít další", () => { if (n >= V.length) finale(); else start(n); }); };
+  const win = () => { lock = { y:yaw, p:pit, ty:Math.round(yaw / 180) * 180, t:0 }; drag = null; vy = vp = 0; if (cur >= got()){ st.olovo = cur + 1; persist(); } bell(); buzz([15, 40, 30]); const me = tok; setTimeout(() => { if (alive() && me === tok) show(cur, true); }, reduce ? 0 : 620); };
+  const recall = i => { tok++; hint(""); wall = false; load(i); yaw = pit = vy = vp = 0; lock = { y:0, p:0, ty:0, t:1 }; S = A = G = rise = 1; pose(0); show(i); };
+  const finale = () => { tok++; hint(""); wall = true; lock = null; drag = null; S = 0; A = 0; G = 1; state("end"); icons(-1); text(ppEsc(d.text)); btn("Odlít znovu", () => { st.olovo = 0; persist(); start(0); }); };
+  const press = () => { audio(); if (ol.dataset.st !== "melt") return false; hold = true; hint(""); [sp.tx, sp.ty] = ready ? POUR : FIRE; return true; };       /* keyboard: the spoon goes there by itself */
+  const turn = (dx, dy) => { yaw += dx; pit = Math.max(-80, Math.min(80, pit + dy)); };
+  stage.addEventListener("pointerdown", e => { audio(); const s = ol.dataset.st; if (s === "melt" || s === "turn" && !lock){ e.preventDefault(); drag = { id:e.pointerId, x:e.clientX, y:e.clientY, t:performance.now() }; vy = vp = 0; if (s === "melt"){ hint(""); buzz(8); } try { stage.setPointerCapture(e.pointerId); } catch(_){} } });
+  stage.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return;
+    if (ol.dataset.st === "melt"){ const k = 400 / stage.clientWidth; sp.tx = Math.max(40, Math.min(330, sp.tx + (e.clientX - drag.x) * k)); sp.ty = Math.max(40, Math.min(sp.tx > 150 ? 206 : 216, sp.ty + (e.clientY - drag.y) * k)); drag.x = e.clientX; drag.y = e.clientY; if (sp.tx > 150) hint(""); return; } const n = performance.now(), dt = Math.max(8, n - drag.t) / 1000, k = 200 / stage.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k; turn(dx, dy); vy = vy * .6 + dx / dt * .4; vp = vp * .6 + dy / dt * .4; drag.x = e.clientX; drag.y = e.clientY; drag.t = n; });
+  const home = () => { if (ol.dataset.st === "melt"){ [sp.tx, sp.ty] = ready ? [116, 176] : REST; hint(ready ? "pour" : melt < .05 ? "fire" : ""); } };       /* let go: the spoon swings back, what has melted stays melted */
+  const up = e => { if (stage.contains(e.target)) audio();   /* iPhone lets sound start only when the finger lifts */
+    if (drag && e.pointerId === drag.id){ if (performance.now() - drag.t > 90) vy = vp = 0; drag = null; home(); } };
+  ["pointerup", "pointercancel"].forEach(k => window.addEventListener(k, up));
+  stage.addEventListener("contextmenu", e => e.preventDefault());
+  stage.addEventListener("keydown", e => { const k = { ArrowLeft:[-4, 0], ArrowRight:[4, 0], ArrowUp:[0, -4], ArrowDown:[0, 4] }[e.key]; if (k && ol.dataset.st === "turn" && !lock){ e.preventDefault(); turn(...k); } else if ((e.key === " " || e.key === "Enter") && !e.repeat && press()) e.preventDefault(); });
+  stage.addEventListener("keyup", () => { hold = false; home(); });
+  row.addEventListener("click", e => { const b = e.target.closest(".ol-i.on"); if (b && !(ol.dataset.st === "turn" && lock)) recall(+b.dataset.i); });
+  cv.addEventListener("webglcontextlost", e => e.preventDefault());
+  cv.addEventListener("webglcontextrestored", () => { try { init(); if (gl) load(cur); } catch(_){} });
+  const frame = now => {
+    if (!alive()) return; raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - (last || now)) / 1000), s = ol.dataset.st; last = now;
+    if (s === "melt" || s === "pour" || s === "cast"){
+      const f = 1 - Math.exp(-dt * (drag ? 22 : s === "pour" ? 9 : 6)), bob = s === "melt" && !drag && !hold && !reduce ? Math.sin(now / 620) * 3 : 0;
+      sp.x += (sp.tx - sp.x) * f; sp.y += (sp.ty - sp.y) * f;
+      if (s === "melt" && !ready){                                     /* over the flame: the spoon goes red, the tin goes soft */
+        const near = Math.max(0, 1 - Math.hypot((sp.x - FIRE[0]) / 44, Math.max(0, FIRE[1] - sp.y) / 62));
+        if (near > .05 && (drag || hold)){ pose(Math.min(1, melt + dt * Math.min(1, near * 1.8) / (cur ? 1.5 : 2.3))); if (melt >= 1){ ready = true; buzz([25, 30, 25]); text("Cín se roztavil.<br>Teď ho vylij do vody."); if (hold) [sp.tx, sp.ty] = POUR; else hint("pour"); } }
+      }
+      const over = Math.max(0, Math.min(1, (sp.x - 168) / 34)), want = s === "pour" ? 38 : s === "melt" && ready && (drag || hold) ? over * over * (3 - 2 * over) * 30 : 0;       /* above the bowl it tips by itself */
+      sp.r += (want - sp.r) * (1 - Math.exp(-dt * 11));
+      hot.setAttribute("opacity", (s === "melt" ? Math.min(1, melt * 1.15) * (ready ? .8 : 1) : Math.max(0, +hot.getAttribute("opacity") - dt * .9)).toFixed(3));
+      spoon.setAttribute("transform", `translate(${(sp.x - 92).toFixed(2)} ${(sp.y - 216 + bob).toFixed(2)}) rotate(${sp.r.toFixed(2)} 92 222)`);
+      if (s === "melt" && ready && (drag || hold) && sp.x > 200 && sp.r > 20) pour();
+    }
+    if (s === "turn" || s === "won"){ rise = Math.min(1, rise + dt / 1.1); A = Math.min(1, A + dt * 3); if (rise > .35) S = Math.min(1, S + dt * 1.6); }
+    if (s === "end") S = Math.min(1, S + dt * .8);
+    if (s === "turn" && !lock){
+      turnT += dt;
+      if (!drag){ turn(vy * dt, vp * dt); const f = Math.exp(-dt * 4.2); vy *= f; vp *= f; }
+      const o = off(), easy = 7 + Math.min(8, Math.max(0, turnT - 20) * .3);       /* gets more forgiving if she is stuck */
+      blur += ((1.6 + Math.min(5, o.e * .1)) - blur) * Math.min(1, dt * 8); G = Math.max(0, 1 - o.e / 26) * .35;
+      if (turnT > .8 && o.e < easy && Math.hypot(vy, vp) < 70 || turnT > .8 && o.e < 2.5) win();
+    }
+    if (lock){ lock.t = Math.min(1, lock.t + dt / .55); const k = 1 - Math.pow(1 - lock.t, 3); yaw = lock.y + (lock.ty - lock.y) * k; pit = lock.p * (1 - k); blur += (1.3 - blur) * Math.min(1, dt * 7); G += (1 - G) * Math.min(1, dt * 4); }
+    if (s === "end" || s === "melt") blur = s === "end" ? 1.6 : 4;
+    draw(now / 1000);
+  };
+  olOff = () => { olOff = null; over = true; cancelAnimationFrame(raf); ["pointerup", "pointercancel"].forEach(k => window.removeEventListener(k, up)); if (ac) ac.close().catch(() => {}); const x = gl && gl.getExtension("WEBGL_lose_context"); if (x) setTimeout(() => x.loseContext(), 400); };
+  try { init(); } catch(err){ console.error("olovo", err); gl = null; }
+  if (got() >= V.length) finale(); else start(got());
+  raf = requestAnimationFrame(frame);
+}
+/*/olovo-js*/
 /* a voice message on an old cassette recorder: the tape lies under it, she drags (or taps) it in, the lid shuts, then PLAY.
    The reels turn and the tape winds over, STOP keeps the place, ⏏ gives the tape back, the end of the tape rewinds by itself */
 const TP_HUB = `<circle r="12.5" fill="#e8713c" stroke="#a8431c" stroke-width="1"/><circle r="7.6" fill="#120e0b"/>`
@@ -4332,7 +4640,7 @@ function ppMsg(t){
 function openSheet(i){
   ppAt = i;
   const st = ppState(), d = POSTA.days[i], k = ppKind(d);
-  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo" || k === "kapsle", task = k === "ukol" || k === "otazka";
+  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo", task = k === "ukol" || k === "otazka";
   $("ppNum").textContent = `Okénko ${+d.date.slice(8)}`;
   $("ppHead").innerHTML = ppRansom(d.head || PP_HEAD[k]);
   $("ppBody").innerHTML = k === "kupon" ? `<div class="pp-coupon"><div class="pp-cp">`
@@ -4345,6 +4653,7 @@ function openSheet(i){
     : k === "vestirna" ? vsHTML(d)
     : k === "geo" ? geoHTML(d)
     : k === "kapsle" ? kpHTML(d)
+    : k === "olovo" ? olHTML(d)
     : k === "hlas" ? tpHTML(d)
     : fromMarek ? `<p class="pp-pen">${ppEsc(d.text)}</p>`
     : `<p class="mf-body">${ppEsc(d.text)}</p>` + (k === "otazka" ? `<p class="pp-sub">Odpověď pošli Markovi</p>` : "");
@@ -4357,11 +4666,13 @@ function openSheet(i){
   $("ppSheet").classList.toggle("vid", k === "video" || k === "hlas");   /* the recorder or the tape player alone, no paper */
   if (k === "video") ppRecWire();
   if (k === "hlas") tpWire(d);
-  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo" || k === "kapsle");   /* the fortune teller alone too */
+  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo");   /* the fortune teller alone too */
   if (k === "vestirna") vsWire(d);
   $("ppSheet").classList.toggle("gg", k === "geo");   /* the GeoGuessr: no paper, full height */
   if (k === "geo") geoWire(d);
   if (k === "kapsle") kpWire(d);
+  $("ppSheet").classList.toggle("olv", k === "olovo");
+  if (k === "olovo") olWire(d);
   const sh = $("ppSheet"); sh.classList.remove("out"); sh.hidden = false; sh.scrollTop = 0;
   const e = $("ppNote"); e.classList.remove("in"); void e.offsetWidth; e.classList.add("in");
   e.focus({ preventScroll:true });
@@ -4376,6 +4687,7 @@ function closeSheet(){
   ppAt = -1;
 }
 function ppStopVoice(){
+  if (olOff) olOff();                                    /* the lead */
   if (kpOff) kpOff();                                    /* the capsule's camera */
   vsTok++; geoTok++;   /* stops the fortune teller mid-move and the GeoGuessr */
   if (ppAudio){ ppAudio.pause(); ppAudio = null; }
