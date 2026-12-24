@@ -1220,21 +1220,26 @@ html.winter .ck-hint{color:#fff}
 .ol-svg{overflow:visible; -webkit-mask:linear-gradient(90deg, transparent 0, #000 14%, #000 92%, transparent); mask:linear-gradient(90deg, transparent 0, #000 14%, #000 92%, transparent)}
 .ol-flame{transform-box:view-box; transform-origin:92px 285px; animation:olFl 1.7s ease-in-out infinite}
 @keyframes olFl{0%,100%{transform:none} 22%{transform:scale(.95,1.05) skewX(1.4deg)} 41%{transform:scale(1.03,.95) skewX(-1.6deg)} 63%{transform:scale(.97,1.07)} 82%{transform:scale(1.02,.98) skewX(1deg)}}
-.ol-spoon{transform-box:view-box; transform-origin:92px 222px; transition:transform .75s cubic-bezier(.5,0,.2,1), opacity .5s}
+.ol-spoon{transition:opacity .45s}
 .ol-bowl{transition:transform .9s cubic-bezier(.5,0,.3,1), opacity .7s}
-.ol[data-st="pour"] .ol-spoon{transform:translate(126px, -14px) rotate(38deg)}
-.ol:is([data-st="cast"], [data-st="turn"], [data-st="won"], [data-st="end"]) .ol-spoon{transform:translate(-190px, -30px); opacity:0}
+.ol:is([data-st="cast"], [data-st="turn"], [data-st="won"], [data-st="end"]) .ol-spoon{opacity:0}
 .ol:is([data-st="turn"], [data-st="won"], [data-st="end"]) .ol-bowl{transform:translateY(80px); opacity:0}
 .ol-stream{opacity:0; stroke-dasharray:90; stroke-dashoffset:90}
-.ol[data-st="pour"] .ol-stream{animation:olStr 1.15s .6s linear both}
+.ol[data-st="pour"] .ol-stream{animation:olStr 1.15s .2s linear both}
 @keyframes olStr{0%{opacity:1; stroke-dashoffset:90} 22%{opacity:1; stroke-dashoffset:0} 78%{opacity:1; stroke-dashoffset:0} 100%{opacity:1; stroke-dashoffset:-90}}
 .ol-steam ellipse{opacity:0; transform-box:fill-box; transform-origin:50% 100%}
-.ol:is([data-st="pour"], [data-st="cast"]) .ol-steam ellipse{animation:olSt 2.1s calc(.85s + var(--d)) ease-out both}
+.ol:is([data-st="pour"], [data-st="cast"]) .ol-steam ellipse{animation:olSt 2.1s calc(.45s + var(--d)) ease-out both}
 .ol[data-st="cast"] .ol-steam ellipse{animation-delay:calc(-.95s + var(--d))}
 @keyframes olSt{0%{opacity:0; transform:scale(.4)} 25%{opacity:.5} 100%{opacity:0; transform:translate(var(--x), -120px) scale(2.1)}}
 .ol-ring{opacity:0; transform-box:fill-box; transform-origin:50% 50%}
-.ol[data-st="pour"] .ol-ring{animation:olRi .7s .8s ease-out 2}
+.ol[data-st="pour"] .ol-ring{animation:olRi .7s .4s ease-out 2}
 @keyframes olRi{0%{opacity:.8; transform:scale(.15)} 100%{opacity:0; transform:scale(1)}}
+.ol-tip{opacity:0; pointer-events:none}
+.ol-tip.fire{animation:olTf 2.6s 1.2s ease-in-out infinite}
+.ol-tip.pour{animation:olTp 2.4s .9s ease-in-out infinite}
+@keyframes olTf{0%{opacity:0; transform:translate(226px,166px)} 18%{opacity:1; transform:translate(226px,166px)} 66%{opacity:1; transform:translate(96px,226px)} 88%{opacity:1; transform:translate(96px,226px)} 100%{opacity:0; transform:translate(96px,226px)}}
+@keyframes olTp{0%{opacity:0; transform:translate(120px,192px)} 18%{opacity:1; transform:translate(120px,192px)} 70%{opacity:1; transform:translate(248px,214px)} 88%{opacity:1; transform:translate(248px,214px)} 100%{opacity:0; transform:translate(248px,214px)}}
+.pp-sheet.olv{background:#070b18}
 .ol-foot{height:182px; display:flex; flex-direction:column; align-items:center}
 .ol-row{display:flex; justify-content:center; gap:2px; height:40px; margin:2px 0 0}
 .ol-i{width:40px; height:40px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:default; -webkit-tap-highlight-color:transparent; touch-action:manipulation}
@@ -1244,14 +1249,14 @@ html.winter .ck-hint{color:#fff}
 .ol-i.on.now::before{opacity:1}
 .ol-i:focus-visible{outline:2px solid var(--candle); border-radius:8px}
 .ol-say{flex:1; display:flex; flex-direction:column; justify-content:center; margin:0; color:#f4ecd8; font:500 1.42rem/1.18 var(--pen); text-wrap:balance; max-width:330px}
-.ol-say b{display:block; margin-bottom:4px; color:var(--candle); font:400 1.12rem/1.2 Display, Georgia, serif}
+.ol-say b{display:block; color:var(--candle); font:400 1.9rem/1.15 Display, Georgia, serif}
 .ol-say.in{animation:olIn .6s ease-out}
 @keyframes olIn{from{opacity:0}}
 .ol-go{min-height:46px; min-width:130px; margin-top:6px; padding:0 22px; border:0; border-radius:99px; background:linear-gradient(180deg, #cf4a56, #a81d28); color:#fff; font:700 1rem/1 var(--body); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 .ol-go.off{visibility:hidden}
 .ol-go:active{transform:scale(.97)}
 .ol-go:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
-@media (prefers-reduced-motion:reduce){ .ol-flame, .ol-say.in{animation:none} .ol-spoon, .ol-bowl{transition-duration:.01s} }
+@media (prefers-reduced-motion:reduce){ .ol-flame, .ol-say.in, .ol-tip{animation:none!important} .ol-spoon, .ol-bowl{transition-duration:.01s} }
 /*/olovo-css*/
 /* the old silver cassette recorder; 1em = 1/35 of its width. The tape lies under it until she puts it in */
 .tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
@@ -3471,7 +3476,7 @@ $("toPosta").addEventListener("click", () => go(idx("m-posta")));
          "vestirna" (papírová věštírna: barva, číslo, číslo a pod chlopní vzkaz s malovanou květinou; vzkazy = 8 vět),
          "geo" (GeoGuessr našich míst: rozhlédne se, ťukne do mapy, kde to je; mista = seznam míst),
          "kapsle" (časová kapsle: natočí video s odpověďmi na otazky, kapsle odletí do vesmíru a video se pošle Markovi; otevrit = kdy se otevře),
-         "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar, nadpis a vzkaz, text = závěr)
+         "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar a nadpis, text = závěr)
    text = jedna, dvě věty · head = vlastní nadpis z vystřižených písmen (jinak podle druhu)
    hlas = soubor s nahrávkou, např. "hlas/2026-12-21.m4a" (pošli ho Claudovi). Dokud tam není, ukáže se text jako vzkaz. */
 const POSTA = {
@@ -3511,15 +3516,15 @@ const POSTA = {
       otazky:["Kde bude naše první dovolená?", "Co bude náš největší úspěch?", "Kolik dní se za tenhle rok uvidíme?"] },
     { date:"2026-12-24", opens:"2026-12-18T00:00:00+01:00", kind:"olovo",
       vize:[   /* tvar: vlak, snehulak, letadlo, stan, zmrzlina, slon, srdce */
-        { tvar:"vlak",     co:"Tvůj příjezd",        vzkaz:"28. 12. v 15:00. Vystoupíš z vlaku a já tě hned tak nepustím." },
-        { tvar:"snehulak", co:"První sněhulák",      vzkaz:"Já udělám tu největší kouli, ty mu vybereš nos." },
-        { tvar:"letadlo",  co:"První výlet",         vzkaz:"Ty u okýnka, já hned vedle tebe." },
-        { tvar:"stan",     co:"První stanování",     vzkaz:"Když se budeš v noci bát, budu deset centimetrů od tebe." },
-        { tvar:"zmrzlina", co:"První léto spolu",    vzkaz:"Zmrzlina napůl. A záda ti tentokrát namažu já, bobiku." },
-        { tvar:"slon",     co:"Safari",              vzkaz:"Všichni budou koukat na slony. Já na tebe." },
-        { tvar:"srdce",    co:"18. 10. 2027",        vzkaz:"Rok spolu. A budu tě mít ještě radši než dneska." }
+        { tvar:"vlak",     co:"Tvůj příjezd" },
+        { tvar:"snehulak", co:"První sněhulák" },
+        { tvar:"letadlo",  co:"První výlet" },
+        { tvar:"stan",     co:"První stanování" },
+        { tvar:"zmrzlina", co:"První léto spolu" },
+        { tvar:"slon",     co:"Safari" },
+        { tvar:"srdce",    co:"18. 10. 2027" }
       ],
-      text:"Veselé Vánoce, Aničko. Letos poprvé na někoho tolik myslím. Užij si to s rodinou." },
+      text:"Veselé Vánoce lásko, už se na tebe moooc těším <3" },
     { date:"2026-12-25", kind:"ukol",   text:"Vyzpovídej mamku a taťku: jak vypadalo jejich první rande? Hlášení 28. 12." },
     { date:"2026-12-26", kind:"otazka", text:"Jedna věc, kterou spolu musíme zažít v roce 2027. Jaká?" },
     { date:"2026-12-27", kind:"hlas", hlas:"", text:"Šťastný let! Zítra tě konečně obejmu. A po příletu tě čeká snídaně, vařím já." },
@@ -3855,31 +3860,32 @@ float T=smoothstep(317.,319.,s.y);if(T>0.){float z=(s.y-300.)*.02;float wd=fb(ve
 vec3 k=vec3(.42,.215,.105)*(.45+.95*wd)*gl*F;c=mix(c,k,T);c*=1.-.45*(1.-smoothstep(0.,7.,abs(s.y-318.)));}
 vec2 o=(s-vec2(200.,192.))/vec2(204.,196.);float e=1.-smoothstep(.55,1.04,length(o*vec2(1.,.97))*.94+.06*max(abs(o.x),abs(o.y)));e*=smoothstep(0.,34.,s.x)*smoothstep(0.,34.,400.-s.x)*smoothstep(0.,30.,s.y)*smoothstep(0.,16.,357.-s.y);
 gl_FragColor=vec4(c*e,e);}`;
-const olHTML = d => `<div class="ol" id="ol" data-st="melt"><div class="ol-stage" id="olStage" tabindex="0" role="application" aria-label="Lití olova. Drž, dokud se olovo neroztaví, pak ho vylij a otáčej jím.">`
+const olHTML = d => `<div class="ol" id="ol" data-st="melt"><div class="ol-stage" id="olStage" tabindex="0" role="application" aria-label="Lití olova. Podrž lžíci nad svíčkou, dokud se cín neroztaví, pak ho vylij do vody a otáčej jím.">`
   + `<canvas class="ol-gl" id="olGl"></canvas><svg class="ol-svg" viewBox="0 0 400 357" aria-hidden="true"><defs>`
   + `<radialGradient id="olGlow"><stop offset="0" stop-color="#ffc86e" stop-opacity=".75"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".22"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>`
   + `<linearGradient id="olFla" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f66d8" stop-opacity=".55"/><stop offset=".16" stop-color="#ff9b34" stop-opacity=".85"/><stop offset=".45" stop-color="#ffd36a"/><stop offset=".78" stop-color="#fff0b8"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".5"/></linearGradient>`
   + `<linearGradient id="olWax" x1="0" x2="1"><stop offset="0" stop-color="#8d6a48"/><stop offset=".22" stop-color="#e9d3ac"/><stop offset=".5" stop-color="#f7e7c6"/><stop offset=".8" stop-color="#c6a37a"/><stop offset="1" stop-color="#6b4c33"/></linearGradient>`
   + `<linearGradient id="olWaxL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb65a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a3c" stop-opacity=".12"/><stop offset="1" stop-color="#1a0d08" stop-opacity=".6"/></linearGradient>`
   + `<linearGradient id="olIr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a4643"/><stop offset=".55" stop-color="#1d1b1b"/><stop offset="1" stop-color="#b8702c"/></linearGradient>`
-  + `<linearGradient id="olHa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a635d"/><stop offset=".4" stop-color="#2b2827"/><stop offset="1" stop-color="#100e0e"/></linearGradient>`
+  + `<radialGradient id="olRed" cx=".5" cy="1" r=".85"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#f0591e"/><stop offset=".75" stop-color="#8e1d0c" stop-opacity=".7"/><stop offset="1" stop-color="#5a0f08" stop-opacity="0"/></radialGradient><linearGradient id="olHa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a635d"/><stop offset=".4" stop-color="#2b2827"/><stop offset="1" stop-color="#100e0e"/></linearGradient>`
   + `<linearGradient id="olMe" x1="0" x2="1"><stop offset="0" stop-color="#6e7278"/><stop offset=".3" stop-color="#f4f1ea"/><stop offset=".5" stop-color="#a7abb1"/><stop offset=".72" stop-color="#e6d3b4"/><stop offset="1" stop-color="#5a5d63"/></linearGradient>`
   + `<linearGradient id="olBo" x1="0" x2="1"><stop offset="0" stop-color="#e9c79a"/><stop offset=".18" stop-color="#d9bc98"/><stop offset=".55" stop-color="#85746a"/><stop offset="1" stop-color="#2a2426"/></linearGradient>`
   + `<radialGradient id="olWa" cx=".28" cy=".35" r=".9"><stop offset="0" stop-color="#7a5a3a"/><stop offset=".3" stop-color="#2e2a30"/><stop offset="1" stop-color="#0b0d13"/></radialGradient>`
   + `<filter id="olB1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="olB8" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter></defs>`
   + `<g class="ol-bowl"><ellipse cx="282" cy="345" rx="92" ry="9" fill="#000" opacity=".5" filter="url(#olB8)"/><path d="M186 276C190 326 222 346 282 346C342 346 374 326 378 276Z" fill="url(#olBo)"/><ellipse cx="282" cy="276" rx="97" ry="21" fill="#26406e"/><ellipse cx="282" cy="275" rx="93" ry="18.500" fill="#cdb79c"/><ellipse cx="282" cy="279" rx="87" ry="15" fill="url(#olWa)"/>`
   + `<path d="M205 279C214 272 232 268 250 267" stroke="#ffcf8a" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".7" filter="url(#olB1)"/><path d="M196 292C202 318 220 332 246 338" stroke="#fff1d6" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35" filter="url(#olB1)"/>`
-  + `<ellipse class="ol-ring" cx="262" cy="280" rx="54" ry="9" fill="none" stroke="#f3dcb6" stroke-width="1.600"/></g>`
-  + `<path class="ol-stream" d="M254 226C260 236 262 254 262 281" fill="none" stroke="url(#olMe)" stroke-width="4.500" stroke-linecap="round"/>`
-  + `<g class="ol-steam" fill="#d9d2c8" filter="url(#olB8)">${[[250, 268, 16, 0, -14], [270, 266, 20, .16, 12], [262, 262, 24, .34, -4], [284, 268, 16, .5, 22], [244, 266, 18, .66, -22]].map(([x, y, r, t, dx]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .8}" style="--d:${t}s;--x:${dx}px"/>`).join("")}</g>`
+  + `<g id="olS1"><ellipse class="ol-ring" cx="262" cy="280" rx="54" ry="9" fill="none" stroke="#f3dcb6" stroke-width="1.600"/></g></g>`
+  + `<g id="olS2"><path class="ol-stream" d="M254 226C260 236 262 254 262 281" fill="none" stroke="url(#olMe)" stroke-width="4.500" stroke-linecap="round"/>`
+  + `<g class="ol-steam" fill="#d9d2c8" filter="url(#olB8)">${[[250, 268, 16, 0, -14], [270, 266, 20, .16, 12], [262, 262, 24, .34, -4], [284, 268, 16, .5, 22], [244, 266, 18, .66, -22]].map(([x, y, r, t, dx]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .8}" style="--d:${t}s;--x:${dx}px"/>`).join("")}</g></g>`
   + `<g><ellipse cx="96" cy="342" rx="32" ry="6" fill="#000" opacity=".55" filter="url(#olB1)"/><path d="M70 302C70 296 114 296 114 302V340C114 347 70 347 70 340Z" fill="url(#olWax)"/><path d="M70 302C70 296 114 296 114 302V340C114 347 70 347 70 340Z" fill="url(#olWaxL)"/><path d="M106 303C106 318 107 330 110 332C113 330 114 318 114 303Z" fill="#f4dfb6" opacity=".7"/><ellipse cx="92" cy="301" rx="22" ry="5" fill="#ffdf9f"/><ellipse cx="92" cy="301.500" rx="15" ry="3" fill="#ffc163"/><path d="M92 302C91 297 93 293 92 288" stroke="#2a1710" stroke-width="2.200" stroke-linecap="round" fill="none"/>`
   + `<circle cx="92" cy="268" r="74" fill="url(#olGlow)"/><g class="ol-flame"><path d="M92 236C97 252 104 264 103 277C102 288 97 294 92 294C87 294 82 288 81 277C80 264 87 252 92 236Z" fill="url(#olFla)" filter="url(#olB1)"/><path d="M92 258C95 267 98 273 97 280C96 286 94 289 92 289C90 289 88 286 87 280C86 273 89 267 92 258Z" fill="#fffbe6" opacity=".9" filter="url(#olB1)"/></g></g>`
-  + `<g class="ol-spoon"><path d="M62 214C30 206 -10 196 -70 180L-70 190C-12 206 28 217 60 223Z" fill="url(#olHa)"/><path d="M54 216C56 240 74 247 92 247C110 247 128 240 130 216Z" fill="url(#olIr)"/><ellipse cx="92" cy="216" rx="38" ry="8.500" fill="#57504b"/><ellipse cx="92" cy="216.500" rx="34.500" ry="6.800" fill="#141213"/>`
-  + `<ellipse id="olPool" cx="92" cy="218" rx="30" ry="5" fill="url(#olMe)" opacity="0"/><g id="olIng"><path d="M72 217L77 203L104 200L113 214L108 219Z" fill="#8b9097"/><path d="M77 203L104 200L113 214L88 216Z" fill="#c2c4c6"/><path d="M72 217L77 203L88 216L86 220Z" fill="#dcc39c"/><path d="M82 206L100 204" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/></g></g>`
+  + `<g class="ol-spoon" id="olSpoon"><path d="M62 214C30 206 -10 196 -66 181C-74 179 -76 189 -68 191C-12 206 28 217 60 223Z" fill="url(#olHa)"/><path d="M54 216C56 240 74 247 92 247C110 247 128 240 130 216Z" fill="url(#olIr)"/><path id="olHot" d="M54 216C56 240 74 247 92 247C110 247 128 240 130 216Z" fill="url(#olRed)" opacity="0"/><ellipse cx="92" cy="216" rx="38" ry="8.500" fill="#57504b"/><ellipse cx="92" cy="216.500" rx="34.500" ry="6.800" fill="#141213"/>`
+  + `<ellipse id="olPool" cx="92" cy="218" rx="30" ry="5" fill="url(#olMe)" opacity="0"/><g id="olIng"><path d="M72 217L77 203L104 200L113 214L108 219Z" fill="#8b9097"/><path d="M77 203L104 200L113 214L88 216Z" fill="#c2c4c6"/><path d="M72 217L77 203L88 216L86 220Z" fill="#dcc39c"/><path d="M82 206L100 204" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/></g></g><g class="ol-tip" id="olTip"><circle r="13" fill="#fff" opacity=".22"/><circle r="8" fill="#fff" opacity=".75"/></g>`
   + `</svg></div><div class="ol-foot"><div class="ol-row" id="olRow">${d.vize.map((v, i) => `<button type="button" class="ol-i" data-i="${i}" disabled aria-label="${i + 1}. stín"></button>`).join("")}</div><p class="ol-say" id="olSay" aria-live="polite"></p><button type="button" class="ol-go off" id="olGo"></button></div></div>`;
 function olWire(d){
   const ol = $("ol"), stage = $("olStage"), cv = $("olGl"), say = $("olSay"), go = $("olGo"), row = $("olRow"), pool = $("olPool"), ing = $("olIng"), V = d.vize, rad = Math.PI / 180;
-  const st = ppState(); let over = false, tok = 0, raf = 0, cur = 0, melt = 0, hold = false, ready = false, drag = null, last = 0;
+  const st = ppState(); let over = false, tok = 0, raf = 0, cur = 0, melt = 0, hold = false, ready = false, drag = null, last = 0, side = 0;
+  const REST = [226, 150], FIRE = [92, 214], POUR = [218, 202], sp = { x:REST[0], y:REST[1], r:0, tx:REST[0], ty:REST[1] }, spoon = $("olSpoon"), hot = $("olHot"), tip = $("olTip");
   let yaw = 0, pit = 0, vy = 0, vp = 0, lock = null, turnT = 0, S = 0, A = 0, G = 0, rise = 0, blur = 3, ac = null;
   const alive = () => !over && ol.isConnected, wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
   const text = h => { say.innerHTML = h; say.classList.remove("in"); void say.offsetWidth; say.classList.add("in"); };
@@ -3913,7 +3919,7 @@ function olWire(d){
     loaded = ""; collage();
   };
   /* the last wall: all seven shadows together */
-  const SPOT = [[100, 98, 68], [160, 56, 58], [228, 54, 68], [298, 98, 70], [172, 142, 70], [266, 176, 80], [204, 246, 96]];
+  const SPOT = [[100, 98, 68], [160, 56, 58], [228, 54, 68], [298, 98, 70], [172, 142, 70], [284, 172, 80], [200, 250, 92]];
   const collage = () => { const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d"), k = 1024 / 400; V.forEach((v, i) => { const [x, y, s] = SPOT[i]; g.drawImage(olMask(v.tvar, 512), (x - s / 2) * k, (y + 21 - s / 2) * k, s * k, s * k); }); image(wtex, c); };
   const load = i => { cur = i; if (!gl || loaded === V[i].tvar) return; const m = olMesh(V[i].tvar, OL_L[i % OL_L.length]); loaded = V[i].tvar; count = m.I.length; image(tex, olMask(V[i].tvar, 512));
     gl.bindBuffer(gl.ARRAY_BUFFER, buf.v); gl.bufferData(gl.ARRAY_BUFFER, m.P, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.I, gl.STATIC_DRAW); };
@@ -3936,7 +3942,7 @@ function olWire(d){
     gl.uniform4f(u.B, ...(wall ? [200, 179, 200, 200] : [214, 124, 145, 145])); gl.uniform2f(u.J, reduce ? 0 : .7 * Math.sin(t * 5.1), reduce ? 0 : .6 * Math.sin(t * 6.7 + 2)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (count && A > .01 && !wall){
       gl.enable(gl.DEPTH_TEST); if (A < 1){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
-      const k = 1 - Math.pow(1 - rise, 3), x = 262 + (236 - 262) * k, y = 280 + (287 - 280) * k - 34 * Math.sin(Math.PI * k) + (reduce ? 0 : 1.6 * Math.sin(t * 1.3) * k), z = 14 + 38 * k;
+      const k = 1 - Math.pow(1 - rise, 3), x = 262 + side + (236 - 262 - side) * k, y = 280 + (287 - 280) * k - 34 * Math.sin(Math.PI * k) + (reduce ? 0 : 1.6 * Math.sin(t * 1.3) * k), z = 14 + 38 * k;
       gl.useProgram(P.lump.p); gl.uniform1f(P.lump.u.F, F); gl.uniform1f(P.lump.u.A, A); gl.uniform1f(P.lump.u.G, G);
       mesh(P.lump, mul(VIEW, Q), [x / 200 - 1, 1 - y / 178.5, z / 200, z / 178.5], .1);
     }
@@ -3945,36 +3951,48 @@ function olWire(d){
   /* ---- the game ---- */
   const off = () => { let y = ((yaw % 180) + 270) % 180 - 90; return { y, e:Math.hypot(y * Math.cos(pit * rad), pit) }; };   /* from behind it is the same picture, mirrored */
   const pose = k => { melt = k; ing.setAttribute("transform", `translate(${92 * k * .5} ${218 * k * .82}) scale(${1 - k * .5} ${1 - k * .82})`); ing.style.opacity = k > .86 ? (1 - k) / .14 : 1; pool.setAttribute("opacity", Math.min(1, k * 1.6)); pool.setAttribute("rx", 10 + 21 * k); pool.setAttribute("ry", 1.5 + 4 * k); };
+  const hint = s => { tip.setAttribute("class", "ol-tip" + (s ? " " + s : "")); };      /* a fingertip shows the way until she moves the spoon herself */
   const state = s => { ol.dataset.st = s; };
-  const start = i => { tok++; wall = false; lock = null; drag = null; hold = false; ready = false; load(i); S = A = G = rise = 0; vy = vp = 0; yaw = OL_L[i % OL_L.length].y; pit = OL_L[i % OL_L.length].p; pose(0); state("melt"); icons(-1); btn("");
-    text(i ? "Drž lžíci nad svíčkou." : "Sedm věcí, které nás čekají<br>v příštích 365 dnech.<br>Drž lžíci nad svíčkou."); };
-  const pour = async () => { const me = ++tok; ready = false; state("pour"); text(""); setTimeout(() => { if (alive() && me === tok) { hiss(); buzz([20, 30, 60]); } }, reduce ? 0 : 820);
-    await wait(950); if (me !== tok || !alive()) return; pool.setAttribute("opacity", ".25"); await wait(800); if (me !== tok || !alive()) return;
-    state("cast"); await wait(700); if (me !== tok || !alive()) return; state("turn"); turnT = 0; text(cur ? "Otáčej jím, dokud nepoznáš stín." : "Otáčej olovem prstem,<br>dokud nepoznáš stín."); };
-  const show = (i, fresh) => { icons(i); state("won"); text(`<b>${ppEsc(V[i].co)}</b>${ppEsc(V[i].vzkaz)}`); const n = got();
+  const start = i => { tok++; wall = false; lock = null; drag = null; hold = false; ready = false; load(i); S = A = G = rise = 0; vy = vp = side = 0; sp.x = sp.tx = REST[0]; sp.y = sp.ty = REST[1]; sp.r = 0; hot.setAttribute("opacity", 0); hint("fire"); yaw = OL_L[i % OL_L.length].y; pit = OL_L[i % OL_L.length].p; pose(0); state("melt"); icons(-1); btn("");
+    text(i ? "Podrž lžíci nad svíčkou." : "Sedm věcí, které nás čekají<br>v příštích 365 dnech.<br>Podrž lžíci nad svíčkou."); };
+  const pour = async () => { const me = ++tok; ready = false; hold = false; drag = null; hint(""); side = Math.max(0, Math.min(62, sp.x - POUR[0])); sp.tx = POUR[0] + side; sp.ty = POUR[1]; ["olS1", "olS2"].forEach(k => $(k).setAttribute("transform", `translate(${side} 0)`)); state("pour"); text(""); setTimeout(() => { if (alive() && me === tok) { hiss(); buzz([20, 30, 60]); } }, reduce ? 0 : 420);
+    await wait(560); if (me !== tok || !alive()) return; pool.setAttribute("opacity", ".25"); await wait(800); if (me !== tok || !alive()) return;
+    state("cast"); sp.tx = -110; sp.ty = 150; await wait(700); if (me !== tok || !alive()) return; state("turn"); turnT = 0; text(cur ? "Otáčej jím, dokud nepoznáš stín." : "Otáčej olovem prstem,<br>dokud nepoznáš stín."); };
+  const show = (i, fresh) => { icons(i); state("won"); text(`<b>${ppEsc(V[i].co)}</b>`); const n = got();
     btn(n >= V.length ? (i === V.length - 1 ? "Dál" : "Všechny") : "Odlít další", () => { if (n >= V.length) finale(); else start(n); }); };
   const win = () => { lock = { y:yaw, p:pit, ty:Math.round(yaw / 180) * 180, t:0 }; drag = null; vy = vp = 0; if (cur >= got()){ st.olovo = cur + 1; persist(); } bell(); buzz([15, 40, 30]); const me = tok; setTimeout(() => { if (alive() && me === tok) show(cur, true); }, reduce ? 0 : 620); };
-  const recall = i => { tok++; wall = false; load(i); yaw = pit = vy = vp = 0; lock = { y:0, p:0, ty:0, t:1 }; S = A = G = rise = 1; pose(0); show(i); };
-  const finale = () => { tok++; wall = true; lock = null; drag = null; S = 0; A = 0; G = 1; state("end"); icons(-1); text(ppEsc(d.text)); btn("Odlít znovu", () => { st.olovo = 0; persist(); start(0); }); };
-  const press = () => { audio(); if (ol.dataset.st !== "melt") return false; if (ready) pour(); else hold = true; return true; };
+  const recall = i => { tok++; hint(""); wall = false; load(i); yaw = pit = vy = vp = 0; lock = { y:0, p:0, ty:0, t:1 }; S = A = G = rise = 1; pose(0); show(i); };
+  const finale = () => { tok++; hint(""); wall = true; lock = null; drag = null; S = 0; A = 0; G = 1; state("end"); icons(-1); text(ppEsc(d.text)); btn("Odlít znovu", () => { st.olovo = 0; persist(); start(0); }); };
+  const press = () => { audio(); if (ol.dataset.st !== "melt") return false; hold = true; hint(""); [sp.tx, sp.ty] = ready ? POUR : FIRE; return true; };       /* keyboard: the spoon goes there by itself */
   const turn = (dx, dy) => { yaw += dx; pit = Math.max(-80, Math.min(80, pit + dy)); };
-  stage.addEventListener("pointerdown", e => { if (press()){ e.preventDefault(); return; } if (ol.dataset.st === "turn" && !lock){ drag = { id:e.pointerId, x:e.clientX, y:e.clientY, t:performance.now() }; vy = vp = 0; try { stage.setPointerCapture(e.pointerId); } catch(_){} } });
-  stage.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return; const n = performance.now(), dt = Math.max(8, n - drag.t) / 1000, k = 200 / stage.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k; turn(dx, dy); vy = vy * .6 + dx / dt * .4; vp = vp * .6 + dy / dt * .4; drag.x = e.clientX; drag.y = e.clientY; drag.t = n; });
-  const up = e => { hold = false; if (stage.contains(e.target)) audio();   /* iPhone lets sound start only when the finger lifts */
-    if (drag && e.pointerId === drag.id){ if (performance.now() - drag.t > 90) vy = vp = 0; drag = null; } };
+  stage.addEventListener("pointerdown", e => { audio(); const s = ol.dataset.st; if (s === "melt" || s === "turn" && !lock){ e.preventDefault(); drag = { id:e.pointerId, x:e.clientX, y:e.clientY, t:performance.now() }; vy = vp = 0; if (s === "melt"){ hint(""); buzz(8); } try { stage.setPointerCapture(e.pointerId); } catch(_){} } });
+  stage.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return;
+    if (ol.dataset.st === "melt"){ const k = 400 / stage.clientWidth; sp.tx = Math.max(40, Math.min(330, sp.tx + (e.clientX - drag.x) * k)); sp.ty = Math.max(40, Math.min(sp.tx > 150 ? 206 : 216, sp.ty + (e.clientY - drag.y) * k)); drag.x = e.clientX; drag.y = e.clientY; if (sp.tx > 150) hint(""); return; } const n = performance.now(), dt = Math.max(8, n - drag.t) / 1000, k = 200 / stage.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k; turn(dx, dy); vy = vy * .6 + dx / dt * .4; vp = vp * .6 + dy / dt * .4; drag.x = e.clientX; drag.y = e.clientY; drag.t = n; });
+  const home = () => { if (ol.dataset.st === "melt"){ [sp.tx, sp.ty] = ready ? [116, 176] : REST; hint(ready ? "pour" : melt < .05 ? "fire" : ""); } };       /* let go: the spoon swings back, what has melted stays melted */
+  const up = e => { if (stage.contains(e.target)) audio();   /* iPhone lets sound start only when the finger lifts */
+    if (drag && e.pointerId === drag.id){ if (performance.now() - drag.t > 90) vy = vp = 0; drag = null; home(); } };
   ["pointerup", "pointercancel"].forEach(k => window.addEventListener(k, up));
   stage.addEventListener("contextmenu", e => e.preventDefault());
   stage.addEventListener("keydown", e => { const k = { ArrowLeft:[-4, 0], ArrowRight:[4, 0], ArrowUp:[0, -4], ArrowDown:[0, 4] }[e.key]; if (k && ol.dataset.st === "turn" && !lock){ e.preventDefault(); turn(...k); } else if ((e.key === " " || e.key === "Enter") && !e.repeat && press()) e.preventDefault(); });
-  stage.addEventListener("keyup", () => { hold = false; });
+  stage.addEventListener("keyup", () => { hold = false; home(); });
   row.addEventListener("click", e => { const b = e.target.closest(".ol-i.on"); if (b && !(ol.dataset.st === "turn" && lock)) recall(+b.dataset.i); });
   cv.addEventListener("webglcontextlost", e => e.preventDefault());
   cv.addEventListener("webglcontextrestored", () => { try { init(); if (gl) load(cur); } catch(_){} });
   const frame = now => {
     if (!alive()) return; raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - (last || now)) / 1000), s = ol.dataset.st; last = now;
-    if (s === "melt" && !ready){
-      if (hold){ pose(Math.min(1, melt + dt / (cur ? 1.3 : 2))); if (melt >= 1){ ready = true; hold = false; buzz(25); text("Ťukni a vylij ho do vody."); } }
-      else if (melt > 0) pose(Math.max(0, melt - dt * .25));
+    if (s === "melt" || s === "pour" || s === "cast"){
+      const f = 1 - Math.exp(-dt * (drag ? 22 : s === "pour" ? 9 : 6)), bob = s === "melt" && !drag && !hold && !reduce ? Math.sin(now / 620) * 3 : 0;
+      sp.x += (sp.tx - sp.x) * f; sp.y += (sp.ty - sp.y) * f;
+      if (s === "melt" && !ready){                                     /* over the flame: the spoon goes red, the tin goes soft */
+        const near = Math.max(0, 1 - Math.hypot((sp.x - FIRE[0]) / 44, Math.max(0, FIRE[1] - sp.y) / 62));
+        if (near > .05 && (drag || hold)){ pose(Math.min(1, melt + dt * Math.min(1, near * 1.8) / (cur ? 1.5 : 2.3))); if (melt >= 1){ ready = true; buzz([25, 30, 25]); text("Cín se roztavil.<br>Teď ho vylij do vody."); if (hold) [sp.tx, sp.ty] = POUR; else hint("pour"); } }
+      }
+      const over = Math.max(0, Math.min(1, (sp.x - 168) / 34)), want = s === "pour" ? 38 : s === "melt" && ready && (drag || hold) ? over * over * (3 - 2 * over) * 30 : 0;       /* above the bowl it tips by itself */
+      sp.r += (want - sp.r) * (1 - Math.exp(-dt * 11));
+      hot.setAttribute("opacity", (s === "melt" ? Math.min(1, melt * 1.15) * (ready ? .8 : 1) : Math.max(0, +hot.getAttribute("opacity") - dt * .9)).toFixed(3));
+      spoon.setAttribute("transform", `translate(${(sp.x - 92).toFixed(2)} ${(sp.y - 216 + bob).toFixed(2)}) rotate(${sp.r.toFixed(2)} 92 222)`);
+      if (s === "melt" && ready && (drag || hold) && sp.x > 200 && sp.r > 20) pour();
     }
     if (s === "turn" || s === "won"){ rise = Math.min(1, rise + dt / 1.1); A = Math.min(1, A + dt * 3); if (rise > .35) S = Math.min(1, S + dt * 1.6); }
     if (s === "end") S = Math.min(1, S + dt * .8);
@@ -4654,6 +4672,7 @@ function openSheet(i){
   $("ppSheet").classList.toggle("gg", k === "geo");   /* the GeoGuessr: no paper, full height */
   if (k === "geo") geoWire(d);
   if (k === "kapsle") kpWire(d);
+  $("ppSheet").classList.toggle("olv", k === "olovo");
   if (k === "olovo") olWire(d);
   const sh = $("ppSheet"); sh.classList.remove("out"); sh.hidden = false; sh.scrollTop = 0;
   const e = $("ppNote"); e.classList.remove("in"); void e.offsetWidth; e.classList.add("in");
