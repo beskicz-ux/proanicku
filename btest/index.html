@@ -1258,6 +1258,34 @@ html.winter .ck-hint{color:#fff}
 .ol-go:focus-visible{outline:2px solid var(--candle); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .ol-flame, .ol-say.in, .ol-tip{animation:none!important} .ol-spoon, .ol-bowl{transition-duration:.01s} }
 /*/olovo-css*/
+/*pernik-css*/
+/* 25. 12.: gingerbread and icing. The picture, the colours and the button have a fixed place */
+.pk{--h:min(400px, 56svh); width:min(calc(var(--h) * 1.0526), 100vw - 20px); margin:0 auto; text-align:center; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.pk-stage{position:relative; width:100%; aspect-ratio:400/380; touch-action:none; cursor:crosshair; -webkit-tap-highlight-color:transparent}
+.pk-stage canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border-radius:16px}
+.pk-tray{opacity:0; transition:opacity .7s}
+.pk[data-st="tray"] .pk-tray{opacity:1}
+.pk[data-st="tray"] .pk-stage{cursor:pointer}
+.pk-cone{position:absolute; left:0; top:0; width:27%; overflow:visible; pointer-events:none; z-index:3; transition:opacity .3s; will-change:transform}
+.pk-cone.off, .pk[data-st="tray"] .pk-cone{opacity:0}
+.pk-cone .ic{fill:var(--ic, #f7f1e4)}
+.pk-foot{height:172px; display:flex; flex-direction:column; align-items:center}
+.pk-tools{display:flex; justify-content:center; gap:0; height:48px; margin-top:8px; transition:opacity .3s}
+.pk[data-st="tray"] .pk-tools{opacity:0; pointer-events:none}
+.pk-t{position:relative; width:43px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.pk-t i{width:27px; height:27px; border-radius:50%; background:radial-gradient(circle at 34% 28%, rgba(255,255,255,.75) 0 5%, rgba(255,255,255,.16) 22%, transparent 45%), radial-gradient(circle at 60% 70%, rgba(0,0,0,.3), transparent 62%), var(--c); transition:transform .2s}
+.pk-t::after{content:""; position:absolute; inset:4px 1.5px; border-radius:50%; border:1.5px solid var(--candle); opacity:0; transition:opacity .2s}
+.pk-t[aria-pressed="true"]::after{opacity:.9}
+.pk-t:active i{transform:scale(.9)}
+.pk-t.pearl i{width:29px; height:27px; border-radius:0; background:radial-gradient(circle at 36% 30%, #fff 0 12%, #c9ccd2 34%, #6d727c 78%, #3f434b) 0 0/13px 13px no-repeat, radial-gradient(circle at 36% 30%, #fff8e0 0 12%, #e2bd68 36%, #8d6424 80%, #573a10) 15px 2px/13px 13px no-repeat, radial-gradient(circle at 36% 30%, #fff 0 12%, #c9ccd2 34%, #6d727c 78%, #3f434b) 7px 14px/13px 13px no-repeat; -webkit-mask:radial-gradient(circle 6.5px at 6.5px 6.5px, #000 95%, transparent), radial-gradient(circle 6.5px at 21.5px 8.5px, #000 95%, transparent), radial-gradient(circle 6.5px at 13.5px 20.5px, #000 95%, transparent); mask:radial-gradient(circle 6.5px at 6.5px 6.5px, #000 95%, transparent), radial-gradient(circle 6.5px at 21.5px 8.5px, #000 95%, transparent), radial-gradient(circle 6.5px at 13.5px 20.5px, #000 95%, transparent)}
+.pk-t.undo svg{width:23px; height:23px; fill:none; stroke:var(--candle); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:opacity .2s}
+.pk-t.undo:disabled{cursor:default}
+.pk-t.undo:disabled svg{opacity:.28}
+.pk-t:focus-visible{outline:2px solid var(--candle); outline-offset:-3px; border-radius:12px}
+.pk-say{flex:1; display:flex; flex-direction:column; justify-content:center; margin:0; color:var(--candle); font:400 1.6rem/1.15 Display, Georgia, serif; text-wrap:balance; max-width:340px}
+.pk-say.in{animation:olIn .6s ease-out}
+@media (prefers-reduced-motion:reduce){ .pk-say.in{animation:none} .pk-tray, .pk-cone{transition-duration:.01s} }
+/*/pernik-css*/
 /* the old silver cassette recorder; 1em = 1/35 of its width. The tape lies under it until she puts it in */
 .tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
 .tp-dev{position:relative; transition:transform .7s cubic-bezier(.3,.8,.3,1)}
@@ -3476,7 +3504,8 @@ $("toPosta").addEventListener("click", () => go(idx("m-posta")));
          "vestirna" (papírová věštírna: barva, číslo, číslo a pod chlopní vzkaz s malovanou květinou; vzkazy = 8 vět),
          "geo" (GeoGuessr našich míst: rozhlédne se, ťukne do mapy, kde to je; mista = seznam míst),
          "kapsle" (časová kapsle: natočí video s odpověďmi na otazky, kapsle odletí do vesmíru a video se pošle Markovi; otevrit = kdy se otevře),
-         "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar a nadpis, text = závěr)
+         "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar a nadpis, text = závěr),
+         "pernik" (zdobení perníčků polevou; kusy = tvar: stromek, panacek, panenka, srdce + nadpis, text = závěr)
    text = jedna, dvě věty · head = vlastní nadpis z vystřižených písmen (jinak podle druhu)
    hlas = soubor s nahrávkou, např. "hlas/2026-12-21.m4a" (pošli ho Claudovi). Dokud tam není, ukáže se text jako vzkaz. */
 const POSTA = {
@@ -3525,7 +3554,14 @@ const POSTA = {
         { tvar:"srdce",    co:"První výročí" }
       ],
       text:"Veselé Vánoce lásko, už se na tebe moooc těším <3" },
-    { date:"2026-12-25", kind:"ukol",   text:"Vyzpovídej mamku a taťku: jak vypadalo jejich první rande? Hlášení 28. 12." },
+    { date:"2026-12-25", opens:"2026-12-18T00:00:00+01:00", kind:"pernik",
+      kusy:[   /* tvar: stromek, panacek, panenka, srdce */
+        { tvar:"stromek", co:"Dobré ráno! Nazdob prstem stromeček." },
+        { tvar:"panacek", co:"Tohle jsem já" },
+        { tvar:"panenka", co:"Tohle jsi ty" },
+        { tvar:"srdce",   co:"A tohle jsme my" }
+      ],
+      text:"Pošli mi je. Chci vidět, jak jsem dopadl." },
     { date:"2026-12-26", kind:"otazka", text:"Jedna věc, kterou spolu musíme zažít v roce 2027. Jaká?" },
     { date:"2026-12-27", kind:"hlas", hlas:"", text:"Šťastný let! Zítra tě konečně obejmu. A po příletu tě čeká snídaně, vařím já." },
     { date:"2026-12-28", kind:"info", head:"SCHŮZKA", text:"Dnes v 15:00, nádraží. Přijď sama. Heslo: objetí." }
@@ -3544,8 +3580,8 @@ const ppDay = d => `${+d.date.slice(8)}. 12.`;
 const ppTime = t => new Date(t).toLocaleTimeString("cs-CZ", { hour:"numeric", minute:"2-digit" });
 const ppKind = d => d.kind === "hlas" && !d.hlas ? "vzkaz" : d.kind;   /* a voice day without its recording yet reads as a note */
 const PP_CAM = '<svg viewBox="0 0 64 60"><rect x="8" y="21" width="48" height="33" rx="9" fill="#ff8fa6" stroke="#5a1420" stroke-width="2.2"/><circle cx="49" cy="28" r="2.6" fill="#fff"/><circle cx="32" cy="38" r="11.5" fill="#fff" stroke="#5a1420" stroke-width="2.2"/><circle cx="32" cy="38" r="7.5" fill="#ffe3e9"/><path d="M32 43 C26 39 26.5 34 29.3 34 C30.8 34 32 35.5 32 35.5 C32 35.5 33.2 34 34.7 34 C37.5 34 38 39 32 43Z" fill="#e2354d"/><path d="M50 40 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fff"/><ellipse cx="32" cy="20" rx="19" ry="3.6" fill="#1b1b1b"/><path d="M21 20 C21 10 25 6 32 6 C39 6 43 10 43 20Z" fill="#1b1b1b"/><rect x="21.4" y="15" width="21.2" height="3.4" fill="#c22a32"/><path d="M28 8 Q32 10.5 36 8" fill="none" stroke="#3a3a3a" stroke-width="1.4"/></svg>';
-const PP_HEAD = { olovo:"LITÍ OLOVA", kapsle:"KAPSLE", geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
-const PP_ICON = { olovo:"☾\uFE0E", kapsle:"◷\uFE0E", geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
+const PP_HEAD = { pernik:"PERNÍČKY", olovo:"LITÍ OLOVA", kapsle:"KAPSLE", geo:"KDE TO JE?", vestirna:"VĚŠTÍRNA", video:"ZÁZNAM", otazka:"OTÁZKA", ukol:"ÚKOL", hlas:"HLASOVKA", vzkaz:"VZKAZ", kupon:"KUPÓN", info:"ROZKAZ" };
+const PP_ICON = { pernik:"✻\uFE0E", olovo:"☾\uFE0E", kapsle:"◷\uFE0E", geo:"⚑\uFE0E", vestirna:"✿\uFE0E", video:"▶\uFE0E", otazka:"?", ukol:"!", hlas:"♪", vzkaz:"✉︎", kupon:"✂︎", info:"♥︎" };
 const ppEsc = t => t.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 let ppAt = -1, ppKnown = 0, ppTimer = 0, ppAudio = null, ppMsgT = 0;
 /* the cut-out newspaper letters, same as Mr Mafia Man's letter */
@@ -4013,6 +4049,167 @@ function olWire(d){
   raf = requestAnimationFrame(frame);
 }
 /*/olovo-js*/
+/*pernik-js*/
+/* 25. 12.: Christmas morning, gingerbread. The icing is a real relief: every bit she squeezes out has a height, light and a shadow.
+   d.kusy = shape + title, d.text = the words under the finished tray */
+const PK_SIZE = 1024, PK_N = 384, PK_R = .0155;
+const PK_COL = [["Bílá poleva", "#f6efe1", [.70, .655, .575]], ["Červená poleva", "#b3151d", [.47, .009, .012]], ["Zelená poleva", "#2f7038", [.035, .165, .048]], ["Žlutá poleva", "#e8ad34", [.80, .41, .035]], ["Čokoláda", "#4a2717", [.068, .024, .011]]];
+let pkOff = null;
+function pkShape(key, n){                                   /* the cutter, in a 200 × 200 box */
+  const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d", { willReadFrequently:true }); x.scale(n / 200, n / 200); x.lineCap = x.lineJoin = "round";
+  const disc = (a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }, line = (w, ...p) => { x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.stroke(); };
+  const poly = (...p) => { x.beginPath(); for (let i = 0; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.closePath(); x.fill(); };
+  if (key === "stromek"){ const h = [100, 10, 137, 62, 121, 64, 158, 110, 136, 113, 178, 162, 115, 164, 115, 191]; const m = []; for (let i = h.length - 2; i >= 2; i -= 2) m.push(200 - h[i], h[i + 1]); poly(...h, ...m); }
+  else if (key === "panacek"){ disc(100, 45, 33); line(37, 40, 97, 160, 97); poly(74, 80, 126, 80, 131, 140, 69, 140); line(40, 86, 130, 71, 172); line(40, 114, 130, 129, 172); }
+  else if (key === "panenka"){ disc(100, 52, 31); disc(100, 17, 13); line(29, 100, 94, 46, 114); line(29, 100, 94, 154, 114); poly(80, 82, 120, 82, 158, 154, 42, 154); line(27, 83, 154, 83, 180); line(27, 117, 154, 117, 180); }
+  else { x.beginPath(); x.moveTo(100, 186); x.bezierCurveTo(60, 150, 12, 116, 12, 66); x.bezierCurveTo(12, 10, 82, 4, 100, 50); x.bezierCurveTo(118, 4, 188, 10, 188, 66); x.bezierCurveTo(188, 116, 140, 150, 100, 186); x.fill(); }
+  return x.getImageData(0, 0, n, n).data;
+}
+function pkField(key){                                       /* how far every point is from the edge (+ inside), corners rounded like dough */
+  const n = PK_N, m = pkShape(key, n), a = new Float32Array(n * n); for (let i = 0; i < n * n; i++) a[i] = m[i * 4 + 3] / 255;
+  const box = (f, r) => { const t = new Float32Array(n * n), w = 2 * r + 1; for (let k = 0; k < 2; k++){ const s = k ? n : 1, l = k ? 1 : n; for (let j = 0; j < n; j++){ let v = 0; const at = i => (k ? t : f)[j * l + Math.max(0, Math.min(n - 1, i)) * s]; const o = new Float32Array(n); for (let i = -r; i <= r; i++) v += at(i); for (let i = 0; i < n; i++){ o[i] = v / w; v += at(i + r + 1) - at(i - r); } for (let i = 0; i < n; i++) (k ? f : t)[j * l + i * s] = o[i]; } } };
+  box(a, 5); box(a, 5);
+  const edt = inside => { const g = new Float64Array(n * n), f = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1); for (let i = 0; i < n * n; i++) g[i] = (a[i] > .5) === inside ? 1e9 : 0;
+    for (let k = 0; k < 2; k++) for (let j = 0; j < n; j++){ const s = k ? 1 : n, o = k ? j * n : j; for (let i = 0; i < n; i++) f[i] = g[o + i * s]; let q = 0; v[0] = 0; z[0] = -1e18; z[1] = 1e18;
+      for (let i = 1; i < n; i++){ let t; do { const p = v[q]; t = (f[i] + i * i - f[p] - p * p) / (2 * i - 2 * p); } while (t <= z[q] && --q > -1); q++; v[q] = i; z[q] = t; z[q + 1] = 1e18; }
+      q = 0; for (let i = 0; i < n; i++){ while (z[q + 1] < i) q++; g[o + i * s] = (i - v[q]) * (i - v[q]) + f[v[q]]; } }
+    return g; };
+  const p = edt(true), q = edt(false), d = new Float32Array(n * n); for (let i = 0; i < n * n; i++) d[i] = (Math.sqrt(p[i]) - Math.sqrt(q[i])) / n;
+  box(d, 2); box(d, 2); return d;
+}
+function pkNoise(){                                          /* tileable: r soft clouds, g fine crumb */
+  const n = 256, o = new Float32Array(n * n * 4); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const oct = (f, amp, ch) => { const g = new Float32Array(f * f).map(rnd); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){ const u = x * f / n, v = y * f / n, i = u | 0, j = v | 0; let a = u - i, b = v - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); const G = (p, q) => g[(q % f) * f + p % f]; o[(y * n + x) * 4 + ch] += amp * ((G(i, j) * (1 - a) + G(i + 1, j) * a) * (1 - b) + (G(i, j + 1) * (1 - a) + G(i + 1, j + 1) * a) * b); } };
+  oct(4, .5, 0); oct(8, .27, 0); oct(16, .14, 0); oct(32, .09, 0); oct(32, .4, 1); oct(64, .35, 1); oct(128, .25, 1); for (let i = 3; i < o.length; i += 4) o[i] = 1; return o;
+}
+const PK_VQ = `#version 300 es
+in vec2 p;out vec2 c;void main(){c=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+const PK_VD = `#version 300 es
+in vec3 p;in vec4 q;uniform float Z;out vec4 k;out float r;void main(){k=q;r=p.z;gl_PointSize=p.z*2.4*Z;gl_Position=vec4(p.xy*2.-1.,0.,1.);}`;
+const PK_FD = `#version 300 es
+precision highp float;in vec4 k;in float r;layout(location=0) out vec4 C;layout(location=1) out vec4 H;
+void main(){vec2 q=(gl_PointCoord*2.-1.)*1.2;float d=dot(q,q);if(d>1.44)discard;float s=sqrt(max(0.,1.-d));C=vec4(k.rgb,1.);H=vec4(12.*r*(k.a>.5?(d<1.?.75+s:0.):.86*s),d<1.?k.a:0.,0.,1.);}`;
+const PK_MIX = `uniform sampler2D C0,H0,C1,H1;
+void lay(vec2 c,out vec3 col,out float h,out float g){vec4 a=texture(H0,c),b=texture(H1,c);float k=smoothstep(0.,.05,b.r);h=mix(a.r,b.r+a.r*.36,k);g=mix(a.g,b.g,k);vec3 x=texture(C0,c).rgb;col=a.r<.004?texture(C1,c).rgb:mix(x,texture(C1,c).rgb,k);}`;
+const PK_FM = `#version 300 es
+precision highp float;in vec2 c;layout(location=0) out vec4 C;layout(location=1) out vec4 H;${PK_MIX}
+void main(){vec3 k;float h,g;lay(c,k,h,g);if(h<.004)k=max(texture(C0,c).rgb,texture(C1,c).rgb);C=vec4(k,1.);H=vec4(h,g,0.,1.);}`;
+/* low morning sun through a window from the top left, cool sky everywhere else. M: 0 the table, 1 one cookie cut out, 2 the empty table */
+const PK_FS = `#version 300 es
+precision highp float;in vec2 c;out vec4 O;uniform sampler2D D,T;uniform vec4 V;uniform float M,E;uniform vec2 W;${PK_MIX}
+const vec3 L=vec3(-.60,-.50,.625);
+float Z(vec2 p){float d=texture(D,p).r;if(d<=0.||M>1.5)return 0.;float a=texture(H0,p).r,b=texture(H1,p).r;float t=clamp(d/.055,0.,1.);return .040*sqrt(t*(2.-t))+mix(a,b+a*.36,smoothstep(0.,.05,b))/12.;}
+float sun(vec2 w){vec2 q=vec2(w.x+w.y*.34-.17,w.y-w.x*.16+.08);vec2 e=smoothstep(vec2(-.02),vec2(.05),q)*smoothstep(vec2(1.04),vec2(.97),q);float a=smoothstep(.012,.034,abs(q.x-.86)),b=smoothstep(.012,.034,abs(q.y-.90));return e.x*e.y*a*b;}
+void main(){vec2 w=vec2(c.x,1.-c.y),p=V.xy+w*V.zw;float e=E;
+float d=M>1.5?-1.:texture(D,p).r;if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)d=min(d,-.02);
+vec3 ic;float h,g;lay(p,ic,h,g);float on=smoothstep(.01,.07,h)*step(0.,d);
+float z=Z(p);vec2 G=vec2(Z(p+vec2(e,0))-Z(p-vec2(e,0)),Z(p+vec2(0,e))-Z(p-vec2(0,e)))/(2.*e);
+float in_=smoothstep(-e,e,d);
+vec2 n1=vec2(texture(T,p*2.3+vec2(.012,0)).r-texture(T,p*2.3-vec2(.012,0)).r,texture(T,p*2.3+vec2(0,.012)).r-texture(T,p*2.3-vec2(0,.012)).r);
+vec2 n2=vec2(texture(T,p*3.1+vec2(.004,0)).g-texture(T,p*3.1-vec2(.004,0)).g,texture(T,p*3.1+vec2(0,.004)).g-texture(T,p*3.1-vec2(0,.004)).g);
+/* shadow: walk towards the sun */
+float s=0.,j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);for(int i=0;i<16;i++){float t=(float(i)+.3+j*.7)*.0075;vec2 q=p+L.xy*t;s=max(s,smoothstep(0.,.0035+t*.09,Z(q)-z-t*L.z));}
+float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;ao+=clamp((Z(p+vec2(cos(a),sin(a))*.013)-z)*28.,0.,1.);}ao=1.-ao*.075;
+float S=(1.-s*.93)*(M>.5&&M<1.5?1.:mix(.30,1.,sun(w)));
+vec3 sunC=vec3(2.45,2.02,1.46),sky=vec3(.40,.46,.58);
+vec3 col;float al=1.;
+float cl=texture(T,p*1.1+.3).r,cr=texture(T,p*4.3).g;
+/* baking paper on the table */
+vec2 k1=vec2(texture(T,w*.62+vec2(.02,0)).r-texture(T,w*.62-vec2(.02,0)).r,texture(T,w*.62+vec2(0,.02)).r-texture(T,w*.62-vec2(0,.02)).r);
+vec3 Np=normalize(vec3(-k1*1.5-n2*.10,1.));vec3 pa=vec3(.55,.475,.365)*(.90+.2*texture(T,w*1.7).r);pa*=.97+.06*texture(T,w*5.).g;
+vec3 paper=pa*(sunC*max(dot(Np,L),0.)*S+sky*ao*.62);
+/* dough */
+vec3 Nd=normalize(vec3(-G*.95-(n1*.24+n2*.32)*(1.-on),1.));
+float ed=exp(-max(d,0.)/.022);vec3 du=mix(vec3(.335,.128,.034),vec3(.155,.046,.012),ed*.85);du*=.74+.52*cl;du*=.84+.32*cr;du*=1.-.5*smoothstep(.68,.80,texture(T,p*2.7+.11).g);
+float df=max(dot(Nd,L),0.);vec3 H=normalize(L+vec3(0,0,1.));
+vec3 dc=du*(sunC*df*S+sky*ao*.8)+sunC*pow(max(dot(Nd,H),0.),22.)*.028*S;
+/* icing: sugar lets some light through; pearls are metal */
+vec3 Ni=normalize(vec3(-G*.95,1.));float wr=max((dot(Ni,L)+.30)/1.30,0.);float hs=max(dot(Ni,H),0.);
+vec3 ii=ic*(sunC*wr*mix(S,1.,.10)+sky*ao*.80)+ic*ic*.07+sunC*(pow(hs,70.)*.34+pow(hs,14.)*.035)*S;
+vec3 r=reflect(vec3(0,0,-1),Ni);float en=smoothstep(-.35,.95,dot(r,L))*1.5+.14+smoothstep(.2,.9,-r.y)*.35;vec3 me=ic*en*(.45+.55*S)*vec3(1.05,1.,.94)+sunC*pow(max(dot(r,L),0.),60.)*1.3*S;
+ii=mix(ii,me,step(.5,g));
+col=mix(paper,mix(dc,ii,on),in_);
+if(M>.5&&M<1.5){float sh=s*.80+(1.-ao)*.5;al=in_+(1.-in_)*sh;col=mix(dc,ii,on)*in_;}
+col=col*1.02;col=col/(1.+max(col-.72,0.)*.62);col=pow(max(col,0.),vec3(.4545));
+if(M>.5&&M<1.5){O=vec4(col*in_,al);return;}
+vec2 v=abs(w-.5)*2.;col*=1.-.30*smoothstep(.62,1.35,length(v));O=vec4(col,1.);}`;
+const pkHTML = d => `<div class="pk" id="pk" data-st="ice"><div class="pk-stage" id="pkStage" role="application" aria-label="Zdobení perníčků. Tažením prstu maluješ polevou."><canvas id="pkGl"></canvas><canvas class="pk-tray" id="pkTray"></canvas>`
+  + `<svg class="pk-cone" id="pkCone" viewBox="0 0 124 124" aria-hidden="true"><defs><linearGradient id="pkPa" gradientUnits="userSpaceOnUse" x1="38" y1="82" x2="82" y2="38"><stop offset="0" stop-color="#8f7a58"/><stop offset=".28" stop-color="#d9c7a3"/><stop offset=".55" stop-color="#fbf3df"/><stop offset=".78" stop-color="#e2d2b0"/><stop offset="1" stop-color="#a8926c"/></linearGradient><linearGradient id="pkIn" gradientUnits="userSpaceOnUse" x1="38" y1="82" x2="82" y2="38"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient><filter id="pkBl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter><filter id="pkBs"><feGaussianBlur stdDeviation="2.5"/></filter></defs>`
+  + `<path d="M8 9L118 70Q112 104 76 120Z" fill="#1a0d04" opacity=".34" filter="url(#pkBl)"/><path d="M0 0L104 47Q100 86 58 107Z" fill="url(#pkPa)"/><path class="ic" d="M1.500 1.500L74 35Q70 60 41 76Z" opacity=".5" filter="url(#pkBs)"/><path d="M0 0L104 47Q100 86 58 107Z" fill="url(#pkIn)"/><path d="M4 4L88 72" stroke="#7d6844" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M104 47Q113 52 108 66Q98 92 72 108Q62 113 58 107Q92 90 104 47Z" fill="#efe3c8"/><path d="M104 47Q92 90 58 107" fill="none" stroke="#8f7a58" stroke-opacity=".6" stroke-width="1.200"/><path class="ic" d="M0 0L9 4.200L5 9.300Z"/></svg></div>`
+  + `<div class="pk-foot"><div class="pk-tools" id="pkTools" role="group" aria-label="Poleva">${PK_COL.map((c, i) => `<button type="button" class="pk-t" data-c="${i}" aria-pressed="${!i}" aria-label="${c[0]}"><i style="--c:${c[1]}"></i></button>`).join("")}<button type="button" class="pk-t pearl" data-c="5" aria-pressed="false" aria-label="Cukrové perličky"><i></i></button><button type="button" class="pk-t undo" id="pkUndo" aria-label="Zpět o krok" disabled><svg viewBox="0 0 24 24"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 010 11h-4"/></svg></button></div><p class="pk-say" id="pkSay" aria-live="polite"></p><button type="button" class="ol-go off" id="pkGo"></button></div></div>`;
+function pkWire(d){
+  const pk = $("pk"), stage = $("pkStage"), cv = $("pkGl"), tray = $("pkTray"), cone = $("pkCone"), say = $("pkSay"), go = $("pkGo"), undo = $("pkUndo"), tools = $("pkTools"), K = d.kusy, N = K.length;
+  const st = ppState().pernik || (ppState().pernik = {}); st.t = st.t || []; for (let i = 0; i < N; i++) st.t[i] = st.t[i] || [];      /* strokes: { c:colour, p:[x, y, r, …] } in 1/4000 of the cookie, r = 0 is a gap */
+  const VIEW = [-14 / 372, -4 / 372, 400 / 372, 380 / 372], fields = [];
+  let over = false, cur = 0, tool = 0, raf = 0, dirty = false, pen = null, ac = null, last = 0, photo = null, lost = false, back = false;
+  const text = t => { say.textContent = t; say.classList.remove("in"); void say.offsetWidth; say.classList.add("in"); };
+  const btn = (t, f) => { go.textContent = t; go.onclick = f; }, field = i => fields[i] || (fields[i] = pkField(K[i].tvar));
+  const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch(_){} };
+  const tone = (q, v, len, at = 0) => { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + at; o.frequency.value = q; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .004); g.gain.exponentialRampToValueAtTime(.0003, a + len); o.connect(g).connect(ac.destination); o.start(a); o.stop(a + len + .05); };
+  /* ---- the oven: WebGL ---- */
+  let gl, P, vq, vd, noise, dt, base, spare, wet, half = true;
+  const mk = (vs, fs) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
+    gl.bindAttribLocation(p, 0, "p"); gl.bindAttribLocation(p, 1, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++){ const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+    gl.useProgram(p); ["C0", "H0", "C1", "H1", "D", "T"].forEach((k, i) => u[k] && gl.uniform1i(u[k], i)); return { p, u }; };
+  const mkTex = (inner, w, fmt, type, data, wrap) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, inner, w, w, 0, fmt, type, data); const e = wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE; [[gl.TEXTURE_MIN_FILTER, wrap ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, e], [gl.TEXTURE_WRAP_T, e]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); if (wrap) gl.generateMipmap(gl.TEXTURE_2D); return t; };
+  const layer = () => { const c = mkTex(gl.RGBA8, PK_SIZE, gl.RGBA, gl.UNSIGNED_BYTE, null), h = half ? mkTex(gl.RGBA16F, PK_SIZE, gl.RGBA, gl.HALF_FLOAT, null) : mkTex(gl.RGBA8, PK_SIZE, gl.RGBA, gl.UNSIGNED_BYTE, null), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, h, 0); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+    if (half && gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()){ half = false; return layer(); } return { c, h, f }; };
+  const clear = l => { gl.bindFramebuffer(gl.FRAMEBUFFER, l.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); };
+  const bind = (...t) => t.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
+  const quad = () => { gl.bindBuffer(gl.ARRAY_BUFFER, vq); gl.enableVertexAttribArray(0); gl.disableVertexAttribArray(1); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const init = () => {
+    gl = cv.getContext("webgl2", { alpha:true, antialias:false, premultipliedAlpha:true, depth:false }); if (!gl) throw new Error("webgl2");
+    half = !!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"));
+    P = { dab:mk(PK_VD, PK_FD), mix:mk(PK_VQ, PK_FM), show:mk(PK_VQ, PK_FS) };
+    vq = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vq); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); vd = gl.createBuffer();
+    noise = mkTex(gl.RGBA16F, 256, gl.RGBA, gl.FLOAT, pkNoise(), true); base = layer(); spare = layer(); wet = layer();
+  };
+  /* dabs: many small domes in a row make one smooth line */
+  const dabs = (s, from) => { const p = s.p, o = [], pearl = s.c === 5; for (let i = from; i < p.length; i += 3){ const r = p[i + 2]; if (!r) continue; const x = p[i], y = p[i + 1], k = pearl ? ((i / 3 + x) % 4 ? [.74, .76, .80, 1] : [.86, .56, .17, 1]) : [...PK_COL[s.c][2], 0];
+      if (!pearl && i >= 3 && p[i - 1]){ const a = p[i - 3], b = p[i - 2], q = p[i - 1], n = Math.min(60, Math.ceil(Math.hypot(x - a, y - b) / (r * .16))); for (let j = 1; j < n; j++) o.push((a + (x - a) * j / n) / 4000, (b + (y - b) * j / n) / 4000, (q + (r - q) * j / n) / 4000, ...k); }
+      o.push(x / 4000, y / 4000, r / 4000, ...k); } return o; };
+  const stamp = o => { if (!o.length) return; gl.bindFramebuffer(gl.FRAMEBUFFER, wet.f); gl.viewport(0, 0, PK_SIZE, PK_SIZE); gl.useProgram(P.dab.p); gl.uniform1f(P.dab.u.Z, PK_SIZE); gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); gl.bindBuffer(gl.ARRAY_BUFFER, vd); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(o), gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.POINTS, 0, o.length / 7); gl.disable(gl.BLEND); };
+  const settle = () => { bind(base.c, base.h, wet.c, wet.h); gl.bindFramebuffer(gl.FRAMEBUFFER, spare.f); gl.viewport(0, 0, PK_SIZE, PK_SIZE); gl.useProgram(P.mix.p); quad(); [base, spare] = [spare, base]; clear(wet); };
+  const bake = i => { bind(null, null, null, null, null, null); if (dt) gl.deleteTexture(dt); dt = mkTex(gl.R16F, PK_N, gl.RED, gl.FLOAT, field(i)); clear(base); clear(wet); st.t[i].forEach(s => { stamp(dabs(s, 0)); settle(); }); };
+  const paint = (mode, w, h, view) => { if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } bind(base.c, base.h, wet.c, wet.h, dt, noise); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.useProgram(P.show.p); const u = P.show.u; gl.uniform4f(u.V, ...view); gl.uniform1f(u.M, mode); gl.uniform1f(u.E, Math.max(.0014, 1.1 * view[2] / w)); quad(); };
+  const size = () => { const k = Math.min(2.25, window.devicePixelRatio || 1) * stage.clientWidth; return [Math.round(k), Math.round(k * .95)]; };
+  const show = () => { if (!lost && gl && stage.clientWidth && pk.dataset.st === "ice"){ const [w, h] = size(); paint(0, w, h, VIEW); } };
+  /* ---- her hand ---- */
+  const rest = () => { pen = null; put(.80, .70, true); };
+  const put = (x, y, slow) => { const w = stage.clientWidth; cone.style.transition = slow ? "transform .5s cubic-bezier(.3,.7,.2,1), opacity .3s" : "opacity .3s"; cone.style.transform = `translate(${((x * 372 + 14) / 400 * w).toFixed(1)}px, ${((y * 372 + 4) / 400 * w).toFixed(1)}px)`; };
+  const deep = (x, y) => { const i = Math.round(x * PK_N), j = Math.round(y * PK_N); return i < 0 || j < 0 || i >= PK_N || j >= PK_N ? -1 : field(cur)[j * PK_N + i]; };
+  const where = e => { const b = stage.getBoundingClientRect(), k = 400 / b.width, m = e.pointerType === "mouse" ? 0 : 1; return [((e.clientX - b.left - 24 * m) * k - 14) / 372, ((e.clientY - b.top - 30 * m) * k - 4) / 372]; };      /* the tip is above the finger, so she sees what she draws */
+  const push = (x, y, r) => { const p = pen.s.p, ok = deep(x, y) > .010; if (ok) p.push(Math.round(x * 4000), Math.round(y * 4000), Math.round(r * 4000)); else if (p.length && p[p.length - 1]) p.push(0, 0, 0); pen.lx = x; pen.ly = y; pen.r = r; dirty = true; };
+  const move = (x, y) => { const f = tool === 5 ? 1 : .55; pen.x += (x - pen.x) * f; pen.y += (y - pen.y) * f; const q = Math.hypot(pen.x - pen.lx, pen.y - pen.ly);
+    if (tool === 5){ if (q > .036){ push(pen.x, pen.y, .0135); if (deep(pen.x, pen.y) > .01) tone(2300 + Math.random() * 700, .035, .05); } return; }
+    if (q > .0045){ pen.still = 0; const n = performance.now(), v = q / Math.max(4, n - pen.t) * 1000; pen.t = n; push(pen.x, pen.y, pen.r + (PK_R * Math.max(.84, Math.min(1.16, 1.2 - v * .22)) - pen.r) * .25); } };
+  const flush = () => { if (!pen) return; const s = pen.s; if (s.p.length > pen.n){ stamp(dabs(s, pen.n)); pen.n = s.p.length; } };
+  const loop = now => { raf = 0; if (over) return; const dts = Math.min(50, now - last); last = now;
+    if (pen){ if (tool !== 5){ pen.still += dts; if (pen.still > 90 && pen.r < .031 && deep(pen.lx, pen.ly) > pen.r * .8) push(pen.lx, pen.ly, pen.r + dts * .000022); } flush(); }       /* hold still and the drop grows */
+    if (dirty){ dirty = false; show(); } if (pen) raf = requestAnimationFrame(loop); };
+  const kick = () => { dirty = true; if (!raf){ last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const down = e => { if (pen || lost || !gl) return; e.preventDefault(); audio(); if (pk.dataset.st === "tray"){ return; }
+    const [x, y] = where(e); pen = { id:e.pointerId, s:{ c:tool, p:[] }, n:0, x, y, tx:x, ty:y, lx:x, ly:y, r:PK_R * .9, t:performance.now(), still:0 }; put(x, y); push(x, y, tool === 5 ? .0135 : PK_R * .95); if (tool === 5 && pen.s.p.length) tone(2600, .035, .05); buzz(6); kick(); };
+  const moved = e => { if (!pen || e.pointerId !== pen.id) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (l.length ? l : [e]).forEach(v => { [pen.tx, pen.ty] = where(v); move(pen.tx, pen.ty); }); put(pen.tx, pen.ty); };
+  const up = e => { if (stage.contains(e.target)) audio(); if (!pen || e.pointerId !== pen.id) return; if (tool !== 5) for (let i = 0; i < 5; i++) move(pen.tx, pen.ty); flush(); const s = pen.s; pen = null; if (s.p.some((v, i) => i % 3 === 2 && v)){ settle(); st.t[cur].push(s); photo = null; persist(); } else clear(wet); kick(); state(); setTimeout(() => { if (!over && !pen) rest(); }, 700); };
+  const state = () => { const n = st.t[cur].length; undo.disabled = !n; go.classList.toggle("off", pk.dataset.st === "ice" && !n); };
+  const pick = i => { tool = i; [...tools.children].forEach(b => b.dataset.c && b.setAttribute("aria-pressed", String(+b.dataset.c === i))); cone.classList.toggle("off", i === 5); if (i < 5) cone.style.setProperty("--ic", PK_COL[i][1]); };
+  /* ---- one cookie after another, then all of them together ---- */
+  const start = i => { cur = i; st.i = i; pk.dataset.st = "ice"; bake(i); show(); text(K[i].co); btn(back ? "Hotovo" : i < N - 1 ? "Další" : "Hotovo", () => { if (pen) return; audio(); if (back || cur === N - 1) finale(true); else start(cur + 1); persist(); }); state(); rest(); };
+  const SPOT = [[112, 100, -5], [292, 98, 4], [108, 280, 4], [290, 284, -5]], CELL = 176;
+  const compose = w => { const c = document.createElement("canvas"), x = c.getContext("2d"), k = w / 400; c.width = w; c.height = Math.round(w * .95); paint(2, c.width, c.height, VIEW); x.drawImage(cv, 0, 0); const m = .1, q = Math.round(CELL * k * (1 + 2 * m));
+    for (let i = 0; i < N; i++){ const [a, b, r] = SPOT[i]; bake(i); paint(1, q, q, [-m, -m, 1 + 2 * m, 1 + 2 * m]); x.save(); x.translate(a * k, b * k); x.rotate(r * Math.PI / 180); x.drawImage(cv, -q / 2, -q / 2); x.restore(); } return c; };
+  const finale = ring => { back = false; const c = compose(1200); tray.width = c.width; tray.height = c.height; tray.getContext("2d").drawImage(c, 0, 0); bake(cur); st.i = N; persist(); pk.dataset.st = "tray"; text(d.text); btn("Poslat Markovi", send); state(); if (ring) [[659.3, 0], [987.8, .11], [1318.5, .22]].forEach(([q, t]) => tone(q, .06, 1.6, t)); photo = null; c.toBlob(b => { photo = b; }, "image/jpeg", .92); };
+  const send = async () => { if (!photo) return; const f = new File([photo], "pernicky.jpg", { type:"image/jpeg" }); if (navigator.canShare && navigator.canShare({ files:[f] })){ try { await navigator.share({ files:[f] }); } catch(_){} return; } const a = document.createElement("a"); a.href = URL.createObjectURL(photo); a.download = "pernicky.jpg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const again = e => { if (pk.dataset.st !== "tray") return; const b = stage.getBoundingClientRect(), x = (e.clientX - b.left) * 400 / b.width, y = (e.clientY - b.top) * 400 / b.width, i = SPOT.findIndex(s => Math.hypot(s[0] - x, s[1] - y) < 88); if (i >= 0 && i < N){ back = true; start(i); } };      /* tap a finished one to add something */
+  stage.addEventListener("pointerdown", down); stage.addEventListener("click", again); stage.addEventListener("contextmenu", e => e.preventDefault());
+  tools.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || pen) return; audio(); if (b === undo){ if (st.t[cur].pop()){ persist(); bake(cur); show(); state(); } } else pick(+b.dataset.c); });
+  window.addEventListener("pointermove", moved); ["pointerup", "pointercancel"].forEach(k => window.addEventListener(k, up)); const re = () => { if (over || !stage.clientWidth) return; show(); if (!pen) rest(); }, ro = new ResizeObserver(re); ro.observe(stage);       /* also the first picture: the sheet has no size yet when this runs */
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; pen = null; }); cv.addEventListener("webglcontextrestored", () => { if (over) return; lost = false; dt = null; init(); bake(Math.min(cur, N - 1)); show(); });
+  pkOff = () => { pkOff = null; over = true; cancelAnimationFrame(raf); window.removeEventListener("pointermove", moved); ["pointerup", "pointercancel"].forEach(k => window.removeEventListener(k, up)); ro.disconnect(); if (ac) ac.close().catch(() => {}); const x = gl && gl.getExtension("WEBGL_lose_context"); if (x) setTimeout(() => x.loseContext(), 400); };
+  try { init(); pick(0); if ((st.i || 0) >= N){ cur = 0; finale(false); } else start(st.i || 0); } catch(err){ console.error("pernik", err); gl = null; text("Tady se to nepovedlo načíst. Zkus stránku obnovit."); }
+}
+/*/pernik-js*/
 /* a voice message on an old cassette recorder: the tape lies under it, she drags (or taps) it in, the lid shuts, then PLAY.
    The reels turn and the tape winds over, STOP keeps the place, ⏏ gives the tape back, the end of the tape rewinds by itself */
 const TP_HUB = `<circle r="12.5" fill="#e8713c" stroke="#a8431c" stroke-width="1"/><circle r="7.6" fill="#120e0b"/>`
@@ -4641,7 +4838,7 @@ function ppMsg(t){
 function openSheet(i){
   ppAt = i;
   const st = ppState(), d = POSTA.days[i], k = ppKind(d);
-  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo", task = k === "ukol" || k === "otazka";
+  const fromMarek = k === "vzkaz" || k === "hlas" || k === "video" || k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo" || k === "pernik", task = k === "ukol" || k === "otazka";
   $("ppNum").textContent = `Okénko ${+d.date.slice(8)}`;
   $("ppHead").innerHTML = ppRansom(d.head || PP_HEAD[k]);
   $("ppBody").innerHTML = k === "kupon" ? `<div class="pp-coupon"><div class="pp-cp">`
@@ -4655,6 +4852,7 @@ function openSheet(i){
     : k === "geo" ? geoHTML(d)
     : k === "kapsle" ? kpHTML(d)
     : k === "olovo" ? olHTML(d)
+    : k === "pernik" ? pkHTML(d)
     : k === "hlas" ? tpHTML(d)
     : fromMarek ? `<p class="pp-pen">${ppEsc(d.text)}</p>`
     : `<p class="mf-body">${ppEsc(d.text)}</p>` + (k === "otazka" ? `<p class="pp-sub">Odpověď pošli Markovi</p>` : "");
@@ -4667,13 +4865,14 @@ function openSheet(i){
   $("ppSheet").classList.toggle("vid", k === "video" || k === "hlas");   /* the recorder or the tape player alone, no paper */
   if (k === "video") ppRecWire();
   if (k === "hlas") tpWire(d);
-  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo");   /* the fortune teller alone too */
+  $("ppSheet").classList.toggle("vest", k === "vestirna" || k === "geo" || k === "kapsle" || k === "olovo" || k === "pernik");   /* the fortune teller alone too */
   if (k === "vestirna") vsWire(d);
   $("ppSheet").classList.toggle("gg", k === "geo");   /* the GeoGuessr: no paper, full height */
   if (k === "geo") geoWire(d);
   if (k === "kapsle") kpWire(d);
-  $("ppSheet").classList.toggle("olv", k === "olovo");
+  $("ppSheet").classList.toggle("olv", k === "olovo" || k === "pernik");
   if (k === "olovo") olWire(d);
+  if (k === "pernik") pkWire(d);
   const sh = $("ppSheet"); sh.classList.remove("out"); sh.hidden = false; sh.scrollTop = 0;
   const e = $("ppNote"); e.classList.remove("in"); void e.offsetWidth; e.classList.add("in");
   e.focus({ preventScroll:true });
@@ -4688,6 +4887,7 @@ function closeSheet(){
   ppAt = -1;
 }
 function ppStopVoice(){
+  if (pkOff) pkOff();                                    /* the icing */
   if (olOff) olOff();                                    /* the lead */
   if (kpOff) kpOff();                                    /* the capsule's camera */
   vsTok++; geoTok++;   /* stops the fortune teller mid-move and the GeoGuessr */
