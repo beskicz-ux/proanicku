@@ -3577,7 +3577,7 @@ const POSTA = {
         { kdy:"Dnes",         co:"Ještě jeden den u moře." },
         { kdy:"Zítra",        co:"Letíš domů." },
         { kdy:"Pozítří",      co:"Vlakem za mnou." },
-        { kdy:"28. 12. v 15:00", co:"A už tě nepustím." }
+        { kdy:"A 28.",        co:"už budeš jen moje ;)" }
       ] },
     { date:"2026-12-27", kind:"hlas", hlas:"", text:"Šťastný let! Zítra tě konečně obejmu. A po příletu tě čeká snídaně, vařím já." },
     { date:"2026-12-28", kind:"info", head:"SCHŮZKA", text:"Dnes v 15:00, nádraží. Přijď sama. Heslo: objetí." }
@@ -4795,7 +4795,9 @@ function geoWire(d){
 
 /*snezitko-js*/
 /* 26. 12.: the snow globe. Four pictures painted once into layers; the snow, the clouds, the trees and the glass run live */
-let sgOff = null;
+let sgOff = null, sgHear = null;
+/* iPhone lets a page feel the shake only after she allows it, and only asks right inside a tap: so the tap on door 26 asks */
+const sgAsk = () => { const D = window.DeviceMotionEvent; if (!D || !D.requestPermission || sgAsk.ok) return; try { D.requestPermission().then(r => { if (r === "granted"){ sgAsk.ok = true; if (sgHear) sgHear(); } }).catch(() => {}); } catch(_){} };
 const sgHTML = d => `<div class="sg" id="sg"><div class="sg-stage" id="sgStage"><canvas id="sgCv" role="img" aria-label="Sněžítko"></canvas></div>`
   + `<div class="sg-foot"><p class="sg-say" id="sgSay" aria-live="polite"></p><button type="button" class="ol-go" id="sgGo">Zatřást</button></div></div>`;
 const SG_ART = (() => {
@@ -4994,25 +4996,33 @@ function sgWire(d){
     step(dt); draw();
   };
   /* ---- the phone in her hand: a real shake ---- */
-  let ex = null, rub = 0, rubT = 0;
+  /* gravity is averaged out; what is left is her hand. Three hard swings back and forth within a second = a shake,
+     and she has to stop for a moment before the next one, so that one long shake doesn't skip a picture */
+  let gr = null, swing = null, hits = 0, hitT = 0, evT = 0, quiet = 1, armed = true;
   const motion = e => {
     const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
-    if (ex){ const m = Math.abs(a.x - ex[0]) + Math.abs(a.y - ex[1]) + Math.abs(a.z - ex[2]), now = performance.now(); if (now - rubT > 900) rub = 0; if (m > 13){ rub++; rubT = now; jv += (a.x - ex[0]) * 3; if (rub >= 3){ rub = 0; shake(); } } }
-    ex = [a.x, a.y, a.z]; if (!drag) tiltTo = Math.max(-1, Math.min(1, a.x / 5)) * (/iP(hone|ad|od)/.test(navigator.userAgent) ? 1 : -1);
+    const now = performance.now(), dt = Math.min(.1, (now - evT) / 1000); evT = now;
+    if (!gr){ gr = [a.x, a.y, a.z]; return; }
+    const k = 1 - Math.exp(-dt / .45), v = [a.x, a.y, a.z].map((n, i) => { gr[i] += (n - gr[i]) * k; return n - gr[i]; }), m = Math.hypot(...v);
+    jv += v[0] * dt * 60; if (!drag) tiltTo = Math.max(-1, Math.min(1, gr[0] / 5)) * (/iP(hone|ad|od)/.test(navigator.userAgent) ? 1 : -1);
+    if (m < 4){ quiet += dt; if (quiet > .3 && phase === "calm") armed = true; } else quiet = 0;
+    if (now - hitT > 700){ hits = 0; swing = null; }
+    if (m > 7 && (!swing || v[0] * swing[0] + v[1] * swing[1] + v[2] * swing[2] < 0)){ swing = v; hits++; hitT = now; }
+    if (hits >= 3 && armed && phase === "calm"){ hits = 0; swing = null; armed = false; shake(); }
   };
-  /* iPhone asks for the sensor, and only after a tap */
-  const sensor = () => { if (asked) return; asked = true; const D = window.DeviceMotionEvent; if (D && D.requestPermission) D.requestPermission().then(r => { if (r === "granted" && alive()) window.addEventListener("devicemotion", motion); }).catch(() => {}); };
-  if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) window.addEventListener("devicemotion", motion);
+  sgHear = () => { window.removeEventListener("devicemotion", motion); window.addEventListener("devicemotion", motion); };
+  sgHear();
   /* a finger: drag it left and right */
   const down = e => { audio(); drag = { x:e.clientX, d:0, n:0, sum:0 }; lx = e.clientX; try { stage.setPointerCapture(e.pointerId); } catch(_){} };
   const move = e => { if (!drag) return; const m = e.clientX - lx; lx = e.clientX; drag.sum += Math.abs(m); jv += m * 5; tiltTo = Math.max(-1, Math.min(1, (e.clientX - drag.x) / 90)); if (m && Math.sign(m) !== drag.d && Math.abs(m) > 1){ drag.d = Math.sign(m); drag.n++; } if (drag.sum > 170){ drag.sum = 0; shake(); } };
-  const up = () => { if (drag){ drag = null; tiltTo = 0; sensor(); } };
+  const up = () => { if (drag){ drag = null; tiltTo = 0; } };
   stage.addEventListener("pointerdown", down); stage.addEventListener("pointermove", move); stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
-  go.addEventListener("click", () => { audio(); sensor(); shake(); });
+  stage.addEventListener("click", sgAsk);
+  go.addEventListener("click", () => { audio(); sgAsk(); shake(); });
   const ro = new ResizeObserver(() => size()); ro.observe(stage);
   size(); text(0); say.innerHTML += `<span>${ppEsc(d.text)}</span>`; raf = requestAnimationFrame(frame);
   if (document.fonts) Promise.all([document.fonts.load("15px Display"), document.fonts.load("800 14px Body")]).then(() => { if (alive() && px){ art.length = 0; shell(); } }).catch(() => {});
-  sgOff = () => { sgOff = null; over = true; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("devicemotion", motion); if (ac) ac.close().catch(() => {}); };
+  sgOff = () => { sgOff = sgHear = null; over = true; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("devicemotion", motion); if (ac) ac.close().catch(() => {}); };
 }
 /*/snezitko-js*/
 
@@ -5146,6 +5156,7 @@ $("ppCal").addEventListener("click", e => {
     ppMsg(`Okénko ${+d.date.slice(8)} se otevře ${ppDay(d)} v ${ppTime(ppOpens(d))}`);
     return;
   }
+  if (ppKind(d) === "snezitko") sgAsk();
   if (st.seen[d.date]){ openSheet(i); return; }
   b.classList.add("opening", "open"); b.classList.remove("new"); buzz([15, 30, 15]);
   st.seen[d.date] = 1; persist();
