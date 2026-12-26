@@ -1263,7 +1263,7 @@ html.winter .ck-hint{color:#fff}
 .sg-stage{position:relative; width:100%; aspect-ratio:400/430; touch-action:none; cursor:grab; -webkit-tap-highlight-color:transparent}
 .sg-stage canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .sg-foot{height:164px; display:flex; flex-direction:column; align-items:center}
-.sg-say{flex:1; display:flex; flex-direction:column; justify-content:center; margin:0; color:#f4ecd8; font:500 1.42rem/1.18 var(--pen); text-wrap:balance; max-width:330px; transition:opacity .3s}
+.sg-say{flex:1; display:flex; flex-direction:column; justify-content:center; margin:0; color:#f4ecd8; font:500 1.42rem/1.18 var(--pen); text-wrap:balance; width:100%; padding:0 16px; box-sizing:border-box; transition:opacity .3s}
 .sg-say b{display:block; color:var(--candle); font:400 1.9rem/1.15 Display, Georgia, serif}
 .sg-say.off{opacity:0}
 /*/snezitko-css*/
@@ -4817,16 +4817,16 @@ const SG_ART = (() => {
     /* him, behind: legs, coat, head, hat, and the scarf over the collar */
     P(c, "M4 -34 L5 0 H13 L14 -34Z M14 -34 L18 0 H26 L25 -34Z", "#20242e"); P(c, "M4 -4 H14 V2 H2 Q2 -2 4 -4Z M17 -4 H26 V2 H15 Q15 -2 17 -4Z", "#4b2f20");
     P(c, "M0 -84 C4 -92 22 -93 27 -83 C32 -68 31 -46 30 -29 H0Z", G(c, 0, 0, 31, 0, [[0, "#2f3d5c"], [.6, "#24304a"], [1, "#151d30"]]));
-    rr(c, 8, -99, 11, 12, 2, "#dba683"); disc(c, 12, -104, 10, "#efc3a2"); disc(c, 21.500, -103, 2.5, "#e2ae8b");
+    rr(c, 8, -99, 11, 12, 2, "#dba683"); P(c, "M3.500 -104 Q-.8 -100.500 1.200 -99.300 Q3 -98.600 5 -99Z", "#efc3a2"); disc(c, 12, -104, 10, "#efc3a2"); disc(c, 21.500, -103, 2.5, "#e2ae8b");
     P(c, "M2 -107 C1 -122 23 -123 22.500 -107 Q12 -110 2 -107Z", "#2b3550"); P(c, "M1.500 -105.500 Q12 -109 23 -105.500 V-111 Q12 -114.500 1.500 -111Z", "#43517a");
-    P(c, "M5.500 -101.500 Q7.500 -99.500 9.500 -101.500", null, "#5a3526", 1.2); disc(c, 7.500, -97.800, 2, "rgba(226,90,80,.4)", 1.4);
+    P(c, "M5.500 -101.500 Q7.500 -99.500 9.500 -101.500", null, "#5a3526", 1.2); P(c, "M5 -98 Q7 -96.300 9.300 -97.300", null, "#9c5a44", 1); disc(c, 13.500, -99, 3, "rgba(232,110,90,.22)", 2.2);
     P(c, "M1 -93 Q12 -88 24 -94 Q27 -89 25 -84 Q12 -78 0 -84 Q-1 -89 1 -93Z", "#c9a24e"); P(c, "M2 -88.500 Q12 -83.500 25 -89", null, "#a8823a", 1.1);
     /* her, in front: her cheek on his coat, under his chin */
     P(c, "M-17 -30 L-16 0 H-10 L-8 -30Z M-9 -30 L-8 0 H-2 L-1 -30Z", "#17181d"); P(c, "M-17 -10 H-9 V2 H-19 Q-19 -2 -17 -3Z M-9 -10 H-1 V2 H-11 Q-11 -2 -9 -3Z", "#2b1716");
     P(c, "M-21 -68 C-18 -77 -4 -78 1 -71 L3 -50 L6 -27 C-6 -23 -18 -23 -27 -28 C-24 -39 -19 -44 -19 -50 C-20 -57 -22 -62 -21 -68Z", G(c, -26, 0, 5, 0, [[0, "#8f1220"], [.45, "#d22f3d"], [1, "#a81a28"]]));
-    c.save(); c.translate(-1.5, -11.5);disc(c, -6, -73, 9.4, "#f4cbad");
+    c.save(); c.translate(-1.5, -11.5);P(c, "M2 -73.500 Q6 -70.500 4.200 -69.300 Q2.500 -68.600 .5 -69Z", "#f4cbad"); disc(c, -6, -73, 9.4, "#f4cbad");
     P(c, "M-15 -76 C-17 -90 5 -91 3.500 -76 Q-6 -79.500 -15 -76Z", "#d22f3d"); P(c, "M-16 -74.500 Q-6 -78.500 4 -74.500 V-79.500 Q-6 -83.500 -16 -79.500Z", "#fff4ea"); disc(c, -6.500, -89, 4, "#fff4ea");
-    P(c, "M-4 -71 Q-2 -69 0 -71", null, "#5a3526", 1.2); disc(c, -3, -67.300, 2.1, "rgba(226,80,80,.45)", 1.5);
+    P(c, "M-4 -71 Q-2 -69 0 -71", null, "#5a3526", 1.2); P(c, "M-3.800 -67.200 Q-1.600 -65.700 .4 -67.300", null, "#9c4a44", 1); disc(c, -8.500, -68.800, 3, "rgba(232,100,95,.24)", 2.2);
     P(c, "M-15.500 -66 Q-6 -60 3 -65 Q5 -61 3.500 -57.500 Q-6 -53 -16.500 -58.500 Q-17.500 -62 -15.500 -66Z", "#fff4ea"); c.restore();
     /* his arm round her back */
     P(c, "M23 -78 C21 -62 5 -56 -15 -54", null, "#1b253b", 10.5); P(c, "M23 -79 C21 -64 5 -58 -14 -56", null, "#33425f", 5.5); disc(c, -19, -53.500, 4.4, "#6d4a2c");
@@ -4949,7 +4949,7 @@ function sgWire(d){
     x.save(); x.beginPath(); x.rect(0, 0, 400, 430); x.fillStyle = g; x.beginPath(); x.arc(CX, CY, R, 0, TAU); x.fill();
     x.fillStyle = lin(90, 50, 150, 170, [[0, "rgba(255,255,255,.62)"], [1, "rgba(255,255,255,0)"]]); x.fill(path("M62 152 C66 92 108 44 166 32 C124 62 92 100 86 160 C84 176 60 172 62 152Z"));
     x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.ellipse(196, 27, 13, 4, -.06, 0, TAU); x.fill();
-    x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 3; x.lineCap = "round"; x.beginPath(); x.arc(CX, CY, R - 9, .12, .95); x.stroke(); x.restore(); x.fillStyle = lin(66, 0, 334, 0, [[0, "#2a0d0b"], [.2, "#8a3527"], [.42, "#b95840"], [.7, "#6b2119"], [1, "#220907"]]); x.fill(path("M98 318 Q200 350 302 318 L307 340 Q200 368 93 340Z"));
+    x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 3; x.lineCap = "round"; x.beginPath(); x.arc(CX, CY, R - 9, .12, .95); x.stroke(); x.restore(); x.fillStyle = lin(66, 0, 334, 0, [[0, "#2a0d0b"], [.2, "#8a3527"], [.42, "#b95840"], [.7, "#6b2119"], [1, "#220907"]]); x.fill(path("M103.500 318 Q200 350 296.500 318 L305.600 340 Q200 368 94.400 340Z"));
     x.fillStyle = lin(100, 0, 300, 0, [[0, "#6f4f18"], [.3, "#f3d98c"], [.6, "#c79a3f"], [1, "#6f4f18"]]); x.fill(path("M101 310 Q200 342 299 310 L302 320 Q200 353 98 320Z"));
     x.fillStyle = lin(150, 370, 250, 402, [[0, "#f3d98c"], [.5, "#c79a3f"], [1, "#8f6722"]]); x.beginPath(); x.roundRect ? x.roundRect(144, 377, 112, 25, 4) : x.rect(144, 377, 112, 25); x.fill();
     x.fillStyle = "#4d350d"; x.font = "400 15px Display, Georgia, serif"; x.textAlign = "center"; x.fillText(d.stitek || "Anička & Marek", 200, 394.500);
