@@ -4813,19 +4813,23 @@ const SG_ART = (() => {
   const cloud = (c, x, y, s, top, low) => at(c, x, y, s, () => { [[-34, 6, 18], [-12, -5, 25], [16, -2, 22], [38, 8, 15], [2, 10, 24]].forEach(([a, b, r]) => disc(c, a, b + 5, r, low)); [[-34, 3, 16], [-12, -9, 23], [16, -6, 20], [38, 5, 13]].forEach(([a, b, r]) => disc(c, a, b, r, top)); });
   /* Anička and Marek in the winter: coats, hats, no faces, seen from the side in a hug */
   const hug = c => {
-    disc(c, 0, 1, 34, "rgba(50,45,90,.28)", 5);
-    P(c, "M3 -34 L5 0 H13 L14 -34Z M14 -34 L18 0 H26 L24 -34Z", "#20242e"); P(c, "M4 -4 H14 V2 H2 Q2 -2 4 -4Z M17 -4 H26 V2 H15 Q15 -2 17 -4Z", "#4b2f20");
+    disc(c, 1, 1, 34, "rgba(50,45,90,.28)", 5);
+    /* him, behind: legs, coat, head, hat, and the scarf over the collar */
+    P(c, "M4 -34 L5 0 H13 L14 -34Z M14 -34 L18 0 H26 L25 -34Z", "#20242e"); P(c, "M4 -4 H14 V2 H2 Q2 -2 4 -4Z M17 -4 H26 V2 H15 Q15 -2 17 -4Z", "#4b2f20");
+    P(c, "M0 -84 C4 -92 22 -93 27 -83 C32 -68 31 -46 30 -29 H0Z", G(c, 0, 0, 31, 0, [[0, "#2f3d5c"], [.6, "#24304a"], [1, "#151d30"]]));
+    rr(c, 8, -99, 11, 12, 2, "#dba683"); disc(c, 12, -104, 10, "#efc3a2"); disc(c, 21.500, -103, 2.5, "#e2ae8b");
+    P(c, "M2 -107 C1 -122 23 -123 22.500 -107 Q12 -110 2 -107Z", "#2b3550"); P(c, "M1.500 -105.500 Q12 -109 23 -105.500 V-111 Q12 -114.500 1.500 -111Z", "#43517a");
+    P(c, "M5.500 -101.500 Q7.500 -99.500 9.500 -101.500", null, "#5a3526", 1.2); disc(c, 7.500, -97.800, 2, "rgba(226,90,80,.4)", 1.4);
+    P(c, "M1 -93 Q12 -88 24 -94 Q27 -89 25 -84 Q12 -78 0 -84 Q-1 -89 1 -93Z", "#c9a24e"); P(c, "M2 -88.500 Q12 -83.500 25 -89", null, "#a8823a", 1.1);
+    /* her, in front: her cheek on his coat, under his chin */
     P(c, "M-17 -30 L-16 0 H-10 L-8 -30Z M-9 -30 L-8 0 H-2 L-1 -30Z", "#17181d"); P(c, "M-17 -10 H-9 V2 H-19 Q-19 -2 -17 -3Z M-9 -10 H-1 V2 H-11 Q-11 -2 -9 -3Z", "#2b1716");
-    P(c, "M1 -84 C10 -91 24 -89 27 -76 C30 -60 29 -44 28 -30 H1Z", G(c, 0, 0, 30, 0, [[0, "#2f3d5c"], [.6, "#24304a"], [1, "#151d30"]]));
-    P(c, "M-21 -70 C-19 -80 -6 -82 0 -75 L3 -50 L4 -26 C-6 -22 -18 -22 -26 -27 C-24 -44 -24 -58 -21 -70Z", G(c, -26, 0, 4, 0, [[0, "#8f1220"], [.45, "#d22f3d"], [1, "#a81a28"]]));
-    P(c, "M-23 -47 Q-10 -42 3 -47", null, "#6d0c17", 2.4);
-    P(c, "M21 -76 C14 -66 0 -62 -17 -61", null, "#1b253b", 10.5); P(c, "M21 -77 C14 -68 0 -64 -16 -63", null, "#33425f", 6); disc(c, -20, -60.5, 4.6, "#6d4a2c");
-    P(c, "M-14 -71 C-6 -75 8 -80 19 -82", null, "#b01e2c", 8.5); disc(c, 21, -82, 4.2, "#fff4ea");
-    disc(c, 10, -99, 10.5, "#efc3a2"); disc(c, -6, -87, 9.6, "#f4cbad");
-    P(c, "M0 -90 Q10 -84 21 -90 L22 -83 Q10 -78 0 -84Z", "#c9a24e"); P(c, "M-15 -80 Q-6 -74 3 -79 L3 -73 Q-6 -68 -15 -74Z", "#fff4ea");
-    P(c, "M-1 -101 C-2 -115 22 -116 21.500 -100 Q10 -104 -1 -101Z", "#2b3550"); P(c, "M-2 -100.500 Q10 -105 22 -99.500 V-104 Q10 -109 -2 -105Z", "#3d4a6b");
-    P(c, "M-16.500 -88 C-18 -103 5 -104 4.500 -90 Q-6 -94 -16.500 -88Z", "#d22f3d"); P(c, "M-17.500 -87 Q-6 -94 5 -89 V-93.500 Q-6 -98.500 -17.500 -91.500Z", "#fff4ea"); disc(c, -8, -102, 4.6, "#fff4ea");
-    P(c, "M1 -113 Q10 -116 18 -112 Q10 -112 1 -113Z", "#fff");
+    P(c, "M-21 -68 C-18 -77 -4 -78 1 -71 L3 -50 L6 -27 C-6 -23 -18 -23 -27 -28 C-24 -39 -19 -44 -19 -50 C-20 -57 -22 -62 -21 -68Z", G(c, -26, 0, 5, 0, [[0, "#8f1220"], [.45, "#d22f3d"], [1, "#a81a28"]]));
+    c.save(); c.translate(-1.5, -11.5);disc(c, -6, -73, 9.4, "#f4cbad");
+    P(c, "M-15 -76 C-17 -90 5 -91 3.500 -76 Q-6 -79.500 -15 -76Z", "#d22f3d"); P(c, "M-16 -74.500 Q-6 -78.500 4 -74.500 V-79.500 Q-6 -83.500 -16 -79.500Z", "#fff4ea"); disc(c, -6.500, -89, 4, "#fff4ea");
+    P(c, "M-4 -71 Q-2 -69 0 -71", null, "#5a3526", 1.2); disc(c, -3, -67.300, 2.1, "rgba(226,80,80,.45)", 1.5);
+    P(c, "M-15.500 -66 Q-6 -60 3 -65 Q5 -61 3.500 -57.500 Q-6 -53 -16.500 -58.500 Q-17.500 -62 -15.500 -66Z", "#fff4ea"); c.restore();
+    /* his arm round her back */
+    P(c, "M23 -78 C21 -62 5 -56 -15 -54", null, "#1b253b", 10.5); P(c, "M23 -79 C21 -64 5 -58 -14 -56", null, "#33425f", 5.5); disc(c, -19, -53.500, 4.4, "#6d4a2c");
   };
   const reader = c => {   /* in the train window: a red hat over a book */
     P(c, "M-11 14 C-11 1 11 1 11 14Z", "#b8202d"); disc(c, 0, -3, 6, "#f0c4a4"); P(c, "M-7 -4 C-8 -14 8 -14 7 -4 Q0 -7 -7 -4Z", "#d22f3d"); P(c, "M-7.500 -3 Q0 -7 7.500 -3 V-6 Q0 -10 -7.500 -6Z", "#fff4ea"); disc(c, 0, -12.500, 2.8, "#fff4ea"); P(c, "M-8 5 L0 7 L8 5 V13 L0 15 L-8 13Z", "#fbf3df", "#7a5a30", .8);
@@ -4910,7 +4914,7 @@ const SG_ART = (() => {
         for (let i = 0; i < 40; i++) disc(c, (i * 83) % 360, 270 + (i * 29) % 70, .8, "rgba(255,255,255,.95)");
         P(c, "M300 296 V158 Q300 146 288 146", null, "#272b3a", 4); P(c, "M275 150 H299 L294 143 H280Z", "#272b3a"); P(c, "M276 143 Q287 136 298 143Z", "#fff"); disc(c, 287, 155, 6, "#fff3c6"); glow(c, 287, 156, 78, "255,222,140", .75); disc(c, 292, 304, 46, "rgba(255,226,150,.35)", 9); P(c, "M291 297 Q300 290 309 297Z", "#fff");
         disc(c, 184, 312, 74, "rgba(255,222,150,.32)", 12);
-        at(c, 182, 312, 1.12, () => hug(c)); at(c, 132, 314, 1.02, () => suitcase(c, 1));
+        at(c, 184, 312, 1.06, () => hug(c)); at(c, 132, 314, 1.02, () => suitcase(c, 1));
         for (let i = 0; i < 6; i++) disc(c, 112 - i * 15, 318 + (i % 2) * 5 + i * .8, 3.6, "rgba(120,125,180,.45)", 1.8);
       } } ]
   ];
@@ -4960,7 +4964,7 @@ function sgWire(d){
     for (const l of scene(cur)){ const w = l.w * K, h = 360 * K, x0 = CX - 180 * K + tilt * l.par, y = CY - 180 * K + (l.bob ? Math.sin(t * (l.bob < 2 ? 9 : 1.3)) * l.bob * (reduce ? 0 : 1) : 0);
       if (!l.scroll){ c.drawImage(l.k, x0, y, w, h); continue; }
       let x = x0 - (t * l.scroll * K % w); while (x > CX - R) x -= w; for (; x < CX + R; x += w) c.drawImage(l.k, x, y, w + .6, h); }
-    if (cur === N - 1 && heart > 0){ const k = heart < 1 ? 1 + Math.sin(heart * Math.PI) * .35 : 1 + Math.sin(t * 3) * .05; c.save(); c.translate(CX + 41 + tilt * 9, CY + 22 - Math.min(1, heart) * 8); c.rotate(.16); c.scale(.82 * k * Math.min(1, heart * 2), .82 * k * Math.min(1, heart * 2)); c.shadowColor = "rgba(255,120,120,.9)"; c.shadowBlur = 12 * px; c.fillStyle = "#e2354d"; c.fill(new Path2D("M0 9 C-15 -2 -11 -14 -5 -13 Q-1 -12 0 -7 Q1 -12 5 -13 C11 -14 15 -2 0 9Z")); c.restore(); }
+    if (cur === N - 1 && heart > 0){ const k = heart < 1 ? 1 + Math.sin(heart * Math.PI) * .35 : 1 + Math.sin(t * 3) * .05; c.save(); c.translate(CX - 29 + tilt * 9, CY + 26 - Math.min(1, heart) * 8); c.rotate(-.16); c.scale(.64 * k * Math.min(1, heart * 2), .64 * k * Math.min(1, heart * 2)); c.shadowColor = "rgba(255,120,120,.9)"; c.shadowBlur = 12 * px; c.fillStyle = "#e2354d"; c.fill(new Path2D("M0 9 C-15 -2 -11 -14 -5 -13 Q-1 -12 0 -7 Q1 -12 5 -13 C11 -14 15 -2 0 9Z")); c.restore(); }
     if (white > .01){ const g = c.createRadialGradient(CX, CY, 10, CX, CY, R); g.addColorStop(0, `rgba(246,250,255,${white})`); g.addColorStop(1, `rgba(214,226,246,${Math.min(1, white * 1.05)})`); c.fillStyle = g; c.fillRect(CX - R, CY - R, R * 2, R * 2); }
     c.globalAlpha = .95; for (const f of S){ if (!f.calm && power < .02 && f.gone) continue; const r = f.z * (2.1 + power * .7); c.drawImage(flake, CX + f.x - r, CY + f.y - r, r * 2, r * 2); } c.globalAlpha = 1;
     c.restore(); c.drawImage(glass, 0, 0, 400, 430); c.restore();
