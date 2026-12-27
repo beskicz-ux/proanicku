@@ -3598,14 +3598,14 @@ const POSTA = {
         { kdy:"Pozítří",      co:"Vlakem za mnou." },
         { kdy:"A 28.",        co:"už budeš jen moje ;)" }
       ] },
-    { date:"2026-12-27", kind:"let", uvod:"Každé srdíčko je hlasovka ode mě.", kde:"Planá",
+    { date:"2026-12-27", kind:"let", uvod:"Každé srdíčko je vzkaz ode mě.", kde:"Planá",
       text:"Šťastný let! Zítra tě konečně obejmu. A po příletu tě čeká snídaně, vařím já.",   /* ukáže se jako vzkaz, dokud nejsou všechny nahrávky */
-      hlasky:[   /* poslední se pustí po přistání */
-        { hlas:"", kde:"Nad mořem" },
-        { hlas:"", kde:"Nad mraky" },
-        { hlas:"", kde:"Při západu slunce" },
-        { hlas:"", kde:"Mezi hvězdami" },
-        { hlas:"", kde:"Doma" }
+      hlasky:[   /* hlas = nahrávka; když chybí, ukáže se text. Poslední je po přistání */
+        { hlas:"", kde:"Nad mořem", text:"Moře hezký, ale mně tu chybíš ty." },
+        { hlas:"", kde:"Nad mraky", text:"Než přistaneš, budu mít uklizeno. Skoro." },
+        { hlas:"", kde:"Při západu slunce", text:"Dlužíš mi další kakao. Nebo já tobě. To je jedno." },
+        { hlas:"", kde:"Mezi hvězdami", text:"Od 18. října mám víc štěstí, než je tady hvězd." },
+        { hlas:"", kde:"Doma", text:"Zítra v Plané. Už tě nepustím." }
       ] },
     { date:"2026-12-28", kind:"info", head:"SCHŮZKA", text:"Dnes v 15:00, nádraží. Přijď sama. Heslo: objetí." }
   ]
@@ -5061,11 +5061,11 @@ function sgWire(d){
 /*let-js*/
 /* 27. 12.: fly home. The sky goes from the sea at noon to a snowy night at home as she collects the hearts */
 let flOff = null;
-const flReady = d => d.hlasky.every(h => h.hlas);
+const flReady = d => d.hlasky.every(h => h.hlas || h.text);
 const FL_HEART = "M0 9 C-15 -2 -11 -14 -5 -13 Q-1 -12 0 -7 Q1 -12 5 -13 C11 -14 15 -2 0 9Z";
 const flHTML = d => `<div class="fl" id="fl"><div class="fl-stage" id="flStage" tabindex="0" role="application" aria-label="Letadlo řídíš prstem nebo šipkami"><canvas id="flCv"></canvas></div>`
   + `<div class="fl-foot"><div class="fl-say" id="flSay" aria-live="polite"></div>`
-  + `<div class="fl-tape" id="flTape" hidden>${d.hlasky.map((h, i) => `<button type="button" data-n="${i}" aria-label="Pustit hlasovku ${i + 1}"><svg viewBox="-14 -16 28 28" aria-hidden="true"><path d="${FL_HEART}"/></svg></button>`).join("")}</div>`
+  + `<div class="fl-tape" id="flTape" hidden>${d.hlasky.map((h, i) => `<button type="button" data-n="${i}" aria-label="Srdíčko ${i + 1}"><svg viewBox="-14 -16 28 28" aria-hidden="true"><path d="${FL_HEART}"/></svg></button>`).join("")}</div>`
   + `<button type="button" class="ol-go" id="flGo">Vzlétnout</button></div></div>`;
 function flWire(d){
   const { G, glow, P, disc, rr, at, fir, cloud, hug } = SG_TOOLS, TAU = Math.PI * 2, W = 400, H = 500;
@@ -5083,7 +5083,7 @@ function flWire(d){
   const unlock = () => { if (unlocked) return; unlocked = true; a.src = SILENT; a.play().catch(() => {}); };
   const done = () => { const f = ended; ended = null; playing = -1; tape.querySelectorAll(".on").forEach(b => b.classList.remove("on")); if (f) f(); };
   const tryPlay = () => { stuck = false; a.play().catch(e => { if (e && e.name === "NotAllowedError"){ stuck = true; text("Ťukni", "ať mě slyšíš"); } else if (e && e.name !== "AbortError") done(); }); };
-  const voice = (i, f) => { ended = f; playing = i; if (!V[i].hlas){ fake = t + 3; return; } a.src = urls[i]; tryPlay(); };
+  const voice = (i, f) => { ended = f; playing = i; fake = 0; if (!V[i].hlas){ a.pause(); const m = V[i].text || ""; text(V[i].kde, m); fake = t + Math.max(4.5, 2 + m.length * .08); return; } a.src = urls[i]; tryPlay(); };
   a.addEventListener("ended", () => { if (playing >= 0) done(); });
   a.addEventListener("error", () => { if (playing >= 0) done(); });
   /* ---- little bells for the stars, quieter while he talks ---- */
@@ -5152,11 +5152,11 @@ function flWire(d){
   };
   const burst = (X, Y, n, h) => { for (let i = 0; i < n; i++){ const q = Math.random() * TAU, v = 40 + Math.random() * 110; pops.push({ x:X, y:Y, vx:Math.cos(q) * v, vy:Math.sin(q) * v, l:1, s:h ? .4 + Math.random() * .5 : 1.5 + Math.random() * 2, h }); } };
   const row = () => { const n = 5 + Math.floor(Math.random() * 3), y0 = 110 + Math.random() * 230, amp = (Math.random() - .5) * 110; for (let i = 0; i < n; i++) items.push({ k:"star", x:W + 30 + i * 34, y:Math.max(70, Math.min(390, y0 + Math.sin(i / (n - 1) * Math.PI) * amp)), p:i }); if (got > 0 && Math.random() < .55) items.push({ k:"storm", x:W + 150, y:y0 > 230 ? 100 : 350 }); };
-  const catchHeart = o => { const i = got++; burst(o.x, o.y, 12, 1); buzz([20, 40, 40]); [659, 784, 1047].forEach((q, j) => bell(q, .09, j * .09)); text(V[i].kde, V[i].hlas ? "" : "♪ hlasovka " + (i + 1)); nextHeart = Infinity;
+  const catchHeart = o => { const i = got++; burst(o.x, o.y, 12, 1); buzz([20, 40, 40]); [659, 784, 1047].forEach((q, j) => bell(q, .09, j * .09)); text(V[i].kde, ""); nextHeart = Infinity;
     voice(i, () => { if (!alive()) return; if (got >= AIR){ phase = "land"; landT = 0; items = items.filter(q => q.k !== "heart"); text("Přistáváme", "Připoutej se."); } else { nextHeart = t + 2.2; text("Leť dál", "Další srdíčko už letí."); } }); };
   const clock = () => { const ms = Date.parse(POSTA.meet) - ppNow(), e = $("flClock"); if (!e || ms < 0) return; const s = Math.floor(ms / 1000); e.textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
   const homeText = () => { const m = Date.parse(POSTA.meet), n = ppNow(); if (m <= n){ text("Konečně spolu.", ""); return; } const day = new Date(m).toDateString() === new Date(n).toDateString() ? "Dnes" : new Date(m).toDateString() === new Date(n + 864e5).toDateString() ? "Zítra" : ppDay(POSTA.days[POSTA.days.length - 1]); say.innerHTML = `<b>${day} v ${ppTime(m)}, ${ppEsc(d.kde)}</b><span class="fl-clock" id="flClock" role="timer" aria-live="off"></span>`; clock(); };
-  const home = () => { phase = "home"; hugT = 0; got = V.length; items = []; drag = null; burst(292, 330, 16, 1); buzz([20, 60, 20, 60, 60]); [523, 784, 1047, 1319, 1568].forEach((q, j) => bell(q, .08, j * .15)); homeText(); tape.hidden = false; go.hidden = true; tape.children[AIR].classList.add("on"); voice(AIR, null); };
+  const home = () => { phase = "home"; hugT = 0; got = V.length; items = []; drag = null; burst(292, 330, 16, 1); buzz([20, 60, 20, 60, 60]); [523, 784, 1047, 1319, 1568].forEach((q, j) => bell(q, .08, j * .15)); homeText(); tape.hidden = false; go.hidden = true; tape.children[AIR].classList.add("on"); voice(AIR, () => { if (alive()) homeText(); }); };
   const start = () => { audio(); unlock(); phase = "fly"; got = stars = 0; items = []; nextHeart = t + 4.5; nextRow = t + .6; go.hidden = true; text("Leť za mnou", "Prstem řiď letadlo, chytej srdíčka."); buzz(20); try { stage.focus({ preventScroll:true }); } catch(_){} };
   const frame = now => {
     if (!alive()) return; raf = requestAnimationFrame(frame);
@@ -5190,7 +5190,7 @@ function flWire(d){
   const key = e => { if (!/^Arrow/.test(e.key)) return; keys[e.key] = e.type === "keydown"; e.preventDefault(); };
   stage.addEventListener("keydown", key); stage.addEventListener("keyup", key); stage.addEventListener("blur", () => Object.keys(keys).forEach(q => keys[q] = false));
   go.addEventListener("click", start);
-  tape.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; audio(); unlock(); ended = null; tape.querySelectorAll(".on").forEach(q => q.classList.remove("on")); b.classList.add("on"); voice(+b.dataset.n, null); });
+  tape.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; audio(); unlock(); ended = null; tape.querySelectorAll(".on").forEach(q => q.classList.remove("on")); b.classList.add("on"); homeText(); voice(+b.dataset.n, () => { if (alive()) homeText(); }); });
   const ro = new ResizeObserver(() => size()); ro.observe(stage);
   size(); text("Let domů", d.uvod); raf = requestAnimationFrame(frame);
   flOff = () => { flOff = null; over = true; ended = null; playing = -1; a.pause(); a.removeAttribute("src"); cancelAnimationFrame(raf); ro.disconnect(); blobs.forEach(u => URL.revokeObjectURL(u)); if (ac) ac.close().catch(() => {}); };
