@@ -1268,9 +1268,9 @@ html.winter .ck-hint{color:#fff}
 .sg-say.off{opacity:0}
 /*/snezitko-css*/
 /*let-css*/
-/* 27. 12.: fly home. Her finger steers the plane, every heart is one voice message, the last one waits at the landing */
+/* 27. 12.: fly home. A tap lifts the plane, every fifth gap in the clouds holds a heart with one message, the last one waits at the landing */
 .fl{--h:min(500px, 64svh); width:min(calc(var(--h) * .8), 100vw - 24px); margin:0 auto; text-align:center; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
-.fl-stage{position:relative; width:100%; aspect-ratio:400/500; border-radius:24px; overflow:hidden; touch-action:none; cursor:grab; background:#1a2358; -webkit-tap-highlight-color:transparent; box-shadow:0 0 0 3px #c79a3f, 0 0 0 5px #5b3f12, 0 18px 40px rgba(0,0,0,.5)}
+.fl-stage{position:relative; width:100%; aspect-ratio:400/500; border-radius:24px; overflow:hidden; touch-action:none; cursor:pointer; background:#1a2358; -webkit-tap-highlight-color:transparent; box-shadow:0 0 0 3px #c79a3f, 0 0 0 5px #5b3f12, 0 18px 40px rgba(0,0,0,.5)}
 .fl-stage:focus-visible{outline:3px solid var(--candle); outline-offset:7px}
 .fl-stage canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .fl-foot{height:158px; padding-top:10px; display:flex; flex-direction:column; align-items:center}
@@ -3534,7 +3534,7 @@ $("toPosta").addEventListener("click", () => go(idx("m-posta")));
          "olovo" (lití olova: roztaví ho, vylije do vody a otáčí jím, dokud stín neukáže obrázek; vize = tvar a nadpis, text = závěr),
          "pernik" (zdobení perníčků polevou; kusy = tvar: stromek, panacek, panenka, srdce + nadpis, text = závěr),
          "snezitko" (sněžítko: zatřese mobilem, vánice, a je o krok blíž; kroky = kdy + co, text = nápověda na začátku),
-         "let" (let domů: prstem řídí letadlo a chytá srdíčka; hlasky = nahrávky + místo, poslední po přistání)
+         "let" (let domů: ťukáním proletí mezerami v mracích, každá pátá má srdíčko; hlasky = nahrávky + místo, poslední po přistání)
    text = jedna, dvě věty · head = vlastní nadpis z vystřižených písmen (jinak podle druhu)
    hlas = soubor s nahrávkou, např. "hlas/2026-12-21.m4a" (pošli ho Claudovi). Dokud tam není, ukáže se text jako vzkaz. */
 const POSTA = {
@@ -5063,7 +5063,7 @@ function sgWire(d){
 let flOff = null;
 const flReady = d => d.hlasky.every(h => h.hlas || h.text);
 const FL_HEART = "M0 9 C-15 -2 -11 -14 -5 -13 Q-1 -12 0 -7 Q1 -12 5 -13 C11 -14 15 -2 0 9Z";
-const flHTML = d => `<div class="fl" id="fl"><div class="fl-stage" id="flStage" tabindex="0" role="application" aria-label="Letadlo řídíš prstem nebo šipkami"><canvas id="flCv"></canvas></div>`
+const flHTML = d => `<div class="fl" id="fl"><div class="fl-stage" id="flStage" tabindex="0" role="application" aria-label="Ťukni nebo zmáčkni mezerník a letadlo vyletí výš"><canvas id="flCv"></canvas></div>`
   + `<div class="fl-foot"><div class="fl-say" id="flSay" aria-live="polite"></div>`
   + `<div class="fl-tape" id="flTape" hidden>${d.hlasky.map((h, i) => `<button type="button" data-n="${i}" aria-label="Srdíčko ${i + 1}"><svg viewBox="-14 -16 28 28" aria-hidden="true"><path d="${FL_HEART}"/></svg></button>`).join("")}</div>`
   + `<button type="button" class="ol-go" id="flGo">Vzlétnout</button></div></div>`;
@@ -5072,8 +5072,8 @@ function flWire(d){
   const fl = $("fl"), stage = $("flStage"), cv = $("flCv"), say = $("flSay"), go = $("flGo"), tape = $("flTape"), c = cv.getContext("2d");
   const V = d.hlasky, AIR = V.length - 1, GY = 428;                  /* GY = the runway */
   let over = false, raf = 0, last = 0, t = 0, px = 0, art = null, phase = "wait", got = 0, k = 0, sx = 0, speed = 60, stars = 0;
-  let x = 130, y = 250, tx = 130, ty = 250, rot = 0, bump = 0, drag = null, items = [], nextHeart = 0, nextRow = 0, playing = -1, rings = 0, hugT = 0, landT = 0, clockT = 0;
-  const pops = [], keys = {};
+  let x = 130, y = 250, tx = 130, ty = 250, rot = 0, bump = 0, items = [], cnt = 0, vy = 0, hover = true, falls = 0, safe = 0, playing = -1, rings = 0, hugT = 0, landT = 0, clockT = 0;
+  const pops = [], NEED = 5, FLAP = -245, PULL = 640, STEP = 245;          /* five gaps for a heart */
   const alive = () => !over && fl.isConnected;
   const text = (b, s) => { say.innerHTML = `<b>${ppEsc(b)}</b>${s ? `<span>${ppEsc(s)}</span>` : ""}`; };
   /* ---- the voice: one audio element, woken up inside her first tap, so that the iPhone lets it play later on its own ---- */
@@ -5115,6 +5115,7 @@ function flWire(d){
       }),
       run:tile(400, 92, q => { q.fillStyle = G(q, 0, 0, 0, 92, [[0, "#f4f8ff"], [1, "#b9c8ea"]]); q.fillRect(-2, 0, 404, 92); q.fillStyle = "#3a4258"; q.fillRect(-2, 14, 404, 42); q.fillStyle = "#4a5470"; q.fillRect(-2, 14, 404, 3); for (let i = 0; i < 5; i++) rr(q, i * 80 + 14, 34, 42, 4, 1, "#e9eefb"); for (let i = 0; i < 10; i++){ glow(q, i * 40 + 20, 11, 13, i % 2 ? "255,120,120" : "255,214,130", .8); disc(q, i * 40 + 20, 11, 2.3, i % 2 ? "#ff8b8b" : "#ffe5a8"); } }),
       plane:layer(200, 100, q => { q.beginPath(); q.rect(0, 0, 200, 100); q.clip(); q.translate(112, 53); q.scale(.64, .64); q.translate(-182, -172); SG_ART[1][2].paint(q); }),
+      wall:layer(116, 520, q => { rr(q, 26, 14, 64, 520, 26, "#5d6896"); for (let i = 0; i < 12; i++) cloud(q, 58 + (i % 2 ? 5 : -5), 34 + i * 44, .92, i % 2 ? "#a9b4d8" : "#bcc6e4", "#6c78a8"); }),
       storm:layer(130, 80, q => { cloud(q, 65, 38, 1, "#77809f", "#4b5270"); P(q, "M62 52 L52 66 H61 L55 79 L74 61 H64 L70 52Z", "#ffd45e"); })
     };
   };
@@ -5139,25 +5140,29 @@ function flWire(d){
     const h = soft(mix(.72, 1)); if (h > 0) strip(art.hills, 520 - h * 250, .5);
     if (phase === "land" || phase === "home") strip(art.run, H - 92 * soft(Math.min(1, landT / 1.6)), 1);
     /* what flies towards her */
-    for (const o of items){ if (o.k === "star") star(o.x, o.y, .95, Math.sin(t * 2 + o.p) * .3); else if (o.k === "storm") img(art.storm, o.x - 65, o.y - 38); else heart(o.x, o.y, 1.9 + Math.sin(t * 5) * .13, 46); }
+    for (const o of items){ const q = o.x - 58; img(art.wall, q, o.y + o.g / 2 - 6); c.save(); c.translate(0, o.y - o.g / 2 + 6); c.scale(1, -1); img(art.wall, q, 0); c.restore();
+      if (!o.ok){ if (o.h) heart(o.x, o.y, 1.9 + Math.sin(t * 5) * .13, 46); else star(o.x, o.y, 1.5, Math.sin(t * 2 + o.x * .01) * .3); } }
     if (playing >= 0 && phase === "fly") for (let i = 0; i < 3; i++){ const q = (t * .8 + i / 3) % 1; c.strokeStyle = `rgba(255,190,200,${(1 - q) * .75})`; c.lineWidth = 2.5; c.beginPath(); c.arc(x + 12, y, 48 + q * 56, 0, TAU); c.stroke(); }
-    c.save(); c.translate(x, y + (phase === "home" || reduce ? 0 : Math.sin(t * 2.2) * 3)); c.rotate(rot + (reduce ? 0 : Math.sin(t * 42) * bump * .1)); img(art.plane, -112, -53); c.restore();
+    c.save(); c.translate(x, y + (phase === "home" || reduce || (phase === "fly" && !hover) ? 0 : Math.sin(t * 2.2) * 3)); c.rotate(rot + (reduce ? 0 : Math.sin(t * 42) * bump * .1)); img(art.plane, -112, -53); c.restore();
     if (phase === "home"){ const o = Math.min(1, hugT * 1.4); c.globalAlpha = o; at(c, 292, 478, 1.35, () => hug(c)); c.globalAlpha = 1; if (hugT > .5) heart(290, 304 - Math.min(1, (hugT - .5) * 1.5) * 12, (2.1 + Math.sin(t * 3) * .12) * Math.min(1, (hugT - .5) * 2), 52); }
     for (const p of pops){ c.globalAlpha = Math.max(0, p.l); if (p.h) heart(p.x, p.y, p.s); else disc(c, p.x, p.y, p.s, "#ffe9a8"); } c.globalAlpha = 1;
     if (n > 0){ c.fillStyle = "#fff"; c.globalAlpha = n * .9; for (const f of snow){ c.beginPath(); c.arc(f.x, f.y, f.z * 1.9, 0, TAU); c.fill(); } c.globalAlpha = 1; }
     /* the hearts she already has */
     if (phase !== "wait"){ c.fillStyle = "rgba(10,14,36,.42)"; c.beginPath(); c.roundRect ? c.roundRect(12, 12, V.length * 25 + 14, 32, 16) : c.rect(12, 12, V.length * 25 + 14, 32); c.fill();
       for (let i = 0; i < V.length; i++) at(c, 32 + i * 25, 30, .86, () => P(c, FL_HEART, i < got ? "#e2354d" : "rgba(255,255,255,.16)", i < got ? "#fff4ea" : "rgba(255,255,255,.6)", 1.4));
-      c.fillStyle = "rgba(10,14,36,.42)"; c.beginPath(); c.roundRect ? c.roundRect(W - 78, 12, 66, 32, 16) : c.rect(W - 78, 12, 66, 32); c.fill(); star(W - 60, 28, .95, 0); c.fillStyle = "#fff"; c.font = "400 18px Display, Georgia, serif"; c.textAlign = "left"; c.fillText(stars, W - 45, 34); }
+      c.fillStyle = "rgba(10,14,36,.42)"; c.beginPath(); c.roundRect ? c.roundRect(W - 78, 12, 66, 32, 16) : c.rect(W - 78, 12, 66, 32); c.fill(); star(W - 60, 28, .95, 0); c.fillStyle = "#fff"; c.font = "400 18px Display, Georgia, serif"; c.textAlign = "left"; c.fillText(got < AIR ? `${cnt}/${NEED}` : `${stars}`, W - 46, 34); }
   };
   const burst = (X, Y, n, h) => { for (let i = 0; i < n; i++){ const q = Math.random() * TAU, v = 40 + Math.random() * 110; pops.push({ x:X, y:Y, vx:Math.cos(q) * v, vy:Math.sin(q) * v, l:1, s:h ? .4 + Math.random() * .5 : 1.5 + Math.random() * 2, h }); } };
-  const row = () => { const n = 5 + Math.floor(Math.random() * 3), y0 = 110 + Math.random() * 230, amp = (Math.random() - .5) * 110; for (let i = 0; i < n; i++) items.push({ k:"star", x:W + 30 + i * 34, y:Math.max(70, Math.min(390, y0 + Math.sin(i / (n - 1) * Math.PI) * amp)), p:i }); if (got > 0 && Math.random() < .55) items.push({ k:"storm", x:W + 150, y:y0 > 230 ? 100 : 350 }); };
-  const catchHeart = o => { const i = got++; burst(o.x, o.y, 12, 1); buzz([20, 40, 40]); [659, 784, 1047].forEach((q, j) => bell(q, .09, j * .09)); text(V[i].kde, ""); nextHeart = Infinity;
-    voice(i, () => { if (!alive()) return; if (got >= AIR){ phase = "land"; landT = 0; items = items.filter(q => q.k !== "heart"); text("Přistáváme", "Připoutej se."); } else { nextHeart = t + 2.2; text("Leť dál", "Další srdíčko už letí."); } }); };
+  /* a new pair of clouds. The gap gets a little smaller with every heart, and wider again when she keeps hitting them */
+  const gate = X => { const n = cnt + items.filter(o => !o.ok).length, g = Math.min(270, 205 - got * 9 + falls * 16), prev = items.length ? items[items.length - 1].y : 235; items.push({ x:X, g, y:Math.max(150, Math.min(350, prev + (Math.random() - .5) * (170 + got * 20))), h:n === NEED - 1 }); };
+  const flap = () => { if (phase !== "fly" || playing >= 0) return; if (hover){ if (t < safe) return; hover = false; items = []; gate(W + 90); text("Leť", got ? "" : "V každé páté mezeře je srdíčko."); } vy = FLAP; bell(330, .03); };
+  const crash = () => { bump = 1; buzz([40, 30, 60]); bell(196, .09); bell(147, .09, .1); burst(x + 20, y, 8); falls++; hover = true; safe = t + .7; items = []; vy = 0; ty = 235; if (falls < 3) cnt = 0; text(["Turbulence!", "Au!", "Ještě jednou!"][falls % 3], falls < 3 ? "Ťukni a zkus to znovu." : "Ťukni, hvězdy ti zůstaly."); };
+  const catchHeart = o => { const i = got++; burst(o.x, o.y, 12, 1); buzz([20, 40, 40]); [659, 784, 1047].forEach((q, j) => bell(q, .09, j * .09)); text(V[i].kde, ""); items = []; cnt = falls = 0; hover = true; vy = 0; ty = 235;
+    voice(i, () => { if (!alive()) return; if (got >= AIR){ phase = "land"; landT = 0; text("Přistáváme", "Připoutej se."); } else { safe = t + .3; text("Ťukni a leť dál", "Pět mezer a máš další."); } }); };
   const clock = () => { const ms = Date.parse(POSTA.meet) - ppNow(), e = $("flClock"); if (!e || ms < 0) return; const s = Math.floor(ms / 1000); e.textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
   const homeText = () => { const m = Date.parse(POSTA.meet), n = ppNow(); if (m <= n){ text("Konečně spolu.", ""); return; } const day = new Date(m).toDateString() === new Date(n).toDateString() ? "Dnes" : new Date(m).toDateString() === new Date(n + 864e5).toDateString() ? "Zítra" : ppDay(POSTA.days[POSTA.days.length - 1]); say.innerHTML = `<b>${day} v ${ppTime(m)}, ${ppEsc(d.kde)}</b><span class="fl-clock" id="flClock" role="timer" aria-live="off"></span>`; clock(); };
-  const home = () => { phase = "home"; hugT = 0; got = V.length; items = []; drag = null; burst(292, 330, 16, 1); buzz([20, 60, 20, 60, 60]); [523, 784, 1047, 1319, 1568].forEach((q, j) => bell(q, .08, j * .15)); homeText(); tape.hidden = false; go.hidden = true; tape.children[AIR].classList.add("on"); voice(AIR, () => { if (alive()) homeText(); }); };
-  const start = () => { audio(); unlock(); phase = "fly"; got = stars = 0; items = []; nextHeart = t + 4.5; nextRow = t + .6; go.hidden = true; text("Leť za mnou", "Prstem řiď letadlo, chytej srdíčka."); buzz(20); try { stage.focus({ preventScroll:true }); } catch(_){} };
+  const home = () => { phase = "home"; hugT = 0; got = V.length; items = []; burst(292, 330, 16, 1); buzz([20, 60, 20, 60, 60]); [523, 784, 1047, 1319, 1568].forEach((q, j) => bell(q, .08, j * .15)); homeText(); tape.hidden = false; go.hidden = true; tape.children[AIR].classList.add("on"); voice(AIR, () => { if (alive()) homeText(); }); };
+  const start = () => { audio(); unlock(); phase = "fly"; got = stars = 0; items = []; cnt = falls = 0; hover = true; safe = t + .3; ty = 235; tx = 120; go.hidden = true; text("Ťukej a leť", "Každé ťuknutí tě zvedne."); buzz(20); try { stage.focus({ preventScroll:true }); } catch(_){} };
   const frame = now => {
     if (!alive()) return; raf = requestAnimationFrame(frame);
     const dt = Math.min(.034, (now - last) / 1000 || .016); last = now; t += dt;
@@ -5165,34 +5170,33 @@ function flWire(d){
     const goal = phase === "wait" ? 0 : phase === "fly" ? Math.min(.9, got / AIR * .9) : 1; k += Math.max(-.6 * dt, Math.min(.12 * dt * (phase === "land" ? 1.6 : 1), goal - k));
     const vs = phase === "wait" ? 0 : phase === "fly" ? 135 : phase === "land" ? (landT < 3 ? 150 : Math.max(0, 150 - (landT - 3) * 75)) : 0; speed += (vs - speed) * Math.min(1, dt * 3); sx += speed * dt;
     if (phase === "fly"){
-      const v = 260 * dt; if (keys.ArrowUp) ty -= v; if (keys.ArrowDown) ty += v; if (keys.ArrowLeft) tx -= v; if (keys.ArrowRight) tx += v;
-      tx = Math.max(78, Math.min(290, tx)); ty = Math.max(72, Math.min(400, ty));
-      if (t > nextRow){ row(); nextRow = t + 3.4; }
-      if (t > nextHeart && !stuck){ items.push({ k:"heart", x:W + 40, y:120 + Math.random() * 220, b:0 }); nextHeart = Infinity; }
-      for (const o of items){ o.x -= (o.k === "heart" ? 105 : o.k === "storm" ? 120 : 135) * dt; const dx = x + 14 - o.x, dy = y - o.y;
-        if (o.k === "heart"){ o.y += Math.sin(t * 2) * 14 * dt; const q = Math.hypot(dx, dy); if (q < 100){ o.x += dx * dt * 3; o.y += dy * dt * 3; } if (Math.abs(dx) < 62 && Math.abs(dy) < 38){ o.dead = 1; catchHeart(o); } else if (o.x < -40){ o.dead = 1; nextHeart = t + .6; } }
-        else if (o.k === "star"){ if (Math.abs(dx) < 62 && Math.abs(dy) < 30){ o.dead = 1; stars++; bell(SCALE[stars % 8], .05); burst(o.x, o.y, 4); } else if (o.x < -20) o.dead = 1; }
-        else { if (!o.hit && Math.abs(dx) < 80 && Math.abs(dy) < 44){ o.hit = 1; bump = 1; buzz([30, 30, 30]); ty += dy > 0 ? 50 : -50; } if (o.x < -80) o.dead = 1; } }
-      items = items.filter(o => !o.dead);
-    } else if (phase === "land"){ landT += dt; items.forEach(o => o.x -= 170 * dt); const q = soft(Math.min(1, landT / 3)); tx += (118 - tx) * dt * 2; ty += ((q < 1 ? 230 + q * 180 : 410) - ty) * dt * 4; if (landT > 5.4) home(); }
+      tx = 120;
+      if (!hover){
+        vy = Math.min(330, vy + PULL * dt); ty = y + vy * dt; if (ty < 66){ ty = 66; vy = Math.max(0, vy); }
+        for (const o of items) o.x -= 128 * dt;
+        const l = items[items.length - 1]; if (l && !l.h && l.x < W + 90 - STEP) gate(l.x + STEP);
+        items = items.filter(o => o.x > -70);
+        for (const o of items){ const dx = o.x - x;
+          if (!o.ok && dx < 14){ if (Math.abs(ty - o.y) < o.g / 2){ o.ok = 1; if (o.h){ catchHeart({ x:o.x, y:o.y }); break; } cnt++; stars++; bell(SCALE[(cnt + got) % 8], .07); burst(o.x, o.y, 6); } }
+          if (dx > -66 && dx < 82 && Math.abs(ty - o.y) > o.g / 2 - 15){ crash(); break; } }
+        if (!hover && ty > 455) crash();
+      }
+    } else if (phase === "land"){ landT += dt; const q = soft(Math.min(1, landT / 3)); tx += (118 - tx) * dt * 2; ty += ((q < 1 ? 230 + q * 180 : 410) - ty) * dt * 4; if (landT > 5.4) home(); }
     else if (phase === "wait"){ ty = 215; tx = 170; }
     if (phase === "home"){ hugT += dt; ty = 410; tx = 118; if (now - clockT > 500){ clockT = now; clock(); } }
-    const oy = y; x += (tx - x) * Math.min(1, dt * 9); y += (ty - y) * Math.min(1, dt * 9); const r = phase === "home" ? 0 : Math.max(-.32, Math.min(.32, (y - oy) / dt * .0011)); rot += (r - rot) * Math.min(1, dt * 8); bump = Math.max(0, bump - dt * 1.4);
+    const oy = y; x += (tx - x) * Math.min(1, dt * 9); y = phase === "fly" && !hover ? ty : y + (ty - y) * Math.min(1, dt * 7); const r = phase === "home" ? 0 : Math.max(-.3, Math.min(.3, (y - oy) / dt * .0011)); rot += (r - rot) * Math.min(1, dt * 8); bump = Math.max(0, bump - dt * 1.4);
     for (const p of pops){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt; p.l -= dt * 1.3; } for (let i = pops.length; i--;) if (pops[i].l <= 0) pops.splice(i, 1);
     for (const f of snow){ f.x -= speed * dt * .5 * f.z + Math.sin(t + f.z * 9) * .2; f.y += 38 * f.z * dt; if (f.y > H) f.y = -4; if (f.x < -4) f.x += W + 8; }
     draw();
   };
-  const scale = () => W / (stage.clientWidth || W);
-  const down = e => { audio(); if (stuck) tryPlay(); if (phase !== "fly") return; drag = { x:e.clientX, y:e.clientY, tx, ty }; try { stage.setPointerCapture(e.pointerId); } catch(_){} };
-  const move = e => { if (!drag || phase !== "fly") return; const q = scale() * 1.25; tx = drag.tx + (e.clientX - drag.x) * q; ty = drag.ty + (e.clientY - drag.y) * q; const X = Math.max(78, Math.min(290, tx)), Y = Math.max(72, Math.min(400, ty)); if (X !== tx || Y !== ty){ tx = X; ty = Y; drag = { x:e.clientX, y:e.clientY, tx, ty }; } };
-  const up = () => { if (stuck) tryPlay(); drag = null; };
-  stage.addEventListener("pointerdown", down); stage.addEventListener("pointermove", move); stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", () => { drag = null; });
-  const key = e => { if (!/^Arrow/.test(e.key)) return; keys[e.key] = e.type === "keydown"; e.preventDefault(); };
-  stage.addEventListener("keydown", key); stage.addEventListener("keyup", key); stage.addEventListener("blur", () => Object.keys(keys).forEach(q => keys[q] = false));
+  stage.addEventListener("pointerdown", e => { e.preventDefault(); audio(); if (stuck) tryPlay(); else flap(); });
+  stage.addEventListener("pointerup", () => { if (stuck) tryPlay(); });
+  stage.addEventListener("keydown", e => { if (e.key !== " " && e.key !== "ArrowUp") return; e.preventDefault(); if (!e.repeat){ audio(); if (stuck) tryPlay(); else flap(); } });
   go.addEventListener("click", start);
   tape.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; audio(); unlock(); ended = null; tape.querySelectorAll(".on").forEach(q => q.classList.remove("on")); b.classList.add("on"); homeText(); voice(+b.dataset.n, () => { if (alive()) homeText(); }); });
   const ro = new ResizeObserver(() => size()); ro.observe(stage);
   size(); text("Let domů", d.uvod); raf = requestAnimationFrame(frame);
+  if (PREVIEW) window.flSpy = () => ({ y, vy, hover, playing, phase, got, cnt, falls, n:items.find(o => o.x > x - 60) });
   flOff = () => { flOff = null; over = true; ended = null; playing = -1; a.pause(); a.removeAttribute("src"); cancelAnimationFrame(raf); ro.disconnect(); blobs.forEach(u => URL.revokeObjectURL(u)); if (ac) ac.close().catch(() => {}); };
 }
 /*/let-js*/
