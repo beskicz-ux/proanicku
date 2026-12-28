@@ -3613,7 +3613,7 @@ const POSTA = {
         { hlas:"hlas/2026-12-27-4.m4a", kde:"Mezi hvězdami", text:"Od 18. října mám víc štěstí, než je tady hvězd." },
         { hlas:"hlas/2026-12-27-5.m4a", kde:"Doma", text:"Zítra v Plané. Už tě nepustím." }
       ] },
-    { date:"2026-12-28", kind:"info", head:"SCHŮZKA", text:"Dnes v 15:00, nádraží. Přijď sama. Heslo: objetí." }
+    { date:"2026-12-28", opens:"2026-12-28T12:00:00+01:00", pozdeji:"Dnes až ve 12:00. Vrať se v poledne ;)", kind:"info", head:"SCHŮZKA", text:"Dnes v 15:00, nádraží. Přijď sama. Heslo: objetí." }
   ]
 };
 /* ====================================================== */
@@ -5247,7 +5247,7 @@ function renderNext(){
   if (nx){
     const t = ppOpens(nx);
     const day = new Date(t).toDateString() === new Date(ppNow()).toDateString() ? "dnes" : "zítra";
-    box.innerHTML = `<p class="pp-when">Další okénko ${day} v ${ppTime(t)}</p><p class="pp-clock" id="ppClock" role="timer"></p>`;
+    box.innerHTML = `<p class="pp-when">${nx.pozdeji && day === "dnes" ? nx.pozdeji : `Další okénko ${day} v ${ppTime(t)}`}</p><p class="pp-clock" id="ppClock" role="timer"></p>`;
     box.dataset.t = t;
   } else {
     const t = Date.parse(POSTA.meet);
@@ -5347,7 +5347,7 @@ $("ppCal").addEventListener("click", e => {
   const i = +b.dataset.i, d = POSTA.days[i], st = ppState();
   if (b.classList.contains("lock")){            /* not yet: a little rattle and when it opens */
     b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); buzz(30);
-    ppMsg(`Okénko ${+d.date.slice(8)} se otevře ${ppDay(d)} v ${ppTime(ppOpens(d))}`);
+    ppMsg(d.pozdeji || `Okénko ${+d.date.slice(8)} se otevře ${ppDay(d)} v ${ppTime(ppOpens(d))}`);
     return;
   }
   if (ppKind(d) === "snezitko") sgAsk();
