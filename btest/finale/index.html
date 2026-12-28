@@ -3658,7 +3658,7 @@ const POSTA = {
         { hlas:"/hlas/2026-12-27-5.m4a", kde:"Doma", text:"Zítra v Plané. Už tě nepustím." }
       ] },
     { date:"2026-12-28", opens:"2026-12-28T00:00:00+01:00", pozdeji:"Dnes až ve 12:00. Vrať se v poledne ;)", kind:"film", hlas:"",   /* hlas = nahrávka na konec, např. "/hlas/2026-12-28.m4a"; dokud chybí, ukáže se text */
-      text:"Jedenáct dní jsem čekal. Dneska konečně nemusím." }
+      text:"" }
   ]
 };
 /* ====================================================== */
@@ -5371,7 +5371,7 @@ function fmWire(d){
   /* ---- his voice: woken by her tap on the heart ---- */
   let a = null, blob = ""; if (d.hlas){ a = new Audio(d.hlas); a.preload = "auto"; fetch(d.hlas).then(r => r.ok ? r.blob() : null).then(b => { if (b && !over && a.paused && !a.currentTime){ blob = URL.createObjectURL(b); a.src = blob; } }).catch(() => {}); a.addEventListener("ended", home); a.addEventListener("error", () => { if (phase === "voice"){ a = null; letter(); } }); }
   function quiet(){ if (a){ a.pause(); try { a.currentTime = 0; } catch(_){} } heart.classList.remove("on"); }
-  async function letter(){ phase = "letter"; const me = run; await text("", d.text || ""); await wait(3500 + (d.text || "").length * 65); if (alive() && me === run && phase === "letter") home(); }
+  async function letter(){ if (!d.text){ home(); return; } phase = "letter"; const me = run; await text("", d.text || ""); await wait(3500 + (d.text || "").length * 65); if (alive() && me === run && phase === "letter") home(); }
   heart.addEventListener("click", e => { e.stopPropagation(); audio(); if (!["ready", "voice", "home"].includes(phase)) return;
     if (!a){ letter(); return; }
     if (phase === "voice" && !a.paused){ a.pause(); heart.classList.remove("on"); return; }
