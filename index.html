@@ -1350,17 +1350,29 @@ html.winter .ck-hint{color:#fff}
 .fm-say b{display:block; margin:0 0 4px; color:var(--candle); font:400 2.1rem/1.1 Display, Georgia, serif; font-variant-numeric:tabular-nums}
 .fm-say.off{opacity:0; transform:translateY(8px)}
 .fm-go{padding:15px 30px; border:0; border-radius:99px; color:#fff; background:linear-gradient(#e2505f,#b01e2d); font:700 1.02rem/1 var(--body); cursor:pointer; box-shadow:0 8px 22px rgba(190,30,50,.45), inset 0 1px 0 rgba(255,255,255,.35)}
-.fm-go[hidden],.fm-heart[hidden]{display:none}
+.fm-go[hidden],.fm-last[hidden]{display:none}
 .fm-go.lite{padding:12px 18px; background:none; box-shadow:none; color:var(--muted); font-weight:600; font-size:.92rem}
-.fm-heart{position:absolute; width:108px; height:108px; margin:-54px 0 0 -54px; padding:0; border:0; background:none; cursor:pointer; animation:fmPop .8s cubic-bezier(.3,1.7,.5,1) both}
-.fm-heart svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 16px rgba(255,90,110,.75)); animation:fmBeat 1.25s ease-in-out infinite}
-.fm-heart.on svg{animation-duration:.8s}
-.fm-heart .st{display:none} .fm-heart.on .st{display:block} .fm-heart.on .pl{display:none}
-@keyframes fmPop{from{transform:scale(0)} to{transform:scale(1)}}
-@keyframes fmBeat{0%,60%,100%{transform:scale(1)} 15%{transform:scale(1.1)} 30%{transform:scale(1)} 42%{transform:scale(1.06)}}
-.fm-heart:focus-visible,.fm-go:focus-visible{outline:2px solid var(--candle); outline-offset:4px; border-radius:30px}
+.fm-last{--z:1; --v:0; position:absolute; width:calc(90px * var(--z)); height:calc(120px * var(--z)); margin:calc(-60px * var(--z)) 0 0 calc(-45px * var(--z)); padding:0; border:0; background:none; cursor:pointer; perspective:700px; z-index:5; animation:fmPop .9s cubic-bezier(.3,1.6,.5,1) both; transition:scale .9s cubic-bezier(.3,1.3,.4,1)}
+.fm-last::before{content:""; position:absolute; inset:-6px; border-radius:11px; background:linear-gradient(160deg,#5b3620,#241208); box-shadow:0 0 0 1.5px #c79a3f, 0 12px 26px rgba(0,0,0,.6), 0 0 26px rgba(255,190,90,.45)}
+.fm-in{position:absolute; inset:0; overflow:hidden; border-radius:6px; background:#ffd98a}
+.fm-in canvas{width:100%; height:100%; display:block}
+.fm-face{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:6px; transform-origin:left center; transition:transform 1.3s cubic-bezier(.45,0,.2,1); backface-visibility:visible;
+  background:radial-gradient(ellipse at 30% 15%, rgba(255,220,170,.2), transparent 60%), linear-gradient(160deg,#7c4c2d,#40250f);
+  box-shadow:inset 0 0 0 1.5px rgba(232,176,74,.7), inset 0 0 0 6px rgba(0,0,0,.18), inset 0 0 0 7px rgba(232,176,74,.25)}
+.fm-face b{color:#f0bd5a; font:400 calc(2.3rem * var(--z))/1 var(--display); text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.fm-face i{width:8px; height:13px; border-radius:4px 4px 1px 1px; background:#fff3c4; box-shadow:0 0 0 2.5px #c79a3f, 0 0 14px 5px rgba(255,214,120,.9); animation:fmKey 1.5s ease-in-out infinite alternate}
+@keyframes fmKey{from{box-shadow:0 0 0 2.5px #c79a3f, 0 0 6px 2px rgba(255,214,120,.5)} to{box-shadow:0 0 0 2.5px #c79a3f, 0 0 20px 9px rgba(255,224,140,.95)}}
+.fm-ray{position:absolute; left:50%; top:50%; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%; pointer-events:none; opacity:0; background:radial-gradient(closest-side, rgba(255,222,140,.75), rgba(255,180,100,.24) 45%, rgba(255,170,90,0)); transition:opacity 1.2s}
+.fm-last.open .fm-face{transform:rotateY(-112deg)}
+.fm-last.open .fm-face i{animation:none; opacity:0}
+.fm-face b{transition:opacity .2s .45s} .fm-last.open .fm-face b{opacity:0}
+.fm-last.open .fm-ray{opacity:calc(.55 + var(--v) * .45); scale:calc(.8 + var(--v) * .35); transition:opacity .12s}
+.fm.talk .fm-last{scale:1.38}
+.fm.talk .fm-p{opacity:.5!important}
+@keyframes fmPop{from{transform:scale(0) rotate(-14deg)} to{transform:none}}
+.fm-last:focus-visible,.fm-go:focus-visible{outline:2px solid var(--candle); outline-offset:4px; border-radius:30px}
 @media (max-height:640px){.fm-box{bottom:132px} .fm-foot{height:130px; gap:8px} .fm-say{font-size:1.4rem} .fm-say b{font-size:1.8rem} .fm-go{padding:12px 26px} .fm-glow{top:calc(50% - 66px)}}
-@media (prefers-reduced-motion:reduce){.fm-p.big>.fm-sw,.fm-heart svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.fm-p.big>.fm-sw,.fm-face i{animation:none}}
 /*/film-css*/
 .tp{--w:min(350px, 90vw, 74dvh); position:relative; width:var(--w); font-size:calc(var(--w) / 35); margin:0 auto; padding:3em 0 21.6em; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
 .tp-dev{position:relative; transition:transform .7s cubic-bezier(.3,.8,.3,1)}
@@ -3656,7 +3668,7 @@ const POSTA = {
         { hlas:"hlas/2026-12-27-4.m4a", kde:"Mezi hvězdami", text:"Od 18. října mám víc štěstí, než je tady hvězd." },
         { hlas:"hlas/2026-12-27-5.m4a", kde:"Doma", text:"Zítra v Plané. Už tě nepustím." }
       ] },
-    { date:"2026-12-28", opens:"2026-12-28T12:00:00+01:00", pozdeji:"Dnes až ve 12:00. Vrať se v poledne ;)", kind:"film", hlas:"",   /* hlas = nahrávka na konec, např. "hlas/2026-12-28.m4a"; dokud chybí, ukáže se text */
+    { date:"2026-12-28", opens:"2026-12-28T12:00:00+01:00", pozdeji:"Dnes až ve 12:00. Vrať se v poledne ;)", kind:"film", hlas:"hlas/2026-12-28.m4a", sila:"000000011111159698961131557627618855187872854256598747522221565788762792199746875648753866221122116679776949615786111874888989696222212378777654121122111138827887999611279698677791768289731478677738772737373575558945252111385121157898411115667765311111445365475312213534423544443111111111111",   /* hlas = nahrávka na konec, sila = její hlasitost po desetinách vteřiny */
       text:"" }
   ]
 };
@@ -5262,7 +5274,8 @@ function flWire(d){
 /*/let-js*/
 /*film-js*/
 /* 28. 12.: the finale. All ten doors open again in order, each thing flies out with one line from Marek, then they form a heart.
-   In its middle beats the last one: his voice (d.hlas), or d.text until the recording is there. Then the countdown to POSTA.meet. */
+   In its middle stands the last door, 28: she opens it, the two of them hug in the light and his voice comes out (d.hlas; d.sila = its loudness,
+   ten digits a second, moves the light and the string of bulbs), or d.text until the recording is there. Then the countdown to POSTA.meet. */
 let fmOff = null;
 const dvArc = (cx, cy, rx, ry, a, b, n) => Array.from({ length:n + 1 }, (_, i) => [cx + rx * Math.cos((a + (b - a) * i / n) * Math.PI / 180), cy + ry * Math.sin((a + (b - a) * i / n) * Math.PI / 180)]);
 const dvWave = (x0, y0, x1, y1, h, n) => Array.from({ length:n * 6 + 1 }, (_, i) => { const t = i / (n * 6), l = Math.hypot(x1 - x0, y1 - y0), s = Math.sin(t * n * Math.PI * 2) * h; return [x0 + (x1 - x0) * t - (y1 - y0) / l * s, y0 + (y1 - y0) * t + (x1 - x0) / l * s]; });
@@ -5305,12 +5318,12 @@ const FM_SPOT = [[0, -58], [70, -98], [126, -44], [112, 28], [60, 88], [0, 132],
 const FM_HEART = "M50 90C10 60 2 38 8 23 15 6 38 6 50 26 62 6 85 6 92 23 98 38 90 60 50 90Z";
 const fmHTML = d => `<div class="fm" id="fm"><canvas class="fm-sky" id="fmSky" aria-hidden="true"></canvas><div class="fm-glow"></div><div class="fm-box" id="fmBox"><div class="pp-cal" aria-hidden="true">`
   + POSTA.days.map((v, i) => `<div class="pp-door${i === POSTA.days.length - 1 ? " big" : ""}"><span class="pp-in"></span><span class="pp-face"><b>${+v.date.slice(8)}</b><i class="pp-key"></i></span></div>`).join("")
-  + `</div></div><button type="button" class="fm-heart" id="fmHeart" aria-label="Pustit hlasovku od Marka" hidden><svg viewBox="0 0 100 96"><defs><linearGradient id="fmHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7186"/><stop offset="1" stop-color="#b8142b"/></linearGradient></defs><path d="${FM_HEART}" fill="url(#fmHg)" stroke="#ffd98a" stroke-width="2.5"/><path class="pl" d="M41 31L66 46 41 61Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><g class="st" fill="#fff"><rect x="38" y="32" width="8" height="28" rx="3"/><rect x="54" y="32" width="8" height="28" rx="3"/></g></svg></button>`
+  + `</div></div><button type="button" class="fm-last" id="fmHeart" aria-label="Otevřít poslední okénko" hidden><span class="fm-ray" aria-hidden="true"></span><span class="fm-in" aria-hidden="true"><canvas id="fmHug"></canvas></span><span class="fm-face" aria-hidden="true"><b>28</b><i></i></span></button>`
   + `<div class="fm-foot"><p class="fm-say" id="fmSay" aria-live="polite"></p><button type="button" class="fm-go" id="fmGo">Pustit</button></div></div>`;
 function fmWire(d){
   const fm = $("fm"), box = $("fmBox"), say = $("fmSay"), go = $("fmGo"), heart = $("fmHeart"), sky = $("fmSky"), c = sky.getContext("2d");
   const doors = [...fm.querySelectorAll(".pp-door")], L = POSTA.days.slice(0, -1), N = L.length;
-  let over = false, phase = "wait", raf = 0, last = 0, ac = null, bus = null, wake = null, clockT = 0, litAt = 0, W = 0, H = 0, px = 1, run = 0;
+  let over = false, phase = "wait", raf = 0, last = 0, ac = null, bus = null, wake = null, clockT = 0, litAt = 0, lvl = 0, puff = 0, W = 0, H = 0, px = 1, run = 0;
   const alive = () => !over && fm.isConnected, bits = [];
   /* a wait she can cut short with a tap */
   const wait = ms => new Promise(r => { const t = setTimeout(() => { wake = null; r(); }, ms); wake = () => { clearTimeout(t); wake = null; r(); }; });
@@ -5335,7 +5348,7 @@ function fmWire(d){
     W = fm.clientWidth; H = fm.clientHeight; if (!W) return; px = Math.min(2, devicePixelRatio || 1); sky.width = W * px; sky.height = H * px;
     const [, , bw, bh] = mid(), mw = Math.min(bw - 36, 430), mh = Math.min(bh - 40, 560);
     P.forEach(p => { p.w = Math.min(mw * p.k, mh * p.k * p.r); p.h = p.w / p.r; p.e.style.width = p.w + "px"; p.e.style.height = p.h + "px"; place(p, true); });
-    const [x, y] = mid(); heart.style.left = x + "px"; heart.style.top = y + 6 * zoom() + "px";
+    const [x, y] = mid(); heart.style.left = x + "px"; heart.style.top = y + 14 * zoom() + "px"; heart.style.setProperty("--z", zoom().toFixed(3));
   };
   const zoom = () => { const [, , bw, bh] = mid(); return Math.min(1.35, (bw - 20) / 350, (bh - 20) / 345); };
   const place = (p, now, ms = 900, ease = "cubic-bezier(.25,.9,.3,1)") => {
@@ -5350,7 +5363,7 @@ function fmWire(d){
   const LEN = 3600;
   const play = async () => {
     const me = ++run, on = () => alive() && me === run;
-    audio(); phase = "film"; go.hidden = true; heart.hidden = true; litAt = 0; fm.classList.remove("gone", "lit", "dim"); quiet(); doors.forEach(x => x.classList.remove("open")); P.forEach(p => { p.at = ""; p.e.style.opacity = 0; p.e.classList.remove("big", "mini"); place(p, true); });
+    audio(); phase = "film"; go.hidden = true; heart.hidden = true; heart.classList.remove("open"); fm.classList.remove("talk"); lvl = 0; litAt = 0; fm.classList.remove("gone", "lit", "dim"); quiet(); doors.forEach(x => x.classList.remove("open")); P.forEach(p => { p.at = ""; p.e.style.opacity = 0; p.e.classList.remove("big", "mini"); place(p, true); });
     text("", ""); await wait(500);
     for (let i = 0; i < N; i++){ if (!on()) return; const p = P[i], v = p.e.querySelector("video");
       doors[i].classList.add("open"); music(i, LEN / 1000); buzz(12); fm.classList.add("lit", "dim"); text(`${p.n}. 12.`, p.line);
@@ -5365,30 +5378,45 @@ function fmWire(d){
     P.forEach((p, i) => setTimeout(() => { if (!on()) return; move(p, "heart", 1100, "cubic-bezier(.3,1.1,.4,1)"); bell([72, 74, 76, 79, 81, 84, 86, 88, 91, 96][i], .05, 0, 2); }, i * 130));
     await wait(2500); if (!on()) return;
     const [x, y] = mid(); burst(x, y, 70, 260); heart.hidden = false; litAt = performance.now(); buzz([20, 60, 20, 60, 60]); [60, 67, 72, 76, 84].forEach(m => bell(m, .055, 0, 4));
-    text("V posledním jsem já", "Ťukni na srdce."); phase = "ready";
+    text("A poslední okénko", "Otevři ho."); await new Promise(q => setTimeout(q, 900)); if (on()) phase = "ready";   /* not by a tap meant for skipping */
   };
   /* ---- his voice: woken by her tap on the heart ---- */
   let a = null, blob = ""; if (d.hlas){ a = new Audio(d.hlas); a.preload = "auto"; fetch(d.hlas).then(r => r.ok ? r.blob() : null).then(b => { if (b && !over && a.paused && !a.currentTime){ blob = URL.createObjectURL(b); a.src = blob; } }).catch(() => {}); a.addEventListener("ended", home); a.addEventListener("error", () => { if (phase === "voice"){ a = null; letter(); } }); }
-  function quiet(){ if (a){ a.pause(); try { a.currentTime = 0; } catch(_){} } heart.classList.remove("on"); }
+  function quiet(){ if (a){ a.pause(); try { a.currentTime = 0; } catch(_){} } }
   async function letter(){ if (!d.text){ home(); return; } phase = "letter"; const me = run; await text("", d.text || ""); await wait(3500 + (d.text || "").length * 65); if (alive() && me === run && phase === "letter") home(); }
+  /* the first tap opens the door; the voice starts inside that same tap, or the iPhone would keep it silent */
+  let ready = 0;
   heart.addEventListener("click", e => { e.stopPropagation(); audio(); if (!["ready", "voice", "home"].includes(phase)) return;
-    if (!a){ letter(); return; }
-    if (phase === "voice" && !a.paused){ a.pause(); heart.classList.remove("on"); return; }
-    if (phase !== "voice"){ phase = "voice"; go.hidden = true; say.classList.add("off"); if (a.ended) a.currentTime = 0; }
-    heart.classList.add("on"); a.play().catch(() => { heart.classList.remove("on"); phase = "ready"; text("", "Ťukni ještě jednou."); }); });
+    if (phase === "voice" && ready && !a.paused){ a.pause(); text("", "Ťukni, ať mluvím dál."); return; }
+    const first = !heart.classList.contains("open"); heart.classList.add("open"); go.hidden = true; say.classList.add("off");
+    if (first){ buzz([15, 40, 25, 60, 60]); [48, 60, 67, 72, 76, 79, 84, 88].forEach((m, i) => bell(m, .05, i * .07, 3.5)); const f = fm.getBoundingClientRect(), b = heart.getBoundingClientRect(); setTimeout(() => alive() && burst(b.left - f.left + b.width / 2, b.top - f.top + b.height / 2, 80, 300), 260); }
+    fm.classList.add("talk");
+    if (!a){ setTimeout(() => alive() && letter(), first ? 1200 : 0); return; }
+    if (phase !== "voice"){ phase = "voice"; ready = 0; if (a.ended) a.currentTime = 0; }
+    const wakeUp = () => a.play().then(() => { ready = 1; }).catch(() => { phase = "ready"; text("", "Ťukni ještě jednou."); });
+    wakeUp(); });   /* the recording has a second of silence at its start: the door opens in it */
   const clock = () => { const ms = Date.parse(POSTA.meet) - ppNow(), b = $("fmClock"); if (!b) return; if (ms <= 0){ say.textContent = "Konečně spolu."; return; } const s = Math.floor(ms / 1000), p = n => String(n).padStart(2, "0"); b.textContent = `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
-  function home(){ if (!alive()) return; phase = "home"; heart.classList.remove("on"); say.classList.add("off"); setTimeout(() => { if (!alive() || phase !== "home") return; say.innerHTML = Date.parse(POSTA.meet) > ppNow() ? `<b id="fmClock"></b>a obejmu tě na nádraží.` : "Konečně spolu."; clock(); say.classList.remove("off"); go.hidden = false; go.className = "fm-go lite"; go.textContent = "Přehrát znovu"; }, 280); }
+  function home(){ if (!alive()) return; phase = "home"; fm.classList.remove("talk"); say.classList.add("off"); setTimeout(() => { if (!alive() || phase !== "home") return; say.innerHTML = Date.parse(POSTA.meet) > ppNow() ? `<b id="fmClock"></b>a obejmu tě na nádraží.` : "Konečně spolu."; clock(); say.classList.remove("off"); go.hidden = false; go.className = "fm-go lite"; go.textContent = "Přehrát znovu"; }, 280); }
   go.addEventListener("click", e => { e.stopPropagation(); if (phase === "wait" || phase === "home") play(); });
   fm.addEventListener("click", () => { audio(); if (phase === "film" && wake) wake(); });
   /* ---- snow and sparks ---- */
   const snow = Array.from({ length:reduce ? 0 : 46 }, () => ({ x:Math.random(), y:Math.random(), z:.35 + Math.random() * .9, s:Math.random() * 9 }));
   const frame = now => { if (!alive()) return; raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (!W) { size(); return; }
+    const E = d.sila || "", ti = a && phase === "voice" && !a.paused ? a.currentTime * 10 : -1, want = ti < 0 ? 0 : (+E[ti | 0] || 0) / 9; lvl += (want - lvl) * Math.min(1, dt * (want > lvl ? 16 : 7)); heart.style.setProperty("--v", lvl.toFixed(3));
+    if (ti >= 0 && lvl > .5 && now - puff > 420){ puff = now; const [hx, hy] = mid(); bits.push({ x:hx + (Math.random() - .5) * 40, y:hy - 20, vx:(Math.random() - .5) * 90, vy:-110 - Math.random() * 70, l:1.6, h:true, s:2.4 + Math.random() * 2.4, up:1 }); }
+    if (heart.classList.contains("open")) hugs(now);
     c.setTransform(px, 0, 0, px, 0, 0); c.clearRect(0, 0, W, H); c.fillStyle = "#dfe9ff";
     for (const f of snow){ f.y += dt * .045 * f.z; f.x += Math.sin(now / 1400 + f.s) * dt * .012; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); } c.globalAlpha = .22 + f.z * .4; c.beginPath(); c.arc(f.x * W, f.y * H, f.z * 1.7, 0, 7); c.fill(); }
     /* a string of lights around the heart */
-    if (litAt){ const k = zoom(), [hx, hy] = mid(), q = (now - litAt) / 1000; for (let i = 0; i < 44; i++){ const on = Math.min(1, Math.max(0, q * 26 - Math.abs(i - 22))); if (!on) continue; const u = (i + .5) / 44 * 6.2832, X = hx + 16 * Math.sin(u) ** 3 * 10.6 * k, Y = hy + (-(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u)) * 10.6 - 8) * k, tw = .55 + .45 * Math.sin(now / 420 + i * 1.7), col = i % 2 ? "255,214,130" : "255,120,140"; const g = c.createRadialGradient(X, Y, 0, X, Y, 9); g.addColorStop(0, `rgba(${col},.9)`); g.addColorStop(.3, `rgba(${col},.35)`); g.addColorStop(1, `rgba(${col},0)`); c.globalAlpha = on * (.45 + tw * .55); c.fillStyle = g; c.fillRect(X - 9, Y - 9, 18, 18); c.fillStyle = "#fff8e6"; c.beginPath(); c.arc(X, Y, 1.7, 0, 7); c.fill(); } }
-    for (let i = bits.length; i--;){ const b = bits[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 1 - dt * 1.6; b.vy = b.vy * (1 - dt * 1.6) + 60 * dt; b.l -= dt * .75; if (b.l <= 0){ bits.splice(i, 1); continue; } c.globalAlpha = Math.min(1, b.l * 1.6); c.fillStyle = b.h ? "#ff7f93" : "#ffdf94"; if (b.h){ const k = b.s * .055; c.save(); c.translate(b.x, b.y); c.scale(k, k); c.translate(-50, -48); c.fill(fmH); c.restore(); } else { c.beginPath(); c.arc(b.x, b.y, b.s, 0, 7); c.fill(); } }
+    if (litAt){ const k = zoom(), [hx, hy] = mid(), q = (now - litAt) / 1000; for (let i = 0; i < 44; i++){ const on = Math.min(1, Math.max(0, q * 26 - Math.abs(i - 22))); if (!on) continue; const u = (i + .5) / 44 * 6.2832, V = ti < 0 ? lvl : (+E[Math.max(0, (ti - Math.abs(i - 21.5) * .28) | 0)] || 0) / 9, R = 10.6 * (1 + V * .075), X = hx + 16 * Math.sin(u) ** 3 * R * k, Y = hy + (-(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u)) * R - 8) * k, tw = .55 + .45 * Math.sin(now / 420 + i * 1.7), col = i % 2 ? "255,214,130" : "255,120,140"; const q9 = 9 + V * 9, g = c.createRadialGradient(X, Y, 0, X, Y, q9); g.addColorStop(0, `rgba(${col},.9)`); g.addColorStop(.3, `rgba(${col},.35)`); g.addColorStop(1, `rgba(${col},0)`); c.globalAlpha = on * (.45 + tw * .55); c.fillStyle = g; c.fillRect(X - q9, Y - q9, q9 * 2, q9 * 2); c.fillStyle = "#fff8e6"; c.beginPath(); c.arc(X, Y, 1.7 + V * 1.3, 0, 7); c.fill(); } }
+    for (let i = bits.length; i--;){ const b = bits[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 1 - dt * 1.6; b.vy = b.vy * (1 - dt * (b.up ? .5 : 1.6)) + (b.up ? 0 : 60) * dt; b.l -= dt * .75; if (b.l <= 0){ bits.splice(i, 1); continue; } c.globalAlpha = Math.min(1, b.l * 1.6); c.fillStyle = b.h ? "#ff7f93" : "#ffdf94"; if (b.h){ const k = b.s * .055; c.save(); c.translate(b.x, b.y); c.scale(k, k); c.translate(-50, -48); c.fill(fmH); c.restore(); } else { c.beginPath(); c.arc(b.x, b.y, b.s, 0, 7); c.fill(); } }
     c.globalAlpha = 1; if (phase === "home" && now - clockT > 250){ clockT = now; clock(); } };
+  /* behind the last door: the two of them, snow and a warm light */
+  const hc = $("fmHug"), hx2 = hc.getContext("2d"); hc.width = 360; hc.height = 480; let hugPic = null;
+  const hugs = now => { const T = SG_TOOLS, x = hx2; if (!T) return; x.setTransform(3, 0, 0, 3, 0, 0); const g = x.createLinearGradient(0, 0, 0, 160); g.addColorStop(0, "#ffb657"); g.addColorStop(.55, "#ffe0a0"); g.addColorStop(1, "#fff4d8"); x.fillStyle = g; x.fillRect(0, 0, 120, 160); T.glow(x, 60, 84, 84 + lvl * 16, "255,250,225", .95);
+    x.fillStyle = "#fffaf0"; x.beginPath(); x.ellipse(60, 164, 92, 24, 0, 0, 7); x.fill(); x.fillStyle = "rgba(120,60,20,.22)"; x.beginPath(); x.ellipse(60, 147, 27, 4, 0, 0, 7); x.fill();
+    if (!hugPic){ hugPic = document.createElement("canvas"); hugPic.width = 480; hugPic.height = 520; const q = hugPic.getContext("2d"); q.scale(4, 4); T.at(q, 60, 124, 1.06, () => T.hug(q)); } x.save(); x.translate(60, 147); x.rotate(Math.sin(now / 900) * .018); const k = 1 + lvl * .02; x.scale(k, k); x.drawImage(hugPic, -60, -124, 120, 130); x.restore();
+    x.fillStyle = "#fff"; for (let i = 0; i < 16; i++){ const y = (now / 1000 * (9 + i % 5 * 3) + i * 37) % 166 - 3; x.globalAlpha = .9; x.beginPath(); x.arc((i * 29 + Math.sin(now / 900 + i) * 5) % 120, y, .8 + i % 3 * .5, 0, 7); x.fill(); } x.globalAlpha = 1; };
   const fmH = new Path2D(FM_HEART), ro = new ResizeObserver(size); ro.observe(fm);
   go.className = "fm-go"; text("Všechno ještě jednou", "Zapni si zvuk."); raf = requestAnimationFrame(frame);
   if (PREVIEW) window.fmSpy = () => phase;
